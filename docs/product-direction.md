@@ -1,5 +1,6 @@
 # Aica helps students choose a next step
 
+This document covers the original saved-path work. The [discovery board](discovery-board.md) moves a three-role trial pilot forward for review. Learner validation is still pending.
 Serve learners weighing a first study or career choice, especially those comparing formal training with skills-based routes in English, Dari or Pashto. The question after getting matches is “Which of these can I realistically pursue?” The long-term goal is to let a learner explore, test a choice in the real world, and revise their plan as constraints change.
 
 ## What we know

@@ -1,12 +1,18 @@
 # AICA
 
-AICA is an open-source academic and career guidance app. It helps users turn onboarding answers into explainable pathway recommendations, compare realistic options, and generate practical roadmaps for the next stage of learning or career growth.
+Aica lets learners try a piece of a job before choosing a career. Design a transit ticket screen, compare course outcomes or place bus stops for a neighborhood. Each short exercise gives feedback and a practical follow-up. Try them in English, Dari or Pashto without an account.
+
+![Aica Career Lab with three interactive job trials](docs/screenshots/lab.png)
+
+[Research and decision board](docs/discovery-board.md) · [Pathway strategy](docs/product-direction.md)
 
 The project is built as a Bun monorepo with a React client, an Express API server, and shared TypeScript contracts.
 
 ## What AICA Does
 
-- Collects structured onboarding data about strengths, interests, goals, and work preferences.
+- Keeps optional trial reactions on this browser. Anyone using the browser can see them and remove them in My notebook.
+- Uses nine profile questions in three chapters for personalized guidance. Trial results never change the matching score.
+- Compares two saved pathways by the full journey, first roadmap window, degree, licensing and skills.
 - Recommends study, career, and hybrid pathways using explainable matching logic.
 - Generates roadmap plans that separate immediate action windows from long professional journeys.
 - Provides a scoped Advisor experience for pathway and roadmap guidance.
@@ -100,6 +106,19 @@ cd packages/client && bun run build
 cd packages/server && bun run build
 cd packages/contracts && bun run build
 ```
+
+## Run the career lab tests
+
+From the repository root, run `bun run test` for the client and server suites. To test the production client in Chromium, use Node.js 22.12+ and Bun.
+
+```bash
+cd packages/client
+bun run build
+bun x playwright install chromium
+bun run test:browser
+```
+
+Set `CHROMIUM_PATH` to use an existing browser instead of installing one. The browser test starts a local Vite preview on port 4291 and intercepts API responses. Set `AICA_SCREENSHOTS` to an output directory for visual review. The scenarios include a simulated recommendation failure after a successful profile save. Live MongoDB persistence, email login and AI generation require separate integration checks.
 
 ## Product Boundaries
 
