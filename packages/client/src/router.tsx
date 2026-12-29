@@ -4,7 +4,7 @@ import SignUpPage from '@/pages/auth/sign-up-page';
 import DashboardPage from '@/pages/dashboard-page';
 import ExplorePage from '@/pages/explore-page';
 import PathwayDetailPage from '@/pages/pathway-detail-page';
-import AdvisorPage from '@/pages/advisor-page';
+import { lazy, Suspense } from 'react';
 import RoadmapPage from '@/pages/roadmap-page';
 import SettingsPage from '@/pages/settings-page';
 import ErrorPage from '@/pages/error-page';
@@ -15,7 +15,7 @@ import RootLayout from '@/layouts/root-layout';
 import PathwayAssessmentLayout from './layouts/pathway-assessment-layout';
 import PathwayAssessmentStepsPage from './pages/pathway-assessment-steps-page';
 import PathwayRecommendedPathwaysLayout from './layouts/pathway-recommendations-layout.tsx';
-import PathwayCongratulations from './layouts/pathway-congratulations';
+import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
 import RoadmapSetupLayout from './layouts/roadmap-setup-assessment-layout';
 import RoadmapSetupAssesmentStepsPage from './pages/roadmap-setup-assessment-steps-page.tsx';
 import RouterProtector from './router-protector.tsx';
@@ -25,6 +25,11 @@ import LandingPage from './pages/landing-page.tsx';
 import SavedPathwaysPage from './pages/saved-pathways-page.tsx';
 import DeleteAccountPage from './pages/auth/delete-account-page.tsx';
 import DeleteAccountSuccessPage from './pages/auth/delete-account-success-page.tsx';
+
+const AdvisorPage = lazy(() => import('@/pages/advisor-page'));
+const PathwayCongratulations = lazy(
+  () => import('./layouts/pathway-congratulations')
+);
 
 const router = createBrowserRouter([
   {
@@ -103,7 +108,9 @@ const router = createBrowserRouter([
         path: 'pathway-congratulations',
         element: (
           <RouterProtector>
-            <PathwayCongratulations />
+            <Suspense fallback={<SpinnerBars />}>
+              <PathwayCongratulations />
+            </Suspense>
           </RouterProtector>
         ),
       },
@@ -166,7 +173,9 @@ const router = createBrowserRouter([
             path: 'advisor',
             element: (
               <RouterProtector>
-                <AdvisorPage />
+                <Suspense fallback={<SpinnerBars />}>
+                  <AdvisorPage />
+                </Suspense>
               </RouterProtector>
             ),
           },
