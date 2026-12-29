@@ -21,6 +21,8 @@ import RoadmapSetupAssesmentStepsPage from './pages/roadmap-setup-assessment-ste
 import RouterProtector from './router-protector.tsx';
 import ChangePasswordPage from './pages/auth/change-password-page.tsx';
 import ChangePasswordSuccessPage from './pages/auth/change-password-success-page.tsx';
+import TrialPage from './trials/trial-page';
+import NotebookPage from './trials/notebook-page';
 import LandingPage from './pages/landing-page.tsx';
 import SavedPathwaysPage from './pages/saved-pathways-page.tsx';
 import DeleteAccountPage from './pages/auth/delete-account-page.tsx';
@@ -42,6 +44,8 @@ const router = createBrowserRouter([
         index: true,
         element: <LandingPage />,
       },
+      { path: 'try/:id', element: <TrialPage /> },
+      { path: 'notebook', element: <NotebookPage /> },
       {
         element: <AuthLayout />,
         path: 'auth',

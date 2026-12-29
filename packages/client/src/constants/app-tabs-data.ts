@@ -11,25 +11,6 @@ import {
 
 import { m } from '../paraglide/messages';
 
-export const navLinks = [
-  {
-    to: '#features',
-    label: m.nav_features(),
-  },
-  {
-    to: '#how-it-works',
-    label: m.nav_how_it_works(),
-  },
-  {
-    to: '#for-you',
-    label: m.nav_for_you(),
-  },
-  {
-    to: '#about',
-    label: m.nav_about(),
-  },
-];
-
 export const MAIN_TABS = [
   {
     label: m.nav_home(),

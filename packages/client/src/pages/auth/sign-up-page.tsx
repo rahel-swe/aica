@@ -1,3 +1,4 @@
+import { useTrialReturn } from '@/trials/use-trial-return';
 import PasswordInput from '@/components/form/password-input';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup } from '@/components/ui/field';
@@ -16,6 +17,7 @@ type SignUpForm = z.infer<typeof signUpSchema>;
 
 export default function SignUpPage() {
   const navigate = useNavigate();
+  const trial = useTrialReturn();
 
   const {
     handleSubmit,
@@ -42,7 +44,7 @@ export default function SignUpPage() {
         isOnboardDone: false,
       },
       {
-        onSuccess: () => navigate('/pathway-assessment/welcome'),
+        onSuccess: () => navigate(trial.path ?? '/pathway-assessment'),
         onError: ({ error }) => setError('root', { message: error.message }),
       }
     );
@@ -159,7 +161,10 @@ export default function SignUpPage() {
 
       <p className="mt-4 text-sm text-muted-foreground">
         {m.auth_sign_in_have_account()}{' '}
-        <Link className="font-medium text-primary" to="/auth/sign-in">
+        <Link
+          className="font-medium text-primary"
+          to={'/auth/sign-in' + trial.search}
+        >
           {m.auth_sign_in_title()}
         </Link>
       </p>
