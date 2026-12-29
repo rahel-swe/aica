@@ -1,0 +1,18 @@
+{
+  "design": { "slug": "ui-ux-design", "minutes": 2 },
+  "analysis": {
+    "slug": "data-analysis",
+    "minutes": 3,
+    "courses": [
+      { "id": "A", "started": 200, "finished": 120 },
+      { "id": "B", "started": 60, "finished": 48 },
+      { "id": "C", "started": 100, "finished": 70 }
+    ]
+  },
+  "planning": {
+    "slug": "urban-planning",
+    "minutes": 3,
+    "households": [12, 32, 18, 5, 9, 24, 35, 7],
+    "target": 125
+  }
+}
