@@ -513,3 +513,108 @@
     margin: 28px auto;
   }
 }
+.profileFlow {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: clamp(30px, 6vw, 90px);
+  padding-top: 54px;
+  align-items: start;
+}
+.profileFlow aside {
+  position: sticky;
+  top: 48px;
+}
+.profileFlow h1 {
+  font-size: clamp(2.4rem, 4.4vw, 4.5rem);
+  margin: 20px 0;
+}
+.progressTrack {
+  display: flex;
+  gap: 6px;
+  margin: 24px 0;
+}
+.progressTrack span {
+  height: 7px;
+  flex: 1;
+  border-radius: 6px;
+  background: #dcd8cd;
+}
+.progressTrack .done {
+  background: var(--blue);
+}
+.profileFlow fieldset {
+  border: 0;
+  padding-bottom: 30px;
+  min-width: 0;
+}
+.profileFlow fieldset:focus {
+  outline: none;
+}
+.profileFlow legend {
+  font-size: 1.18rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.profileFlow small {
+  display: block;
+  margin-block: 4px 12px;
+}
+.profileFlow [role='alert'] {
+  color: #a82e17;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.answers label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1.5px solid #8b8b89;
+  border-radius: 14px;
+  background: white;
+  padding: 10px 14px;
+  font-size: 15px;
+  min-height: 46px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.answers svg {
+  flex-shrink: 0;
+}
+.answers label:has(:checked) {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.answers label:has(:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+.answers label:has(:focus-visible) {
+  outline: 3px solid #ba3318;
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .profileFlow {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 26px;
+  }
+  .profileFlow aside {
+    position: static;
+  }
+  .profileFlow h1 {
+    margin: 10px 0;
+  }
+  .progressTrack {
+    margin: 12px 0;
+  }
+  .answers label {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}

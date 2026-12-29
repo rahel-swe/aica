@@ -12,7 +12,6 @@ import NotFoundPage from '@/pages/not-found-page';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import RootLayout from '@/layouts/root-layout';
-import PathwayAssessmentLayout from './layouts/pathway-assessment-layout';
 import PathwayAssessmentStepsPage from './pages/pathway-assessment-steps-page';
 import PathwayRecommendedPathwaysLayout from './layouts/pathway-recommendations-layout.tsx';
 import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
@@ -79,26 +78,12 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: 'pathway-assessment',
+        path: 'pathway-assessment/:stepId?',
         element: (
           <RouterProtector>
-            <PathwayAssessmentLayout />
+            <PathwayAssessmentStepsPage />
           </RouterProtector>
         ),
-        children: [
-          {
-            index: true,
-            element: <Navigate to="welcome" replace />,
-          },
-          {
-            path: ':stepId',
-            element: (
-              <RouterProtector>
-                <PathwayAssessmentStepsPage />
-              </RouterProtector>
-            ),
-          },
-        ],
       },
       {
         path: 'pathway-recommendations',

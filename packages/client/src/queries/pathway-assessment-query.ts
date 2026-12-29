@@ -16,7 +16,7 @@ export const usePathwayAssessmentMutationQuery = () => {
     mutationFn: createPathwayAssessmentProfile,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ['pathway-assesment-status'],
+        queryKey: ['pathway-assessment-status'],
       });
 
       queryClient.invalidateQueries({
@@ -45,7 +45,7 @@ export const usePathwayAssessmentDeleteMutationQuery = () => {
     mutationFn: deletePathwayAssessmentStatus,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ['pathway-assesment-status'],
+        queryKey: ['pathway-assessment-status'],
       });
 
       queryClient.invalidateQueries({
