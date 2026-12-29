@@ -20,7 +20,12 @@ function TabItem({ label, to, icon: Icon }: TabItemProps) {
   const isActive = useIsTabActive(false, to);
 
   return (
-    <Link to={to} viewTransition>
+    <Link
+      to={to}
+      aria-label={label}
+      aria-current={isActive ? 'page' : undefined}
+      viewTransition
+    >
       <motion.div
         whileTap={{ scale: 0.96 }}
         // whileHover={{ y: -2 }}

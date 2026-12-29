@@ -16,7 +16,12 @@ function NavItem({ label, to, icon: Icon }: NavItemProps) {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <Link to={to} viewTransition>
+    <Link
+      to={to}
+      aria-label={label}
+      aria-current={isActive ? 'page' : undefined}
+      viewTransition
+    >
       <motion.div
         layout
         onHoverStart={() => setHovered(true)}

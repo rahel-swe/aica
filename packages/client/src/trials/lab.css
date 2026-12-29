@@ -618,3 +618,63 @@
     padding: 8px 12px;
   }
 }
+.lab.desk {
+  background: transparent;
+  color: var(--foreground);
+  max-width: 1100px;
+  margin: auto;
+  min-height: 0;
+}
+.desk h1 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  margin: 0 0 24px;
+}
+.desk .trialCard,
+.today {
+  color: var(--ink);
+}
+.today {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(22px, 3vw, 44px);
+  background: var(--paper);
+  border: 2px solid;
+  border-radius: 26px;
+  gap: 20px;
+}
+.today div {
+  flex: 1;
+}
+.today img {
+  width: 27%;
+}
+.today p {
+  max-width: 55ch;
+}
+.today p,
+.planProgress {
+  margin-block: 16px 22px;
+}
+.planProgress {
+  display: grid;
+  gap: 8px;
+}
+.planProgress progress {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.desk .labActions {
+  margin-block: 18px 32px;
+}
+.desk .labActions a {
+  gap: 8px;
+}
+.desk .trialGrid {
+  margin-top: 20px;
+}
+@media (max-width: 740px) {
+  .today img {
+    display: none;
+  }
+}
