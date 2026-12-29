@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, Scale, ShieldAlert } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { ArrowRight, ChevronDown, Scale, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { PathwayListView } from '@contracts/shared/types/pathway-domain-types';
 import { comparisonPair, durationEstimate } from '@/lib/pathway-comparison';
@@ -21,7 +21,7 @@ export default function PathwayComparison({
   const [selected, setSelected] = useState<string[]>([]);
   const pair = comparisonPair(choices, selected);
   if (!pair) return null;
-  const rows: [string, (item: PathwayListView) => string][] = [
+  const rows: [string, (item: PathwayListView) => ReactNode][] = [
     [
       m.compare_duration(),
       (item) =>
@@ -46,8 +46,15 @@ export default function PathwayComparison({
     [
       m.compare_skills(),
       (item) =>
-        new Intl.ListFormat(getLocale()).format(item.keySkills) ||
-        m.compare_missing(),
+        item.keySkills.length ? (
+          <ul className="list-disc space-y-1 ps-4 font-normal">
+            {item.keySkills.slice(0, 2).map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+        ) : (
+          m.compare_missing()
+        ),
     ],
   ];
   return (
@@ -62,27 +69,33 @@ export default function PathwayComparison({
             <span className="text-muted-foreground">
               {index === 0 ? m.compare_first() : m.compare_second()}
             </span>
-            <select
-              className="mt-2 h-11 w-full rounded-xl border bg-background px-2 font-medium"
-              value={item.id}
-              onChange={(event) =>
-                setSelected(
-                  pair.map((choice, i) =>
-                    i === index ? event.target.value : choice.id
+            <span className="relative mt-2 flex min-h-11 items-center justify-between gap-1 rounded-xl border bg-background px-2 py-2 font-medium focus-within:outline-2 focus-within:outline-offset-2">
+              <span aria-hidden className="[overflow-wrap:anywhere]">
+                {item.title}
+              </span>
+              <ChevronDown aria-hidden className="size-4 shrink-0" />
+              <select
+                className="absolute inset-0 size-full cursor-pointer opacity-0"
+                value={item.id}
+                onChange={(event) =>
+                  setSelected(
+                    pair.map((choice, i) =>
+                      i === index ? event.target.value : choice.id
+                    )
                   )
-                )
-              }
-            >
-              {choices.map((choice) => (
-                <option
-                  key={choice.id}
-                  value={choice.id}
-                  disabled={choice.id === pair[1 - index].id}
-                >
-                  {choice.title}
-                </option>
-              ))}
-            </select>
+                }
+              >
+                {choices.map((choice) => (
+                  <option
+                    key={choice.id}
+                    value={choice.id}
+                    disabled={choice.id === pair[1 - index].id}
+                  >
+                    {choice.title}
+                  </option>
+                ))}
+              </select>
+            </span>
           </label>
         ))}
       </div>

@@ -56,17 +56,8 @@ export default function PathwayListCard({ pathway, isSaved }: Props) {
         <p className="line-clamp-3 leading-6 text-muted-foreground">
           {pathway.summary}
         </p>
-        {pathway.keySkills.length > 0 && (
-          <ul
-            aria-label={m.pathway_card_key_skills_label()}
-            className="flex flex-wrap gap-2"
-          >
-            {pathway.keySkills.slice(0, 3).map((skill) => (
-              <li key={skill} className="rounded-lg bg-muted px-2 py-1 text-xs">
-                {skill}
-              </li>
-            ))}
-          </ul>
+        {pathway.taxonomyNodes?.length > 0 && (
+          <p className="text-sm font-medium">{pathway.taxonomyNodes[0].name}</p>
         )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-sm">
           {durationEstimate(pathway.durationProfile, getLocale()) ??
