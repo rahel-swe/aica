@@ -40,3 +40,20 @@ test('notebook tolerates damaged storage and drops unknown entries', () => {
     readNotebook('{"design":"more","analysis":true,"other":"pass"}')
   ).toEqual({ design: 'more' });
 });
+
+test('every street layout respects the household total and the goal requires two stops', () => {
+  const blocks = cases.planning.households;
+  const homes = blocks.reduce((sum, value) => sum + value, 0);
+  const options = blocks.flatMap((_, first) => {
+    expect(coverage([first])).toBeLessThan(cases.planning.target);
+    return blocks.slice(first + 1).map((_, offset) => {
+      const second = first + 1 + offset;
+      const total = coverage([first, second]);
+      expect(total).toBe(coverage([second, first]));
+      expect(total).toBeLessThanOrEqual(homes);
+      return total;
+    });
+  });
+  expect(options.some((total) => total >= cases.planning.target)).toBe(true);
+  expect(options.some((total) => total < cases.planning.target)).toBe(true);
+});
