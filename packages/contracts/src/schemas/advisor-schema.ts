@@ -55,7 +55,7 @@ export const advisorConversationSchema = z.object({
   userId: z.string(),
   title: z.string(),
   messages: z.array(advisorChatMessageSchema),
-  contextSnapshot: z.record(z.unknown()),
+  contextSnapshot: z.record(z.string(), z.unknown()),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
 });

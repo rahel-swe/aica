@@ -18,12 +18,5 @@ export function getRoadmapProgressTone(progress: number) {
 export function getDifficultyTone(
   difficulty?: RoadmapStepDifficulty
 ): RoadmapStepDifficulty | null {
-  switch (difficulty) {
-    case m.roadmap_difficulty_easy():
-    case m.roadmap_difficulty_medium():
-    case m.roadmap_difficulty_hard():
-      return difficulty;
-    default:
-      return null;
-  }
+  return difficulty ?? null;
 }

@@ -47,7 +47,7 @@ const AssessmentCard = () => {
           <RadioGroup className="" defaultChecked>
             {subjectOptions
               .slice(0, 4)
-              .map(({ label, value, icon: Icon, description }, idx) => (
+              .map(({ label, value, icon: Icon }, idx) => (
                 <FieldLabel
                   key={value}
                   className="max-w-md mx-auto backdrop-blur-xl relative rounded-full"

@@ -48,8 +48,6 @@ import {
   Star, // create (impact)
   Users as UsersImpact, // people (impact) — same icon, different context
   BookOpen, // discover — same icon, different context
-  Settings2, // systems
-  PenLine, // express
   // ── Goals
   DollarSign, // money
   Scale, // balance

@@ -1,7 +1,6 @@
 import { AdvisorMobileDrawer } from './advisor-mobile-drawer';
 import CloseAdvisor from './close-advisor';
 import StartNewConversation from './start-new-conversation';
-import { m } from '../../paraglide/messages';
 
 export function AdvisorChatHeader() {
   return (
