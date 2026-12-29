@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button';
 
 import { usePathwaysQuery } from '@/queries/pathway-query';
 import { usePathwaysStore } from '@/stores/pathways-store';
-import { useSavedStore } from '@/stores/saved-resource-store';
+import { useSavedIds } from '@/queries/saved-resource-query';
 import { useNavigate } from 'react-router-dom';
 import { m } from '@/paraglide/messages';
 
@@ -25,13 +25,9 @@ export default function ExplorePage() {
   const { search, type, setSearch, setType } = usePathwaysStore();
   const navigate = useNavigate();
 
-  const loadSaved = useSavedStore((s) => s.loadSaved);
+  const bookmarks = useSavedIds();
 
   const [inputValue, setInputValue] = useState(search);
-
-  useEffect(() => {
-    loadSaved();
-  }, [loadSaved]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -100,7 +96,14 @@ export default function ExplorePage() {
           </Button>
         </div>
 
-        {/* ONLY PATHWAYS LOADING */}
+        {bookmarks.isError && (
+          <p role="alert">
+            {m.error_page_message()}{' '}
+            <Button variant="outline" onClick={() => bookmarks.refetch()}>
+              {m.error_page_retry()}
+            </Button>
+          </p>
+        )}
         {isPending ? (
           <div className="flex justify-center py-20">
             <SpinnerBars />
@@ -113,7 +116,11 @@ export default function ExplorePage() {
           <>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {pathways.map((pathway) => (
-                <PathwayListCard key={pathway.id} pathway={pathway} />
+                <PathwayListCard
+                  key={pathway.id}
+                  pathway={pathway}
+                  isSaved={bookmarks.data?.has(pathway.id)}
+                />
               ))}
             </div>
 

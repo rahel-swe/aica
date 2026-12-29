@@ -1,39 +1,33 @@
 import apiClient from '@/lib/api-client';
+import type { PathwaysListResponse } from '@contracts/shared/types/pathway-domain-types';
 
-export const saveResource = async (data: {
-  userId: string;
-  resourceType: string;
-  resourceId: string;
-}) => {
-  const res = await apiClient.post('/api/saved-resources', data);
-  return res.data;
-};
+const endpoint = '/api/saved-resources';
 
-export const getSavedResources = async (userId: string) => {
-  const res = await apiClient.get('/api/saved-resources', {
-    params: { userId },
-  });
+export async function setPathwaySaved(resourceId: string, saved: boolean) {
+  if (saved) {
+    await apiClient.post(endpoint, { resourceType: 'pathway', resourceId });
+  } else {
+    await apiClient.delete(`${endpoint}/${resourceId}`);
+  }
+}
 
-  return res.data;
-};
+type SavedResource = { resourceId: string | { _id: string } | null };
 
-export const removeSavedResource = async (data: {
-  userId: string;
-  resourceId: string;
-}) => {
-  const { userId, resourceId } = data;
+export async function getSavedIds() {
+  const response = await apiClient.get<{ data: SavedResource[] }>(endpoint);
+  return response.data.data.flatMap(({ resourceId }) =>
+    resourceId
+      ? [typeof resourceId === 'string' ? resourceId : resourceId._id]
+      : []
+  );
+}
 
-  const res = await apiClient.delete(`/api/saved-resources/${resourceId}`, {
-    data: { userId },
-  });
-
-  return res.data;
-};
-
-export const getSavedPathways = async (cursor?: string | null, limit = 12) => {
-  const res = await apiClient.get('/api/saved-resources/pathways', {
-    params: { cursor, limit },
-  });
-
-  return res.data;
-};
+export async function getSavedPathways(cursor: string | null) {
+  const response = await apiClient.get<PathwaysListResponse>(
+    `${endpoint}/pathways`,
+    {
+      params: { cursor, limit: 12 },
+    }
+  );
+  return response.data;
+}

@@ -16,7 +16,7 @@ export default function SavedPathwaysPage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useSavedPathwaysQuery() as any;
+  } = useSavedPathwaysQuery();
 
   if (isPending) return <SpinnerBars />;
 
@@ -25,7 +25,7 @@ export default function SavedPathwaysPage() {
   }
 
   const savedPathways: PathwayListView[] =
-    data?.pages.flatMap((page: any) => (page as any).data.items) ?? [];
+    data?.pages.flatMap((page) => page.data.items) ?? [];
 
   return (
     <div className="p-6">
@@ -60,7 +60,7 @@ export default function SavedPathwaysPage() {
         <>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {savedPathways.map((pathway) => (
-              <PathwayListCard key={pathway.id} pathway={pathway} />
+              <PathwayListCard key={pathway.id} pathway={pathway} isSaved />
             ))}
           </div>
 
@@ -73,7 +73,7 @@ export default function SavedPathwaysPage() {
               >
                 {isFetchingNextPage
                   ? m.common_loading()
-                  : m.saved_pathways_enroll_cta()}
+                  : m.explore_load_more()}
               </button>
             </div>
           )}

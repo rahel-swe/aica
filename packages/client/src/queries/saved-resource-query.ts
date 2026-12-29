@@ -1,36 +1,52 @@
-import { useQuery } from '@tanstack/react-query';
-import { getSavedResources } from '@/services/saved-resource-service';
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { getSavedPathways } from '@/services/saved-resource-service';
-import type { PathwayListView } from '@contracts/shared/types/pathway-domain-types';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
+import {
+  getSavedIds,
+  getSavedPathways,
+  setPathwaySaved,
+} from '@/services/saved-resource-service';
+import { authClient } from '@/lib/auth-client';
+import { getLocale } from '@/paraglide/runtime';
 
-type SavedPathwaysPayload = {
-  items: PathwayListView[];
-  nextCursor?: string | null;
-  hasMore: boolean;
-};
+function useUserId() {
+  return authClient.useSession().data?.user.id;
+}
 
-type SavedPathwaysResponse = {
-  success: boolean;
-  data: SavedPathwaysPayload;
-  message?: string;
-};
-
-export const useSavedResourcesQuery = (userId: string) => {
+export function useSavedIds() {
+  const userId = useUserId();
   return useQuery({
-    queryKey: ['saved-resources', userId],
-    queryFn: () => getSavedResources(userId),
+    queryKey: ['saved-ids', userId],
+    queryFn: getSavedIds,
+    enabled: !!userId,
+    select: (ids) => new Set(ids),
   });
-};
+}
 
-export const useSavedPathwaysQuery = (initialCursor?: string | null) => {
+export function useSavedPathwaysQuery() {
+  const userId = useUserId();
   return useInfiniteQuery({
-    queryKey: ['saved-pathways'],
-    queryFn: ({ pageParam = initialCursor || null }) =>
-      getSavedPathways(pageParam),
-
+    queryKey: ['saved-pathways', userId, getLocale()],
+    enabled: !!userId,
+    queryFn: ({ pageParam }) => getSavedPathways(pageParam),
     getNextPageParam: (lastPage) => lastPage.data.nextCursor,
-
     initialPageParam: null as string | null,
   });
-};
+}
+
+export function useBookmark(pathwayId: string) {
+  const userId = useUserId();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (saved: boolean) => setPathwaySaved(pathwayId, saved),
+    onSuccess: async () => {
+      await Promise.all([
+        client.invalidateQueries({ queryKey: ['saved-ids', userId] }),
+        client.invalidateQueries({ queryKey: ['saved-pathways', userId] }),
+      ]);
+    },
+  });
+}
