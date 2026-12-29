@@ -17,3 +17,11 @@ Serve learners weighing a first study or career choice, especially those compari
 4. If learners understand the trade-offs but still cannot decide, pilot one small real-world trial per popular pathway with educators. Only expand if follow-up shows trials help learners commit or rule out a choice. Local credential verification needs a named source, region and review date before expansion.
 
 Return value should come from a saved decision and progress on a real plan. Avoid an engagement feed, generic chatbot, opaque rankings, and promises of enrollment. Defer a platform rewrite and more model calls. Follow [Addy Osmani's workflow](https://addyosmani.com/blog/ai-coding-workflow/) with a written scope, small changes and independent checks.
+
+## Shipped for review
+
+[Desktop comparison](screenshots/en-desktop.png) · [Pashto on mobile](screenshots/ps-mobile.png) · [Persian on mobile](screenshots/fa-mobile.png)
+
+Captured from the production client with catalog fixtures and a simulated account. Bookmarks persist on the server. The comparison starts with the latest two saves and keeps the chosen pair only while the page is mounted. Use Load More to include older saves.
+
+The production entry script fell from 841.59 to 520.22 kB gzip by deferring Advisor and the celebration screen. These are Vite build estimates on this branch before and after route splitting. They exclude fonts, CSS and API data. The next performance check should measure load time on a low-end phone before splitting further.
