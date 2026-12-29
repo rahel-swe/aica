@@ -63,5 +63,6 @@
   "select": "Choose",
   "required": "Choose an answer to continue.",
   "generating": "Finding your pathways…",
-  "retryGeneration": "Your answers are saved. Retry matching."
+  "retryGeneration": "Your answers are saved. Retry matching.",
+  "showPassword": "Show password"
 }

@@ -60,12 +60,9 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col px-4 py-10 space-y-4 max-w-md w-full mx-auto">
-      <div className="space-y-4 text-center px-10">
-        <h1 className="text-5xl font-semibold uppercase">
-          {' '}
-          {m.auth_sign_in_welcome_back()}
-        </h1>
+    <div className="space-y-6 w-full">
+      <div className="space-y-3">
+        <h1 className="text-4xl"> {m.auth_sign_in_welcome_back()}</h1>
         <p className="text-md">{m.auth_sign_in_description()}</p>
       </div>
 
@@ -76,6 +73,8 @@ export default function SignInPage() {
             <Label htmlFor="email">{m.auth_email_label()}</Label>
             <Input
               id="email"
+              type="email"
+              autoComplete="email"
               {...register('email')}
               disabled={isSubmitting}
               placeholder={m.auth_email_placeholder()}
@@ -94,6 +93,7 @@ export default function SignInPage() {
               name="password"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="current-password"
                   {...field}
                   placeholder={m.auth_password_placeholder()}
                   disabled={isSubmitting}
@@ -115,7 +115,7 @@ export default function SignInPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="py-6.5 w-min mx-auto px-10"
+            className="pill blue w-full"
           >
             {m.auth_sign_in_title()}
             {isSubmitting ? (

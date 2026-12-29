@@ -1,22 +1,31 @@
+import { trialCopy } from '@/trials/copy';
 import { forwardRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
 type PasswordInputProps = {
   value: string;
+  name?: string;
+  autoComplete?: string;
   disabled?: boolean;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
 };
 
 const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
-  ({ value, onChange, disabled, placeholder = 'Password' }, ref) => {
+  (
+    { name, autoComplete, value, onChange, disabled, placeholder = 'Password' },
+    ref
+  ) => {
     const [showPassword, setShowPassword] = useState(false);
 
     return (
       <div className="relative">
         <Input
-          ref={ref} // 👈 THIS is the key
+          ref={ref}
+          id={name}
+          name={name}
+          autoComplete={autoComplete}
           type={showPassword ? 'text' : 'password'}
           value={value}
           disabled={disabled}
@@ -29,7 +38,9 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           type="button"
           onClick={() => setShowPassword((prev) => !prev)}
           className="absolute inset-e-4 top-1/2 -translate-y-1/2 text-muted-foreground"
-          tabIndex={-1} // 👈 prevents stealing focus when tabbing
+          aria-label={trialCopy().showPassword}
+          aria-pressed={showPassword}
+          aria-controls={name}
         >
           {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
         </button>
