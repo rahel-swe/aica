@@ -29,6 +29,29 @@ export function durationEstimate(
   const min = months ? estimatedMonthsMin : estimatedYearsMin;
   const max = months ? estimatedMonthsMax : estimatedYearsMax;
   if (min == null || max == null || min > max) return null;
+  // Some browsers fall back to English units in Pashto. Words also keep
+  // the range unambiguous in right-to-left layouts.
+  if (locale === 'ps' || locale === 'fa') {
+    const { format } = new Intl.NumberFormat(locale, {
+      numberingSystem: 'arabext',
+    });
+    if (locale === 'fa') {
+      const range =
+        min === max ? format(min) : `${format(min)} تا ${format(max)}`;
+      return `${range} ${months ? 'ماه' : 'سال'}`;
+    }
+    if (min !== max) {
+      return `له ${format(min)} تر ${format(max)} ${months ? 'میاشتو' : 'کلونو'} پورې`;
+    }
+    const unit = months
+      ? min === 1
+        ? 'میاشت'
+        : 'میاشتې'
+      : min === 1
+        ? 'کال'
+        : 'کاله';
+    return `${format(min)} ${unit}`;
+  }
   const format = new Intl.NumberFormat(locale, {
     style: 'unit',
     unit: months ? 'month' : 'year',

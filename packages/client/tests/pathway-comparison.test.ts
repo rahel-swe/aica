@@ -32,3 +32,12 @@ test('missing or partial estimates never suggest a fixed duration', () => {
   expect(durationEstimate({}, 'en')).toBeNull();
   expect(durationEstimate({ estimatedYearsMax: 4 }, 'en')).toBeNull();
 });
+
+test('RTL duration ranges use local units and unambiguous word order', () => {
+  const years = { estimatedYearsMin: 4, estimatedYearsMax: 12 };
+  expect(durationEstimate(years, 'ps')).toBe('له ۴ تر ۱۲ کلونو پورې');
+  expect(durationEstimate(years, 'fa')).toBe('۴ تا ۱۲ سال');
+  expect(
+    durationEstimate({ estimatedMonthsMin: 1, estimatedMonthsMax: 1 }, 'ps')
+  ).toBe('۱ میاشت');
+});
