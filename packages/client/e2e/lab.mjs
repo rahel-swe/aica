@@ -1,0 +1,208 @@
+// Real browser and production components. Only HTTP responses are stubbed.
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { preview } from 'vite';
+
+const server = process.env.AICA_TEST_URL
+  ? null
+  : await preview({
+      configFile: false,
+      preview: { host: '127.0.0.1', port: 4291, strictPort: true },
+    });
+const base = process.env.AICA_TEST_URL || 'http://127.0.0.1:4291';
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+});
+const errors = [];
+const page = await browser.newPage({
+  baseURL: base,
+  viewport: { width: 1280, height: 900 },
+});
+page.setDefaultTimeout(90000);
+page.on('pageerror', (error) => errors.push(error.message));
+const button = (name) => page.getByRole('button', { name, exact: true });
+const screenshot = async (name) => {
+  if (process.env.AICA_SCREENSHOTS) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: process.env.AICA_SCREENSHOTS + '/' + name + '.png',
+    });
+  }
+};
+const fit = async () =>
+  assert(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth
+    ),
+    'page should fit viewport'
+  );
+let loggedIn = false;
+const writes = [];
+let generationAttempts = 0;
+await page.route('**/api/**', async (route) => {
+  const request = route.request();
+  const path = new URL(request.url()).pathname;
+  const headers = {
+    'Access-Control-Allow-Origin': base,
+    'Access-Control-Allow-Credentials': 'true',
+    'Access-Control-Allow-Headers': 'content-type',
+  };
+  if (request.method() === 'OPTIONS')
+    return route.fulfill({ status: 204, headers });
+  if (request.method() === 'POST') writes.push(path);
+  let json = { success: true, data: {} };
+  let status = 200;
+  if (path.endsWith('/get-session'))
+    json = loggedIn
+      ? {
+          session: {
+            id: 'session',
+            userId: 'student',
+            expiresAt: '2099-01-01',
+          },
+          user: { id: 'student', name: 'Sam', email: 'sam@example.org' },
+        }
+      : null;
+  if (path.endsWith('/dashboard'))
+    json.data = {
+      profile: { name: 'Sam' },
+      recommendation: { hasRecommendations: true },
+      nextActionType: 'continue_roadmap',
+      roadmap: {
+        hasRoadmap: true,
+        progressPercent: 25,
+        completedSteps: 1,
+        totalSteps: 4,
+        title: 'Studio practice',
+        nextStep: { title: 'Interview two commuters', estimatedTime: '20 min' },
+      },
+    };
+  if (path.endsWith('/users/me'))
+    json.data = { assessments: { pathwayAssessmentCompleted: true } };
+  if (path.endsWith('/pathway-assessment/submit')) {
+    assert.equal(Object.keys(request.postDataJSON()).length, 9);
+    json.data = { submissionId: 's', savedAt: new Date().toISOString() };
+  }
+  if (path.endsWith('/recommendations/generate') && ++generationAttempts === 1)
+    status = 503;
+  if (path.endsWith('/recommendations/me'))
+    json.data = { domains: [], pathways: [] };
+  await route.fulfill({ status, headers, json });
+});
+
+try {
+  await page.goto('/');
+  await page.locator('.trialCard').first().waitFor();
+  assert.equal(await page.locator('.trialCard').count(), 3);
+  await screenshot('lab');
+  await page.locator('.design').first().click();
+  await button('Travel offers').click();
+  await button('Continue').click();
+  await button('Check my work').click();
+  await page.getByRole('alert').waitFor();
+  await button('Active ticket').click();
+  await button('Show ticket').click();
+  await button('Check my work').click();
+  await button('I want more').click();
+  await page.getByRole('link', { name: /Explore this pathway/ }).click();
+  await page.locator('#password').waitFor();
+  assert.equal(new URL(page.url()).search, '?trial=design');
+  await button('Show password').click();
+  assert.equal(await page.locator('#password').getAttribute('type'), 'text');
+  await screenshot('sign-in');
+  await page.locator('a[href="/auth/sign-up?trial=design"]').click();
+  await page.locator('#confirmPassword').waitFor();
+  await page.locator('a[href="/try/design"]').click();
+  await page.locator('.notelink').click();
+  await page.reload();
+  await page.locator('.entry.design').waitFor();
+  await page.getByRole('button', { name: /Remove note/ }).click();
+  assert.equal(await page.locator('.entry').count(), 0);
+  await page.locator('.labLogo').click();
+  await page.locator('.analysis').first().click();
+  await button('Completion rate').click();
+  assert.match(await page.locator('.plot').innerText(), /80%/);
+  await page.locator('.course').nth(1).click();
+  await button('Check my work').click();
+  await button('Still curious').click();
+  await page.locator('.labLogo').click();
+  await page.locator('.planning').first().click();
+  await page.setViewportSize({ width: 360, height: 800 });
+  const stops = page.locator('.street button');
+  await stops.nth(0).click();
+  await stops.nth(7).click();
+  await button('Check my work').click();
+  await page.getByRole('alert').waitFor();
+  await stops.nth(0).click();
+  await stops.nth(7).click();
+  await stops.nth(1).click();
+  await stops.nth(5).click();
+  await fit();
+  await screenshot('bus');
+  await button('Check my work').click();
+  await button('Not for me').click();
+  assert.deepEqual(writes, [], 'trials must work without sending account data');
+  console.log(
+    'PASS guest trials, incorrect decisions, recovery, local notebook, mobile layout'
+  );
+
+  for (const locale of ['fa', 'ps']) {
+    await page
+      .context()
+      .addCookies([{ name: 'PARAGLIDE_LOCALE', value: locale, url: base }]);
+    await page.goto('/');
+    await page.waitForSelector('html[dir=rtl] .trialCard');
+    await fit();
+    await screenshot('lab-' + locale);
+  }
+  console.log('PASS Persian and Pashto phone layouts');
+  loggedIn = true;
+  await page
+    .context()
+    .addCookies([{ name: 'PARAGLIDE_LOCALE', value: 'en', url: base }]);
+  await page.setViewportSize({ width: 1280, height: 960 });
+  await page.goto('/app/dashboard');
+  await page.getByText('Interview two commuters').waitFor();
+  assert.equal(await page.locator('progress').getAttribute('value'), '25');
+  await screenshot('dashboard');
+  await page.goto('/pathway-assessment/welcome');
+  const next = button('Next');
+  const answer = async (id) =>
+    page
+      .locator('#' + id + ' label')
+      .first()
+      .click();
+  await next.click();
+  await page.getByRole('alert').waitFor();
+  const strengths = page.locator('#strengths label');
+  for (let i = 0; i < 3; i++) await strengths.nth(i).click();
+  assert(await strengths.nth(3).locator('input').isDisabled());
+  await answer('subjects');
+  await answer('passions');
+  await screenshot('profile');
+  await next.click();
+  await button('Back').click();
+  assert.equal(await page.locator('#strengths :checked').count(), 3);
+  await next.click();
+  for (const id of ['learningPreference', 'workStyle', 'workEnvironment'])
+    await answer(id);
+  await next.click();
+  for (const id of ['collaborationStyle', 'impact', 'goals']) await answer(id);
+  await button('See my matches').click();
+  await page.getByText('Your answers are saved. Retry matching.').waitFor();
+  assert.equal(new URL(page.url()).pathname, '/pathway-assessment/welcome');
+  await button('See my matches').click();
+  await page.waitForURL('**/pathway-recommendations');
+  assert.deepEqual(writes, [
+    '/api/pathway-assessment/submit',
+    '/api/recommendations/generate',
+    '/api/recommendations/generate',
+  ]);
+  console.log(
+    'PASS dashboard, chapter limits, backtracking and retry without duplicate submission'
+  );
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+  await server?.close();
+}

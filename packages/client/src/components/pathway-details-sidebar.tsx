@@ -1,13 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { ScrollArea } from './ui/scroll-area';
 import { usePathwaysStore } from '@/stores/pathways-store';
 import { usePathwaySidebarQuery } from '@/queries/pathway-infinite-sidebar-query';
 
 export default function PathwaySidebar() {
-  const navigate = useNavigate();
-
   const { search, type } = usePathwaysStore();
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } =
@@ -51,16 +49,16 @@ export default function PathwaySidebar() {
         <ScrollArea className="h-full">
           <div className="flex-1 p-2 space-y-2 h-full">
             {pathways.map((item) => (
-              <div
-                key={item._id}
-                onClick={() => navigate(`/app/pathways/${item.slug}`)}
+              <Link
+                key={item.id}
+                to={`/app/pathways/${item.slug}`}
                 className="
-                  cursor-pointer rounded-lg px-3 py-2 text-sm transition
+                  block rounded-lg px-3 py-2 text-sm transition
                   hover:bg-muted
                 "
               >
                 {item.title}
-              </div>
+              </Link>
             ))}
 
             <div ref={loadMoreRef} className="h-10" />

@@ -1,5 +1,6 @@
 import { authClient } from '@/lib/auth-client';
-import { Bell, Search, Settings } from 'lucide-react';
+import { m } from '@/paraglide/messages';
+import { Bookmark, Search, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { useIsTabActive } from '@/hooks/use-active-tab';
@@ -40,22 +41,36 @@ export default function AppHeader({ className }: { className?: string }) {
           {/* Right Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
             {!isMobile && (
-              <Link to="/app/explore" viewTransition>
-                <Button variant={'outline'} size={'icon-lg'}>
-                  <Search className="size-5" />
-                </Button>
-              </Link>
+              <Button asChild variant="outline" size="icon-lg">
+                <Link
+                  to="/app/explore"
+                  aria-label={m.nav_explore()}
+                  viewTransition
+                >
+                  <Search aria-hidden className="size-5" />
+                </Link>
+              </Button>
             )}
-            <Button variant={'outline'} size={'icon-lg'}>
-              <Bell className="size-5" />
-            </Button>
-
-            {isMobile && (
-              <Link to="/app/settings" viewTransition>
-                <Button variant={'outline'} size={'icon-lg'}>
-                  <Settings className="size-5" />
-                </Button>
+            <Button asChild variant="outline" size="icon-lg">
+              <Link
+                to="/app/saved-pathways"
+                aria-label={m.nav_saved_pathways()}
+                title={m.nav_saved_pathways()}
+                viewTransition
+              >
+                <Bookmark aria-hidden className="size-5" />
               </Link>
+            </Button>
+            {isMobile && (
+              <Button asChild variant="outline" size="icon-lg">
+                <Link
+                  to="/app/settings"
+                  aria-label={m.nav_settings()}
+                  viewTransition
+                >
+                  <Settings aria-hidden className="size-5" />
+                </Link>
+              </Button>
             )}
 
             {/* Profile */}

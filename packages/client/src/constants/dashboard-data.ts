@@ -46,23 +46,3 @@ export const DASHBOARD_NEXT_ACTION_DATA: Record<
     href: '/app/roadmap',
   },
 };
-
-export const DASHBOARD_STATUS_META = {
-  needs_onboarding: m.dashboard_status_needs_onboarding(),
-  needs_recommendations: m.dashboard_status_needs_recommendations(),
-  needs_roadmap_setup: m.dashboard_status_needs_roadmap_setup(),
-  needs_roadmap: m.dashboard_status_needs_roadmap(),
-  active: m.dashboard_status_active(),
-} as const;
-
-export const ROADMAP_PROGRESS_THRESHOLDS = {
-  excellent: 80,
-  good: 50,
-  growing: 20,
-} as const;
-
-export const DIFFICULTY_LABELS = {
-  easy: m.roadmap_difficulty_easy(),
-  medium: m.roadmap_difficulty_medium(),
-  hard: m.roadmap_difficulty_hard(),
-} as const;

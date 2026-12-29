@@ -48,8 +48,6 @@ import {
   Star, // create (impact)
   Users as UsersImpact, // people (impact) — same icon, different context
   BookOpen, // discover — same icon, different context
-  Settings2, // systems
-  PenLine, // express
   // ── Goals
   DollarSign, // money
   Scale, // balance
@@ -73,7 +71,6 @@ import type {
 import { m } from '../paraglide/messages';
 
 export type PathwayAssessmentStepId =
-  | 'welcome'
   | 'strengths'
   | 'passions'
   | 'subjects'
@@ -82,8 +79,7 @@ export type PathwayAssessmentStepId =
   | 'work-environment'
   | 'collaboration-style'
   | 'impact'
-  | 'goals'
-  | 'finish';
+  | 'goals';
 
 export type PathwayAssessmentStepType =
   | 'intro'
@@ -100,29 +96,11 @@ export type PathwayAssessmentOption = {
 
 export type PathwayAssessmentStep = {
   id: PathwayAssessmentStepId;
-  type: PathwayAssessmentStepType;
+  type: 'multi-select' | 'single-select';
   title: string;
-  description?: string;
-  helperText?: string;
-  cta?: string;
-  fieldName?: keyof PathwayAssessmentFormValues;
-  minSelect?: number;
+  fieldName: keyof PathwayAssessmentFormValues;
   maxSelect?: number;
-  options?: PathwayAssessmentOption[];
-};
-
-export const PATHWAY_ASSESSMENT_STORAGE_KEY = 'aica-onboarding-draft';
-
-export const pathwayAssessmentDefaultValues: PathwayAssessmentFormValues = {
-  strengths: [],
-  passions: [],
-  subjects: '' as PathwayAssessmentSubject,
-  learningPreference: [],
-  workStyle: [],
-  workEnvironment: [],
-  collaborationStyle: '' as PathwayAssessmentCollaborationStyle,
-  impact: [],
-  goals: '' as PathwayAssessmentGoal,
+  options: PathwayAssessmentOption[];
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -570,20 +548,10 @@ const goalOptions: PathwayAssessmentOption[] = [
 
 export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
   {
-    id: 'welcome',
-    type: 'intro',
-    title: m.pathway_assessment_welcome_title(),
-    description: m.pathway_assessment_welcome_description(),
-    helperText: m.pathway_assessment_welcome_helper(),
-    cta: m.pathway_assessment_welcome_cta(),
-  },
-  {
     id: 'strengths',
     type: 'multi-select',
     title: m.pathway_assessment_strengths_title(),
-    helperText: m.pathway_assessment_strengths_helper(),
     fieldName: 'strengths',
-    minSelect: 1,
     maxSelect: 3,
     options: strengthOptions,
   },
@@ -592,9 +560,7 @@ export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
     id: 'passions',
     type: 'multi-select',
     title: m.pathway_assessment_passions_title(),
-    helperText: m.pathway_assessment_passions_helper(),
     fieldName: 'passions',
-    minSelect: 1,
     maxSelect: 3,
     options: passionOptions,
   },
@@ -603,7 +569,6 @@ export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
     id: 'subjects',
     type: 'single-select',
     title: m.pathway_assessment_subjects_title(),
-    helperText: m.pathway_assessment_subjects_helper(),
     fieldName: 'subjects',
     options: subjectOptions,
   },
@@ -612,9 +577,7 @@ export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
     id: 'learning-preference',
     type: 'multi-select',
     title: m.pathway_assessment_learning_preference_title(),
-    helperText: m.pathway_assessment_learning_preference_helper(),
     fieldName: 'learningPreference',
-    minSelect: 1,
     maxSelect: 3,
     options: learningPreferenceOptions,
   },
@@ -623,9 +586,7 @@ export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
     id: 'work-style',
     type: 'multi-select',
     title: m.pathway_assessment_work_style_title(),
-    helperText: m.pathway_assessment_work_style_helper(),
     fieldName: 'workStyle',
-    minSelect: 1,
     maxSelect: 2,
     options: workStyleOptions,
   },
@@ -633,15 +594,14 @@ export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
     id: 'work-environment',
     type: 'multi-select',
     title: m.pathway_assessment_environment_title(),
-    helperText: m.pathway_assessment_environment_helper(),
     fieldName: 'workEnvironment',
+    maxSelect: 2,
     options: environmentOptions,
   },
   {
     id: 'collaboration-style',
     type: 'single-select',
     title: m.pathway_assessment_collaboration_title(),
-    helperText: m.pathway_assessment_collaboration_helper(),
     fieldName: 'collaborationStyle',
     options: collaborationStyleOptions,
   },
@@ -650,9 +610,7 @@ export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
     id: 'impact',
     type: 'multi-select',
     title: m.pathway_assessment_impact_title(),
-    helperText: m.pathway_assessment_impact_helper(),
     fieldName: 'impact',
-    minSelect: 1,
     maxSelect: 2,
     options: impactOptions,
   },
@@ -661,17 +619,7 @@ export const PATHWAY_ASSESSMENT_STEPS: PathwayAssessmentStep[] = [
     id: 'goals',
     type: 'single-select',
     title: m.pathway_assessment_goals_title(),
-    helperText: m.pathway_assessment_goals_helper(),
     fieldName: 'goals',
     options: goalOptions,
   },
-
-  {
-    id: 'finish',
-    type: 'cta',
-    title: m.pathway_assessment_finish_title(),
-    description: m.pathway_assessment_finish_description(),
-    helperText: m.pathway_assessment_finish_helper(),
-    cta: m.pathway_assessment_finish_cta(),
-  },
-] as const;
+];

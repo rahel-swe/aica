@@ -31,88 +31,31 @@
   "nav_how_it_works": "How It Works",
   "nav_for_you": "For You",
 
-  "landing_hero_title_line_1": "Discover your",
-  "landing_hero_title_line_2": "right path",
 
-  "landing_hero_description": "AICA analyzes your strengths, interests, and goals — delivering personalized academic and career guidance with a concrete roadmap you can act on today.",
 
-  "landing_hero_start_assessment": "Start Free Assessment",
-  "landing_hero_how_it_works": "See How It Works",
 
-  "landing_hero_students_guided": "students guided",
 
-  "landing_hero_top_match": "Top Match:",
-  "landing_hero_match_score": "Match Score",
-  "landing_assessment_card_title": "Profile Assessment",
-  "landing_hero_top_match_example": "UX Design",
 
-  "landing_hero_heading": "Your Learning Journey Starts Here",
-  "landing_hero_subheading": "Discover personalized pathways tailored to your goals.",
-  "landing_cta_get_started": "Get Started Free",
-  "landing_cta_sign_in": "Already have an account? Sign In",
 
-  "landing_stats_students_guided": "Students Guided",
-  "landing_stats_career_pathways": "Career Pathways",
-  "landing_stats_match_satisfaction": "Match Satisfaction",
-  "landing_stats_to_your_roadmap": "To Your Roadmap",
 
-  "landing_problem_heading": "The guidance gap is real.",
-  "landing_problem_subheading": "Every year, millions make critical decisions with generic advice that doesn't reflect who they truly are.",
 
-  "landing_problem_academic_mismatch_title": "Academic Mismatch",
-  "landing_problem_academic_mismatch_description": "Students choose faculties based on family pressure or surface-level tests — not on their actual strengths, interests, or long-term ambitions.",
 
-  "landing_problem_decision_paralysis_title": "Decision Paralysis",
-  "landing_problem_decision_paralysis_description": "With hundreds of pathways and conflicting advice, most people freeze. The options feel endless and the right answer invisible.",
 
-  "landing_problem_personalized_guidance_title": "No Personalized Guidance",
-  "landing_problem_personalized_guidance_description": "Traditional counseling can't scale. Most students never receive advice genuinely tailored to who they are — and what they could become.",
 
-  "landing_how_it_works_heading": "Three steps to clarity.",
 
-  "landing_how_it_works_step1_title": "Build Your Profile",
-  "landing_how_it_works_step1_description": "Complete a guided assessment covering interests, strengths, and goals. Designed for real alignment — not surface-level personality tests.",
-  "landing_how_it_works_step1_pill": "~5 min · Private",
 
-  "landing_how_it_works_step2_title": "AI-Powered Matching",
-  "landing_how_it_works_step2_description": "AICA maps your profile against 200+ curated pathways with full transparency. You always understand why a path was suggested.",
-  "landing_how_it_works_step2_pill": "Instant · Explainable",
 
-  "landing_how_it_works_step3_title": "Get Your Roadmap",
-  "landing_how_it_works_step3_description": "Receive a concrete action plan: faculties, courses, skills to build, and next steps — all tailored to your exact profile.",
-  "landing_how_it_works_step3_pill": "Full plan · Actionable",
 
-  "landing_roadmap_heading_line1": "Your roadmap,",
-  "landing_roadmap_heading_line2": "in minutes.",
 
-  "landing_roadmap_description": "After your assessment, AICA generates a step-by-step plan tailored to your exact profile — not a template, a personalized roadmap you can start following today.",
 
-  "landing_roadmap_feature_1": "Clear steps from where you are to where you want to be",
-  "landing_roadmap_feature_2": "Specific courses, certifications, and skills per step",
-  "landing_roadmap_feature_3": "Progress tracking as your goals evolve over time",
 
-  "landing_roadmap_button": "See My Roadmap",
 
-  "landing_features_heading_line1": "Everything to decide",
-  "landing_features_heading_line2": "with confidence.",
 
-  "landing_feature_profile_title": "Deep User Profiling",
-  "landing_feature_profile_description": "Structured inputs capturing interests, strengths, values, and goals — going far beyond surface-level personality tests.",
 
-  "landing_feature_matching_title": "Intelligent Matching",
-  "landing_feature_matching_description": "Profile-based rules compare you against 200+ pathways with full transparency — you always see why each path was recommended.",
 
-  "landing_feature_ai_explanation_title": "AI-Generated Explanations",
-  "landing_feature_ai_explanation_description": "Every recommendation comes with personalized reasoning, helping you understand and own your decision completely.",
 
-  "landing_feature_roadmaps_title": "Personalized Roadmaps",
-  "landing_feature_roadmaps_description": "Concrete next steps, suggested qualifications, and skill-building plans tailored to your specific chosen path.",
 
-  "landing_feature_learning_title": "Learning Pathway Curation",
-  "landing_feature_learning_description": "Discover relevant courses, certifications, and resources filtered to your level and available time commitment.",
 
-  "landing_feature_progress_title": "Progress Tracking",
-  "landing_feature_progress_description": "Monitor your exploration journey, revisit past assessments, and update your profile as your goals evolve.",
 
   "for_who_title": "Built for people at crossroads.",
 
@@ -139,17 +82,8 @@
 
   "testimonials_heading": "Real people, real clarity.",
 
-  "testimonial_1_quote": "I was completely stuck between Engineering and Product Design for two years. AICA helped me see that my strengths pointed clearly toward HCI. Best decision I've made.",
-  "testimonial_1_name": "Sarah M.",
-  "testimonial_1_role": "Studying Human-Computer Interaction",
 
-  "testimonial_2_quote": "After 6 years in accounting I needed a change but had no idea where to start. The roadmap AICA gave me helped me transition into data analytics in under a year.",
-  "testimonial_2_name": "James K.",
-  "testimonial_2_role": "Data Analyst at a FinTech startup",
 
-  "testimonial_3_quote": "Every counselor told me to 'follow my passion' with no guidance. AICA showed me specific faculties, why they fit me, and exactly what skills to build first.",
-  "testimonial_3_name": "Nadia R.",
-  "testimonial_3_role": "Computer Science student, 2nd year",
 
   "cta_title_line1": "Ready to find",
   "cta_title_line2": "your path?",
@@ -158,27 +92,10 @@
   "cta_secondary_button": "Learn More",
   "cta_footer_note": "No credit card, No account, 5 minutes",
 
-  "footer_brand_description": "AI-powered guidance for academic and career decisions.",
 
-  "footer_section_product": "Product",
-  "footer_product_features": "Features",
-  "footer_product_how_it_works": "How It Works",
-  "footer_product_pricing": "Pricing",
-  "footer_product_changelog": "Changelog",
 
-  "footer_section_company": "Company",
-  "footer_company_about": "About",
-  "footer_company_blog": "Blog",
-  "footer_company_careers": "Careers",
-  "footer_company_contact": "Contact",
 
-  "footer_section_legal": "Legal",
-  "footer_legal_privacy": "Privacy Policy",
-  "footer_legal_terms": "Terms of Service",
-  "footer_legal_cookies": "Cookie Policy",
 
-  "footer_copyright": "© {{year}} AICA. All rights reserved.",
-  "footer_tagline": "Built with TypeScript · Powered by AI",
 
   "auth_sign_in_title": "Sign In",
   "auth_sign_in_email_label": "Email",
@@ -597,6 +514,25 @@
   "explore_load_more": "Load More",
   "explore_loading_more": "Loading...",
 
+  "compare_intro": "Compare two paths before you commit to a plan.",
+  "compare_more": "Save another pathway to compare it with this one.",
+  "compare_title": "Compare pathways",
+  "compare_first": "First pathway",
+  "compare_second": "Second pathway",
+  "compare_duration": "Full journey · estimate",
+  "compare_window": "First roadmap",
+  "compare_degree": "Degree",
+  "compare_required": "Required",
+  "compare_preferred": "Preferred",
+  "compare_optional": "Optional",
+  "compare_not_required": "Not required",
+  "compare_license": "Professional license",
+  "compare_none": "No requirement listed",
+  "compare_unknown": "Estimate unavailable",
+  "compare_local": "Check local licensing and admission rules before making a plan.",
+  "compare_details": "View pathway",
+  "compare_skills": "Skills to build",
+  "compare_missing": "Not listed",
   "saved_pathways_title": "Saved Pathways",
   "saved_pathways_empty": "You haven't saved any pathways yet.",
   "saved_pathways_explore_cta": "Explore Pathways",

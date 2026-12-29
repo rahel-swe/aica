@@ -1,155 +1,73 @@
-import { Badge } from '@/components/ui/badge';
+import { durationEstimate } from '@/lib/pathway-comparison';
+import { getLocale } from '@/paraglide/runtime';
+import { Bookmark, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
-
-import {
-  ArrowRight,
-  Clock3,
-  Layers3,
-  ShieldAlert,
-  Bookmark,
-} from 'lucide-react';
-
-import { useNavigate } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
-import { useSavedStore } from '@/stores/saved-resource-store';
 import { m } from '@/paraglide/messages';
-
+import { useBookmark } from '@/queries/saved-resource-query';
 import type { PathwayListView } from '@contracts/shared/types/pathway-domain-types';
 
 type Props = {
   pathway: PathwayListView;
+  isSaved: boolean | undefined;
 };
 
-export default function PathwayListCard({ pathway }: Props) {
-  const navigate = useNavigate();
-
-  const queryClient = useQueryClient();
-  const { savedIds, toggleSave } = useSavedStore();
-
-  const isSaved = savedIds.includes(pathway.id);
-
-  const handleClick = () => {
-    navigate(`/app/pathways/${pathway.slug}`);
+export default function PathwayListCard({ pathway, isSaved }: Props) {
+  const bookmark = useBookmark(pathway.id);
+  const types = {
+    study: m.pathway_type_study,
+    career: m.pathway_type_career,
+    hybrid: m.pathway_type_hybrid,
   };
-
+  const action = isSaved
+    ? m.pathway_card_unsave_aria_label()
+    : m.pathway_card_save_aria_label();
   return (
-    <Card
-      role="button"
-      tabIndex={0}
-      onClick={handleClick}
-      className="group flex-1"
-    >
-      <CardContent className="space-y-5">
-        {/* HEADER */}
-        <div className="flex items-start justify-between gap-4">
+    <Card className="relative transition-shadow hover:ring-foreground/20">
+      <CardContent className="flex flex-1 flex-col gap-4">
+        <div className="flex justify-between gap-3">
           <div className="space-y-2">
-            <h2 className="text-xl font-bold leading-tight transition-colors group-hover:text-primary">
-              {pathway.title}
+            <p className="text-sm text-muted-foreground">
+              {types[pathway.type]()}
+            </p>
+            <h2 className="text-xl font-semibold leading-tight">
+              <Link
+                className="after:absolute after:inset-0 hover:underline"
+                to={`/app/pathways/${pathway.slug}`}
+              >
+                {pathway.title}
+              </Link>
             </h2>
-
-            <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">
-              {pathway.summary}
-            </p>
           </div>
-
-          <Badge className="shrink-0 capitalize">{pathway.type}</Badge>
-        </div>
-
-        {pathway.taxonomyNodes?.length > 0 && (
-          <div className="space-y-3">
-            <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              {m.pathway_card_taxonomy_label()}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {pathway.taxonomyNodes.slice(0, 3).map((node) => (
-                <Badge key={node.slug} variant="outline" className="text-xs">
-                  {node.name}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        )}
-        {/* SKILLS */}
-        {pathway.keySkills.length > 0 && (
-          <div className="space-y-3">
-            <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              {m.pathway_card_key_skills_label()}
-            </p>
-            <ul className="flex flex-col gap-2 list-decimal ps-6">
-              {pathway.keySkills.slice(0, 3).map((skill) => (
-                <li key={skill} className="text-xs ">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {/* FOOTER */}
-        <div className="flex items-center justify-between border-t pt-4">
-          {/* LEFT INFO */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Clock3 className="size-4" />
-              <span>{pathway.durationProfile.commitmentLevel}</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Layers3 className="size-4" />
-              <span className="capitalize">
-                {pathway.durationProfile.commitmentLevel}
-              </span>
-            </div>
-
-            {pathway.durationProfile.estimatedYearsMax && (
-              <span className="text-xs text-muted-foreground">
-                ~{pathway.durationProfile.estimatedYearsMax} yrs
-              </span>
-            )}
-          </div>
-
-          {/* RIGHT INFO */}
-          <div className="flex items-center gap-3">
-            {/* SAVE BUTTON */}
-            <button
-              onClick={async (e) => {
-                e.stopPropagation();
-                await toggleSave(pathway.id);
-                queryClient.invalidateQueries({ queryKey: ['saved-pathways'] });
-              }}
-              aria-label={
-                isSaved
-                  ? m.pathway_card_unsave_aria_label()
-                  : m.pathway_card_save_aria_label()
-              }
-            >
-              <Bookmark
-                className={`size-5 ${
-                  isSaved
-                    ? 'fill-primary text-primary'
-                    : 'text-muted-foreground'
-                }`}
-              />
-            </button>
-
-            {/* LICENSE WARNING */}
-            {pathway.durationProfile.requiresLicense && (
-              <div className="flex items-center gap-1 text-amber-600">
-                <ShieldAlert className="size-4" />
-                <span className="text-xs">
-                  {m.pathway_card_license_label()}
-                </span>
-              </div>
-            )}
-
-            {/* ARROW */}
-            <ArrowRight
-              className="
-                size-5 text-muted-foreground
-                transition-transform duration-300
-                group-hover:translate-x-1 group-hover:text-primary
-              "
+          <button
+            type="button"
+            className="relative grid size-11 shrink-0 place-items-center rounded-full bg-muted hover:bg-accent disabled:opacity-50"
+            disabled={isSaved === undefined || bookmark.isPending}
+            onClick={() => bookmark.mutate(!isSaved)}
+            aria-label={`${action} — ${pathway.title}`}
+          >
+            <Bookmark
+              aria-hidden
+              className={isSaved ? 'size-5 fill-current' : 'size-5'}
             />
-          </div>
+          </button>
+        </div>
+        {bookmark.isError && <p role="alert">{m.error_page_message()}</p>}
+        <p className="line-clamp-3 leading-6 text-muted-foreground">
+          {pathway.summary}
+        </p>
+        {pathway.taxonomyNodes?.length > 0 && (
+          <p className="text-sm font-medium">{pathway.taxonomyNodes[0].name}</p>
+        )}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-sm">
+          {durationEstimate(pathway.durationProfile, getLocale()) ??
+            m.compare_unknown()}
+          {pathway.durationProfile.requiresLicense && (
+            <span className="flex items-center gap-2">
+              <ShieldAlert className="size-4" aria-hidden />
+              {m.pathway_detail_license_required_label()}
+            </span>
+          )}
         </div>
       </CardContent>
     </Card>

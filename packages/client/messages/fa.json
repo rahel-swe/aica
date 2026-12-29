@@ -31,88 +31,31 @@
   "nav_how_it_works": "چگونه کار می‌کند",
   "nav_for_you": "برای شما",
 
-  "landing_hero_title_line_1": "مسیر",
-  "landing_hero_title_line_2": "مناسب خود را پیدا کنید",
 
-  "landing_hero_description": "AICA توانایی‌ها، علاقه‌مندی‌ها و اهداف شما را تحلیل می‌کند و راهنمایی شخصی آموزشی و شغلی را همراه با یک نقشه راه عملی ارائه می‌دهد که از همین امروز می‌توانید آغاز کنید.",
 
-  "landing_hero_start_assessment": "ارزیابی رایگان را شروع کنید",
-  "landing_hero_how_it_works": "ببینید چگونه کار می‌کند",
 
-  "landing_hero_students_guided": "دانش‌آموز راهنمایی شده",
-  "landing_assessment_card_title": "ارزیابی پروفایل",
 
-  "landing_hero_top_match": "بهترین تطبیق:",
-  "landing_hero_match_score": "امتیاز تطبیق",
 
-  "landing_hero_top_match_example": "UX Design",
-  "landing_hero_heading": "سفر یادگیری شما از اینجا آغاز می‌شود",
-  "landing_hero_subheading": "مسیرهای شخصی‌سازی‌شده متناسب با اهداف خود را کشف کنید.",
-  "landing_cta_get_started": "شروع کنید",
-  "landing_cta_sign_in": "حساب دارید؟ وارد شوید",
 
-  "landing_stats_students_guided": "دانشجویان راهنمایی‌شده",
-  "landing_stats_career_pathways": "مسیرهای شغلی",
-  "landing_stats_match_satisfaction": "رضایت از تطبیق",
-  "landing_stats_to_your_roadmap": "تا نقشه راه شما",
 
-  "landing_problem_heading": "شکاف در راهنمایی واقعی است.",
-  "landing_problem_subheading": "هر سال میلیون‌ها نفر تصمیم‌های مهم زندگی خود را بر اساس توصیه‌های عمومی می‌گیرند؛ توصیه‌هایی که بازتاب‌دهنده شخصیت و توانایی واقعی آن‌ها نیست.",
 
-  "landing_problem_academic_mismatch_title": "انتخاب نادرست رشته تحصیلی",
-  "landing_problem_academic_mismatch_description": "دانشجویان اغلب بر اساس فشار خانواده یا آزمون‌های سطحی رشته خود را انتخاب می‌کنند، نه بر اساس توانایی‌ها، علاقه‌مندی‌ها و اهداف بلندمدتشان.",
 
-  "landing_problem_decision_paralysis_title": "ناتوانی در تصمیم‌گیری",
-  "landing_problem_decision_paralysis_description": "با وجود صدها مسیر و توصیه‌های متناقض، بسیاری از افراد در تصمیم‌گیری دچار سردرگمی می‌شوند. گزینه‌ها بی‌پایان به نظر می‌رسند و یافتن بهترین انتخاب دشوار است.",
 
-  "landing_problem_personalized_guidance_title": "نبود راهنمایی شخصی‌سازی‌شده",
-  "landing_problem_personalized_guidance_description": "مشاوره سنتی پاسخگوی همه نیست. بسیاری از دانشجویان هرگز راهنمایی متناسب با شخصیت، توانایی‌ها و آینده خود دریافت نمی‌کنند.",
 
-  "landing_how_it_works_heading": "سه گام تا رسیدن به شفافیت.",
 
-  "landing_how_it_works_step1_title": "پروفایل خود را بسازید",
-  "landing_how_it_works_step1_description": "یک ارزیابی هدایت‌شده شامل علاقه‌مندی‌ها، توانایی‌ها و اهداف خود را تکمیل کنید. این ارزیابی برای ایجاد تطابق واقعی طراحی شده است، نه آزمون‌های سطحی شخصیت.",
-  "landing_how_it_works_step1_pill": "حدود ۵ دقیقه · خصوصی",
 
-  "landing_how_it_works_step2_title": "تطبیق مبتنی بر هوش مصنوعی",
-  "landing_how_it_works_step2_description": "AICA پروفایل شما را با بیش از ۲۰۰ مسیر منتخب مقایسه می‌کند و همه چیز را به‌صورت شفاف توضیح می‌دهد. همیشه می‌دانید چرا یک مسیر به شما پیشنهاد شده است.",
-  "landing_how_it_works_step2_pill": "فوری · قابل توضیح",
 
-  "landing_how_it_works_step3_title": "نقشه راه خود را دریافت کنید",
-  "landing_how_it_works_step3_description": "یک برنامه عملی شامل رشته‌ها، دوره‌ها، مهارت‌های موردنیاز و گام‌های بعدی دریافت کنید که کاملاً بر اساس پروفایل شما تهیه شده است.",
-  "landing_how_it_works_step3_pill": "برنامه کامل · قابل اجرا",
 
-  "landing_roadmap_heading_line1": "نقشه راه شما،",
-  "landing_roadmap_heading_line2": "در چند دقیقه.",
 
-  "landing_roadmap_description": "پس از تکمیل ارزیابی، AICA یک برنامه گام‌به‌گام متناسب با پروفایل شما ایجاد می‌کند. این فقط یک الگو نیست، بلکه یک نقشه راه شخصی است که می‌توانید از همین امروز آن را دنبال کنید.",
 
-  "landing_roadmap_feature_1": "گام‌های روشن از جایگاه فعلی شما تا مقصد مورد نظر",
-  "landing_roadmap_feature_2": "دوره‌ها، گواهی‌نامه‌ها و مهارت‌های موردنیاز برای هر مرحله",
-  "landing_roadmap_feature_3": "پیگیری پیشرفت همزمان با تغییر اهداف شما",
 
-  "landing_roadmap_button": "نقشه راه من را ببین",
 
-  "landing_features_heading_line1": "هر آنچه برای تصمیم‌گیری",
-  "landing_features_heading_line2": "با اطمینان نیاز دارید.",
 
-  "landing_feature_profile_title": "پروفایل‌سازی عمیق کاربر",
-  "landing_feature_profile_description": "اطلاعات ساختاریافته درباره علاقه‌مندی‌ها، توانایی‌ها، ارزش‌ها و اهداف شما، فراتر از آزمون‌های ساده شخصیت.",
 
-  "landing_feature_matching_title": "تطبیق هوشمند",
-  "landing_feature_matching_description": "پروفایل شما با بیش از ۲۰۰ مسیر شغلی مقایسه می‌شود و دلیل هر پیشنهاد به‌صورت شفاف نمایش داده می‌شود.",
 
-  "landing_feature_ai_explanation_title": "توضیحات تولیدشده توسط هوش مصنوعی",
-  "landing_feature_ai_explanation_description": "هر پیشنهاد همراه با توضیح شخصی ارائه می‌شود تا بتوانید تصمیم خود را کاملاً درک کرده و با اطمینان بگیرید.",
 
-  "landing_feature_roadmaps_title": "نقشه‌های راه شخصی‌سازی‌شده",
-  "landing_feature_roadmaps_description": "گام‌های عملی، مدارک پیشنهادی و برنامه‌های توسعه مهارت متناسب با مسیر انتخابی شما.",
 
-  "landing_feature_learning_title": "پیشنهاد مسیرهای یادگیری",
-  "landing_feature_learning_description": "دوره‌ها، گواهی‌نامه‌ها و منابع مناسب با سطح دانش و زمان در دسترس خود را پیدا کنید.",
 
-  "landing_feature_progress_title": "پیگیری پیشرفت",
-  "landing_feature_progress_description": "روند پیشرفت خود را دنبال کنید، ارزیابی‌های گذشته را مرور کنید و با تغییر اهداف، پروفایل خود را به‌روزرسانی کنید.",
 
   "for_who_title": "برای افرادی ساخته شده که در نقطه تصمیم‌گیری هستند.",
 
@@ -139,17 +82,8 @@
 
   "testimonials_heading": "افراد واقعی، وضاحت واقعی.",
 
-  "testimonial_1_quote": "من دو سال میان انجنیری و دیزاین محصول گیر مانده بودم. AICA به من نشان داد که توانایی‌هایم به‌وضوح به سوی HCI اشاره دارد. بهترین تصمیمی بود که گرفتم.",
-  "testimonial_1_name": "سارا م.",
-  "testimonial_1_role": "دانشجوی تعامل انسان و کمپیوتر",
 
-  "testimonial_2_quote": "بعد از ۶ سال کار در حسابداری نیاز به تغییر داشتم اما نمی‌دانستم از کجا شروع کنم. مسیر پیشنهادی AICA به من کمک کرد تا در کمتر از یک سال وارد تحلیل داده شوم.",
-  "testimonial_2_name": "جیمز ک.",
-  "testimonial_2_role": "تحلیل‌گر داده در یک شرکت فین‌تک",
 
-  "testimonial_3_quote": "هر مشاور فقط می‌گفت دنبال علاقه‌ات برو بدون هیچ راهنمایی. AICA به من دانشکده‌های مشخص، دلیل مناسب بودن‌شان و مهارت‌هایی که باید اول یاد بگیرم را نشان داد.",
-  "testimonial_3_name": "نادیا ر.",
-  "testimonial_3_role": "دانشجوی سال دوم علوم کمپیوتر",
 
   "cta_title_line1": "آماده هستید که",
   "cta_title_line2": "مسیر خود را پیدا کنید؟",
@@ -158,27 +92,10 @@
   "cta_secondary_button": "بیشتر بدانید",
   "cta_footer_note": "بدون کارت بانکی، بدون حساب، فقط ۵ دقیقه",
 
-  "footer_brand_description": "راهنمای مبتنی بر هوش مصنوعی برای تصمیم‌گیری‌های تحصیلی و شغلی.",
 
-  "footer_section_product": "محصول",
-  "footer_product_features": "ویژگی‌ها",
-  "footer_product_how_it_works": "چگونه کار می‌کند",
-  "footer_product_pricing": "قیمت‌ها",
-  "footer_product_changelog": "تغییرات",
 
-  "footer_section_company": "شرکت",
-  "footer_company_about": "درباره ما",
-  "footer_company_blog": "بلاگ",
-  "footer_company_careers": "فرصت‌های شغلی",
-  "footer_company_contact": "تماس",
 
-  "footer_section_legal": "قانونی",
-  "footer_legal_privacy": "حریم خصوصی",
-  "footer_legal_terms": "شرایط استفاده",
-  "footer_legal_cookies": "سیاست کوکی‌ها",
 
-  "footer_copyright": "© {{year}} AICA. همه حقوق محفوظ است.",
-  "footer_tagline": "ساخته شده با TypeScript · قدرت‌گرفته از AI",
 
   "auth_sign_in_title": "ورود",
   "auth_sign_in_email_label": "ایمیل",
@@ -600,6 +517,25 @@
   "profile_readiness_title": "آمادگی",
   "profile_readiness_description": "این‌ها اطلاعات پروفایل هستند که AICA پیش از ارائهٔ راهنمایی دقیق‌تر از آن‌ها استفاده می‌کند.",
 
+  "compare_intro": "پیش از انتخاب برنامه، دو مسیر را مقایسه کنید.",
+  "compare_more": "برای مقایسه با این مسیر، مسیر دیگری را ذخیره کنید.",
+  "compare_title": "مقایسهٔ مسیرها",
+  "compare_first": "مسیر اول",
+  "compare_second": "مسیر دوم",
+  "compare_duration": "زمان تخمینی کل مسیر",
+  "compare_window": "نخستین نقشهٔ راه",
+  "compare_degree": "مدرک تحصیلی",
+  "compare_required": "ضروری",
+  "compare_preferred": "ترجیح داده می‌شود",
+  "compare_optional": "اختیاری",
+  "compare_not_required": "ضروری نیست",
+  "compare_license": "جواز حرفه‌ای",
+  "compare_none": "شرطی ذکر نشده است",
+  "compare_unknown": "تخمین موجود نیست",
+  "compare_local": "پیش از برنامه‌ریزی، مقررات محلی جواز و پذیرش را بررسی کنید.",
+  "compare_details": "مشاهدهٔ مسیر",
+  "compare_skills": "مهارت‌های مورد نیاز",
+  "compare_missing": "ذکر نشده",
   "saved_pathways_title": "مسیرهای ذخیره‌شده",
   "saved_pathways_empty": "شما هنوز هیچ مسیری ذخیره نکرده‌اید.",
   "saved_pathways_explore_cta": "کاوش مسیرها",

@@ -22,6 +22,7 @@ export const useGenerateRoadmapMutation = () => {
   return useMutation({
     mutationFn: generateRoadmap,
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: dashboardQueryKey });
       queryClient.invalidateQueries({ queryKey: roadmapQueryKey });
     },
   });

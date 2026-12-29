@@ -1,3 +1,4 @@
+import { useTrialReturn } from '@/trials/use-trial-return';
 import PasswordInput from '@/components/form/password-input';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup } from '@/components/ui/field';
@@ -16,6 +17,7 @@ type SignUpForm = z.infer<typeof signUpSchema>;
 
 export default function SignUpPage() {
   const navigate = useNavigate();
+  const trial = useTrialReturn();
 
   const {
     handleSubmit,
@@ -42,22 +44,16 @@ export default function SignUpPage() {
         isOnboardDone: false,
       },
       {
-        onSuccess: () => navigate('/pathway-assessment/welcome'),
+        onSuccess: () => navigate(trial.path ?? '/pathway-assessment'),
         onError: ({ error }) => setError('root', { message: error.message }),
       }
     );
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col px-4 py-10 space-y-4 max-w-md w-full mx-auto">
-      <div className="space-y-4 text-center px-10 mb-10">
-        <h1 className="capitalize text-4xl font-semibold">
-          {m.auth_sign_up_heading()}
-        </h1>
-        {/* <p className="text-sm text-balance text-muted-foreground">
-          Tell us about your interests and goals. We’ll match you with the right
-          academic pathways and build a clear roadmap forward.
-        </p> */}
+    <div className="space-y-6 w-full">
+      <div className="space-y-3 mb-10">
+        <h1 className="text-4xl">{m.auth_sign_up_title()}</h1>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
@@ -67,6 +63,7 @@ export default function SignUpPage() {
             <Label htmlFor="name"> {m.auth_full_name_label()}</Label>
             <Input
               id="name"
+              autoComplete="name"
               {...register('name')}
               placeholder={m.auth_full_name_placeholder()}
               disabled={isSubmitting}
@@ -82,6 +79,8 @@ export default function SignUpPage() {
             <Label htmlFor="email"> {m.auth_email_label()}</Label>
             <Input
               id="email"
+              type="email"
+              autoComplete="email"
               {...register('email')}
               placeholder={m.auth_email_placeholder()}
               className="bg-background py-7 rounded-full"
@@ -100,6 +99,7 @@ export default function SignUpPage() {
               name="password"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="new-password"
                   {...field}
                   placeholder={m.auth_password_signup_placeholder()}
                   disabled={isSubmitting}
@@ -124,6 +124,7 @@ export default function SignUpPage() {
               name="confirmPassword"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="new-password"
                   {...field}
                   placeholder={m.auth_confirm_password_placeholder()}
                   disabled={isSubmitting}
@@ -145,7 +146,7 @@ export default function SignUpPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="py-6.5 w-min mx-auto px-10"
+            className="pill blue w-full"
           >
             {m.auth_sign_up_title()}
             {isSubmitting ? (
@@ -159,7 +160,10 @@ export default function SignUpPage() {
 
       <p className="mt-4 text-sm text-muted-foreground">
         {m.auth_sign_in_have_account()}{' '}
-        <Link className="font-medium text-primary" to="/auth/sign-in">
+        <Link
+          className="font-medium text-primary"
+          to={'/auth/sign-in' + trial.search}
+        >
           {m.auth_sign_in_title()}
         </Link>
       </p>

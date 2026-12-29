@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+import { useTrialReturn } from '@/trials/use-trial-return';
 import PasswordInput from '@/components/form/password-input';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup } from '@/components/ui/field';
@@ -12,7 +13,6 @@ import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
-import { useProfileStatusQuery } from '@/queries/profile-query';
 
 const signInSchema = z.object({
   email: z.string().email(),
@@ -23,8 +23,7 @@ type SignInForm = z.infer<typeof signInSchema>;
 
 export default function SignInPage() {
   const navigate = useNavigate();
-  const { isPending: profileStatusPending, data: profileStatusResponse } =
-    useProfileStatusQuery();
+  const trial = useTrialReturn();
 
   const {
     handleSubmit,
@@ -47,8 +46,6 @@ export default function SignInPage() {
       clearErrors('root');
   }, [clearErrors, isSubmitting, watch('email'), watch('password')]);
 
-  if (profileStatusPending) return <p>Loading...</p>;
-
   const onSubmit = async (data: SignInForm) => {
     await authClient.signIn.email(
       {
@@ -56,22 +53,16 @@ export default function SignInPage() {
         password: data.password,
       },
       {
-        onSuccess: () =>
-          profileStatusResponse?.data.assessments.pathwayAssessmentCompleted
-            ? navigate('/app/dashboard')
-            : navigate('/pathway-assessment'),
+        onSuccess: () => navigate(trial.path ?? '/app/dashboard'),
         onError: ({ error }) => setError('root', { message: error.message }),
       }
     );
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col px-4 py-10 space-y-4 max-w-md w-full mx-auto">
-      <div className="space-y-4 text-center px-10">
-        <h1 className="text-5xl font-semibold uppercase">
-          {' '}
-          {m.auth_sign_in_welcome_back()}
-        </h1>
+    <div className="space-y-6 w-full">
+      <div className="space-y-3">
+        <h1 className="text-4xl"> {m.auth_sign_in_welcome_back()}</h1>
         <p className="text-md">{m.auth_sign_in_description()}</p>
       </div>
 
@@ -82,6 +73,8 @@ export default function SignInPage() {
             <Label htmlFor="email">{m.auth_email_label()}</Label>
             <Input
               id="email"
+              type="email"
+              autoComplete="email"
               {...register('email')}
               disabled={isSubmitting}
               placeholder={m.auth_email_placeholder()}
@@ -100,6 +93,7 @@ export default function SignInPage() {
               name="password"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="current-password"
                   {...field}
                   placeholder={m.auth_password_placeholder()}
                   disabled={isSubmitting}
@@ -121,7 +115,7 @@ export default function SignInPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="py-6.5 w-min mx-auto px-10"
+            className="pill blue w-full"
           >
             {m.auth_sign_in_title()}
             {isSubmitting ? (
@@ -133,20 +127,12 @@ export default function SignInPage() {
         </FieldGroup>
       </form>
 
-      <p className="text-sm text-muted-foreground">
-        {m.auth_forgot_password_question()}{' '}
-        <Link
-          className="font-medium text-primary border-b hover:border-primary"
-          to="#"
-          viewTransition
-        >
-          {m.auth_reset_password()}
-        </Link>
-      </p>
-
       <p className="mt-4 text-sm text-muted-foreground">
-        {m.auth_sign_up_have_account()}{' '}
-        <Link className="font-medium text-primary" to="/auth/sign-up">
+        {m.auth_sign_in_no_account()}{' '}
+        <Link
+          className="font-medium text-primary"
+          to={'/auth/sign-up' + trial.search}
+        >
           {m.auth_sign_up_title()}
         </Link>
       </p>

@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "bun test ./tests",
+    "test:browser": "node e2e/lab.mjs",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -42,7 +43,6 @@
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.14.2",
     "react-syntax-highlighter": "^16.1.1",
-    "recharts": "3.8.0",
     "remark-gfm": "^4.0.1",
     "shadcn": "^4.11.0",
     "sonner": "^2.0.7",
@@ -56,6 +56,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@inlang/paraglide-js": "^2.19.0",
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -64,9 +65,9 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "playwright": "1.66.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.59.1",
-    "vite": "^7.3.2",
-    "@inlang/paraglide-js": "^2.19.0"
+    "vite": "^7.3.2"
   }
 }

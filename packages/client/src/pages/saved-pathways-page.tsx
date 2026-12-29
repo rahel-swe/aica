@@ -1,84 +1,79 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { Bookmark, Plus } from 'lucide-react';
 import PathwayListCard from '@/components/cards/pathway-list-card';
+import PathwayComparison from '@/components/pathway-comparison';
 import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
-import { Bookmark } from 'lucide-react';
-import { m } from '../paraglide/messages';
-
-import type { PathwayListView } from '@contracts/shared/types/pathway-domain-types';
+import { Button } from '@/components/ui/button';
+import { m } from '@/paraglide/messages';
 import { useSavedPathwaysQuery } from '@/queries/saved-resource-query';
 
 export default function SavedPathwaysPage() {
-  const navigate = useNavigate();
-  const {
-    data,
-    isPending,
-    isError,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-  } = useSavedPathwaysQuery() as any;
-
-  if (isPending) return <SpinnerBars />;
-
-  if (isError) {
-    return <div className="p-6 text-red-500">{m.error_page_message()}</div>;
-  }
-
-  const savedPathways: PathwayListView[] =
-    data?.pages.flatMap((page: any) => (page as any).data.items) ?? [];
-
+  const query = useSavedPathwaysQuery();
+  const choices = query.data?.pages.flatMap((page) => page.data.items) ?? [];
   return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold">{m.saved_pathways_title()}</h1>
-
-      <p className="text-muted-foreground mt-2 mb-6">
-        {m.saved_pathways_explore_cta()}
-      </p>
-
-      {savedPathways.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-border p-12 text-center text-muted-foreground">
-          <div className="rounded-full bg-secondary/10 p-8 text-secondary shadow-sm shadow-secondary/10">
-            <Bookmark className="size-16" />
+    <div className="h-full overflow-y-auto px-4 py-6 md:py-8 md:pe-8">
+      <div className="mx-auto max-w-5xl space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">
+              {m.saved_pathways_title()}
+            </h1>
+            {choices.length > 0 && (
+              <p className="mt-2 text-muted-foreground">
+                {choices.length === 1 ? m.compare_more() : m.compare_intro()}
+              </p>
+            )}
           </div>
-          <div className="space-y-2">
-            <p className="text-xl font-semibold text-foreground">
-              {m.saved_pathways_empty()}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              {m.saved_pathways_explore_cta()}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate('/app/explore')}
-            className="rounded-full border border-border bg-background px-6 py-3 text-sm font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
+          <Link
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium hover:bg-muted"
+            to="/app/explore"
           >
+            <Plus aria-hidden className="size-4" />
             {m.saved_pathways_explore_cta()}
-          </button>
+          </Link>
         </div>
-      ) : (
-        <>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {savedPathways.map((pathway) => (
-              <PathwayListCard key={pathway.id} pathway={pathway} />
-            ))}
+        {query.isPending && <SpinnerBars />}
+        {query.isSuccess && !choices.length && (
+          <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed px-4 py-16 text-center">
+            <Bookmark className="size-10" aria-hidden />
+            <p>{m.saved_pathways_empty()}</p>
           </div>
-
-          {hasNextPage && (
-            <div className="flex justify-center mt-6">
-              <button
-                onClick={() => fetchNextPage()}
-                disabled={isFetchingNextPage}
-                className="rounded-full border border-border px-4 py-2"
-              >
-                {isFetchingNextPage
-                  ? m.common_loading()
-                  : m.saved_pathways_enroll_cta()}
-              </button>
-            </div>
-          )}
-        </>
-      )}
+        )}
+        {choices.length >= 2 && <PathwayComparison choices={choices} />}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {choices.map((pathway) => (
+            <PathwayListCard key={pathway.id} pathway={pathway} isSaved />
+          ))}
+        </div>
+        {query.isError && (
+          <div role="alert" className="text-center">
+            {m.error_page_message()}{' '}
+            <Button
+              variant="outline"
+              onClick={() =>
+                query.isFetchNextPageError
+                  ? query.fetchNextPage()
+                  : query.refetch()
+              }
+            >
+              {m.error_page_retry()}
+            </Button>
+          </div>
+        )}
+        {query.hasNextPage && !query.isError && (
+          <div className="text-center">
+            <Button
+              variant="outline"
+              disabled={query.isFetchingNextPage}
+              onClick={() => query.fetchNextPage()}
+            >
+              {query.isFetchingNextPage
+                ? m.common_loading()
+                : m.explore_load_more()}
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -23,7 +23,7 @@ const AboutPanel = () => {
         <AppLogo
           className="mx-auto w-max md:ms-10"
           logoClassName="size-15"
-          nameClassName="w-20 h-8"
+          nameClassName="text-4xl"
         />
       }
     >
