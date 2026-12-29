@@ -1,3 +1,5 @@
+import { durationEstimate } from '@/lib/pathway-comparison';
+import { getLocale } from '@/paraglide/runtime';
 import { Bookmark, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
@@ -67,7 +69,8 @@ export default function PathwayListCard({ pathway, isSaved }: Props) {
           </ul>
         )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-sm">
-          {pathway.taxonomyNodes?.[0]?.name}
+          {durationEstimate(pathway.durationProfile, getLocale()) ??
+            m.compare_unknown()}
           {pathway.durationProfile.requiresLicense && (
             <span className="flex items-center gap-2">
               <ShieldAlert className="size-4" aria-hidden />
