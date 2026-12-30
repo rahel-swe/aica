@@ -114,7 +114,10 @@ await page.route('**/api/**', async (route) => {
   }
   if (path.endsWith('/recommendations/generate') && ++generationAttempts === 1)
     status = 503;
-  if (path.endsWith('/recommendations/me'))
+  if (
+    path.endsWith('/recommendations/me') ||
+    path.endsWith('/recommendations/generate')
+  )
     json.data = { domains: [], pathways: [match] };
   if (path.endsWith('/pathways/data-analysis'))
     json.data = { title: 'Data Analysis' };

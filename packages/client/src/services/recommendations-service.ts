@@ -4,7 +4,9 @@ import type {
   RecommendationExplanationResponse,
 } from '@contracts/shared/schemas/recommendation-schema';
 
-export const generateRecommendations = async () => {
+export const generateRecommendations = async (): ReturnType<
+  typeof getMyRecommendations
+> => {
   const response = await apiClient.post('/api/recommendations/generate');
   return response.data;
 };

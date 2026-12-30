@@ -42,9 +42,12 @@ export const useGenerateRecommendationsMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: generateRecommendations,
-    onSuccess: () => {
+    onSuccess: (overview) => {
       queryClient.invalidateQueries({ queryKey: dashboardQueryKey });
-      queryClient.invalidateQueries({ queryKey: recommendationsKeys.my() });
+      queryClient.removeQueries({
+        queryKey: [...recommendationsKeys.all, 'explanation'],
+      });
+      queryClient.setQueryData(recommendationsKeys.my(), overview);
     },
   });
 };

@@ -120,7 +120,7 @@ test('profiles, matching, explanations and saved careers stay account scoped wit
     dashboardApiResponseSchema.parse(await api(cookie, 'dashboard')).data;
   expect((await dashboard()).nextActionType).toBe('complete_onboarding');
   await api(cookie, 'pathway-assessment/submit', {}, 400);
-  await api(cookie, 'pathway-assessment/submit', {
+  const answers = {
     strengths: ['analytical', 'problem_solving'],
     passions: ['tech'],
     subjects: 'math',
@@ -130,7 +130,10 @@ test('profiles, matching, explanations and saved careers stay account scoped wit
     collaborationStyle: 'small_team',
     impact: ['create'],
     goals: 'growth',
-  });
+  };
+  const submission = await api(cookie, 'pathway-assessment/submit', answers);
+  expect(submission.data.submissionId).toBeTruthy();
+  expect(Date.parse(submission.data.savedAt)).toBeGreaterThan(0);
   await api(cookie, 'recommendations/generate', {});
   const matches = (await api(cookie, 'recommendations/me')).data.pathways;
   expect(matches).toHaveLength(188);
@@ -141,13 +144,25 @@ test('profiles, matching, explanations and saved careers stay account scoped wit
   expect((await api(cookie, why, undefined, 503)).code).toBe('AI_UNAVAILABLE');
   const { recommendationRepository } =
     await import('../src/repositories/recommendation-repository');
-  await recommendationRepository.updateExplanation(
+  const savedMatch = await recommendationRepository.findOneByIdAndUserId(
     best.id,
+    (await api(cookie, 'users/me')).data.user.id
+  );
+  await recommendationRepository.updateExplanation(
+    savedMatch!,
     'Saved advice',
     'test'
   );
+  const repeated = await api(cookie, 'recommendations/generate', {});
+  expect(repeated.data.pathways[0].id).toBe(best.id);
   expect((await api(cookie, why)).data.explanation).toBe('Saved advice');
   await api(second.cookie, why, undefined, 404);
+  await api(cookie, 'pathway-assessment/submit', {
+    ...answers,
+    goals: 'money',
+  });
+  await api(cookie, 'recommendations/generate', {});
+  expect((await api(cookie, why, undefined, 503)).code).toBe('AI_UNAVAILABLE');
   expect(
     (await api(second.cookie, 'recommendations/me')).data.pathways
   ).toEqual([]);

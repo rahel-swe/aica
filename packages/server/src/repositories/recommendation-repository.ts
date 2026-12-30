@@ -1,4 +1,4 @@
-import mongoose, { type ClientSession } from 'mongoose';
+import { isDeepStrictEqual } from 'node:util';
 import {
   RecommendationModel,
   type IRecommendation,
@@ -105,21 +105,47 @@ class RecommendationRepository {
     return doc?.matchingVersion ?? null;
   }
 
-  /**
-   * Atomic bulk replace — deletes all existing recommendations for a user
-   * and inserts the new batch in a single session/transaction.
-   * This is the only write path for generation and re-scoring.
-   * Explanation updates use updateExplanation separately.
-   */
-  async replaceAllForUser(
-    userId: string,
-    docs: RecommendationInsertDoc[],
-    session?: ClientSession
-  ): Promise<void> {
-    await RecommendationModel.deleteMany({ userId }, { session });
-
-    if (docs.length > 0)
-      await RecommendationModel.insertMany(docs, { session });
+  // A standalone local MongoDB has no multi-document transactions. Validate
+  // before writing and never clear the learner's list ahead of a replacement.
+  async replaceAllForUser(userId: string, docs: RecommendationInsertDoc[]) {
+    if (!docs.length) throw new Error('No careers available to match.');
+    const existing = await this.findAllByUserId(userId, 0);
+    const bySlug = new Map(existing.map((item) => [item.pathwaySlug, item]));
+    const updates = docs.map((doc) => {
+      if (String(doc.userId) !== userId) throw new Error('Unexpected account.');
+      const error = new RecommendationModel(doc).validateSync();
+      if (error) throw error;
+      const previous = bySlug.get(doc.pathwaySlug);
+      const unchanged =
+        previous &&
+        previous.matchingVersion === doc.matchingVersion &&
+        previous.totalScore === doc.totalScore &&
+        isDeepStrictEqual(
+          previous.sourceProfileSnapshot,
+          doc.sourceProfileSnapshot
+        );
+      return {
+        updateOne: {
+          filter: { userId, pathwaySlug: doc.pathwaySlug },
+          update: {
+            $set: doc,
+            ...(!unchanged && {
+              $unset: {
+                explanation: 1,
+                explanationModel: 1,
+                explanationGeneratedAt: 1,
+              } as const,
+            }),
+          },
+          upsert: true,
+        },
+      };
+    });
+    await RecommendationModel.bulkWrite(updates);
+    await RecommendationModel.deleteMany({
+      userId,
+      pathwaySlug: { $nin: docs.map((doc) => doc.pathwaySlug) },
+    });
   }
 
   /**
@@ -127,12 +153,16 @@ class RecommendationRepository {
    * Does not touch any other field.
    */
   async updateExplanation(
-    id: string,
+    recommendation: IRecommendation,
     explanation: string,
     modelName: string
   ): Promise<void> {
     await RecommendationModel.updateOne(
-      { _id: id },
+      {
+        _id: recommendation._id,
+        userId: recommendation.userId,
+        updatedAt: recommendation.updatedAt,
+      },
       {
         $set: {
           explanation,

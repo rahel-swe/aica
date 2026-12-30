@@ -173,7 +173,7 @@ class RecommendationExplanationService {
 
     // ── 6. Cache in DB ─────────────────────────────────────────────────────
     await recommendationRepository.updateExplanation(
-      recommendationId,
+      rec,
       explanation.trim(),
       LLM_MODEL
     );

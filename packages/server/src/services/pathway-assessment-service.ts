@@ -1,16 +1,20 @@
+import type { PathwayAssessmentFormValues } from '@contracts/shared/types/pathway-assessment-types';
 import { PathwayAssessmentRepository } from '../repositories/pathway-assessment-repository';
 
 export class PathwayAssessmentService {
   private static readonly repository = PathwayAssessmentRepository;
 
-  static async submitPathwayAssessment(userId: string, data: any) {
+  static async submitPathwayAssessment(
+    userId: string,
+    data: PathwayAssessmentFormValues
+  ) {
     const existing = await PathwayAssessmentRepository.findByUserId(userId);
 
     if (existing) {
       return await this.repository.updateByUserId(userId, {
         ...data,
         completed: true,
-        stepsCompleted: 8,
+        stepsCompleted: 9,
       });
     }
 
@@ -19,7 +23,7 @@ export class PathwayAssessmentService {
       userId,
       ...data,
       completed: true,
-      stepsCompleted: 8,
+      stepsCompleted: 9,
     });
   }
   static getPathwayAssessmentStatus(userId: string) {

@@ -62,7 +62,10 @@ interface TaxonomyNodeMinimal {
 class RecommendationService {
   // ── Generate
 
-  async generate(userId: string): Promise<RecommendationOverview> {
+  async generate(
+    userId: string,
+    locale: SupportedLocale = 'en'
+  ): Promise<RecommendationOverview> {
     // ── 1. Load assessment
     const assessmentDoc = await PathwayAssessmentModel.findOne({
       userId,
@@ -171,40 +174,25 @@ class RecommendationService {
     // ── 6. Sort and assign ranks
     scored.sort((a, b) => b.totalScore - a.totalScore);
 
-    // ── 7. Atomic replace in a transaction
-    const session = await mongoose.startSession();
+    const insertDocs: RecommendationInsertDoc[] = scored.map((s, i) => ({
+      userId: new mongoose.Types.ObjectId(userId),
+      pathwayId: new mongoose.Types.ObjectId(s.pathwayId),
+      pathwaySlug: s.pathwaySlug,
+      fieldSlug: s.fieldSlug,
+      domainSlug: s.domainSlug,
+      totalScore: s.totalScore,
+      matchPercent: s.matchPercent,
+      dimensionScores: s.dimensionScores,
+      rank: i + 1,
+      matchingVersion: CURRENT_MATCHING_VERSION,
+      profileVersion,
+      profileVersionId: new mongoose.Types.ObjectId(profileVersionId),
+      reasons: s.reasons,
+      sourceProfileSnapshot: assessment as unknown as Record<string, unknown>,
+    }));
 
-    try {
-      // await session.withTransaction(async () => {
-      const insertDocs: RecommendationInsertDoc[] = scored.map((s, i) => ({
-        userId: new mongoose.Types.ObjectId(userId),
-        pathwayId: new mongoose.Types.ObjectId(s.pathwayId),
-        pathwaySlug: s.pathwaySlug,
-        fieldSlug: s.fieldSlug,
-        domainSlug: s.domainSlug,
-        totalScore: s.totalScore,
-        matchPercent: s.matchPercent,
-        dimensionScores: s.dimensionScores,
-        rank: i + 1,
-        matchingVersion: CURRENT_MATCHING_VERSION,
-        profileVersion,
-        profileVersionId: new mongoose.Types.ObjectId(profileVersionId),
-        reasons: s.reasons,
-        sourceProfileSnapshot: assessment as unknown as Record<string, unknown>,
-      }));
-
-      await recommendationRepository.replaceAllForUser(
-        userId,
-        insertDocs,
-        session
-      );
-      // });
-    } finally {
-      await session.endSession();
-    }
-
-    // ── 8. Return 3-layer overview ─────────────────────────────────────────
-    return this.buildOverview(scored);
+    await recommendationRepository.replaceAllForUser(userId, insertDocs);
+    return this.getOverview(userId, locale);
   }
 
   // ── Get overview (read-only) ──
@@ -216,7 +204,7 @@ class RecommendationService {
     userId: string,
     locale: SupportedLocale
   ): Promise<RecommendationOverview> {
-    const stored = await recommendationRepository.findAllByUserId(userId, 188);
+    const stored = await recommendationRepository.findAllByUserId(userId, 0);
 
     if (!stored.length) return { domains: [], fields: [], pathways: [] };
 

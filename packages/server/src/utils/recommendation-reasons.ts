@@ -164,7 +164,7 @@ const DIMENSION_REASON_BUILDERS: Partial<
   },
 
   goals: (a) => {
-    return `Your goal of ${label('goals', a.goals)} is well-supported by this pathway's long-term outcomes`;
+    return `You chose ${label('goals', a.goals)} as a career goal, which helped this career rank higher`;
   },
 };
 
@@ -182,7 +182,7 @@ const DIMENSION_REASON_BUILDERS: Partial<
  */
 export function buildReasons(
   assessment: PathwayAssessmentFormValues,
-  _profile: PathwayMatchProfile,
+  profile: PathwayMatchProfile,
   dimensionScores: RecommendationDimensionScores
 ): string[] {
   const MIN_REASON_SCORE = 0.35;
@@ -204,7 +204,25 @@ export function buildReasons(
     const builder = DIMENSION_REASON_BUILDERS[dimension];
     if (!builder) continue;
 
-    const reason = builder(assessment, dimensionScores[dimension]);
+    const selected = assessment[dimension];
+    const choices: string[] = Array.isArray(selected) ? selected : [selected];
+    // A high score for a group does not make every selected answer a match.
+    const positive = profile[dimension]
+      .filter(
+        (item) =>
+          choices.includes(item.value) &&
+          item.band !== 'penalty' &&
+          item.weight > 0
+      )
+      .sort((a, b) => b.weight - a.weight)
+      .map((item) => item.value);
+    if (!positive.length) continue;
+    const reason = builder(
+      Array.isArray(selected)
+        ? { ...assessment, [dimension]: positive }
+        : assessment,
+      dimensionScores[dimension]
+    );
     if (reason) reasons.push(reason);
   }
 
