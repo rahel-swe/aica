@@ -17,11 +17,11 @@
 
   "nav_dashboard": "داشبورد",
   "nav_explore": "کاوش",
-  "nav_recommendations": "پیشنهادها",
+  "nav_recommendations": "پیشنهادهایم",
   "nav_advisor": "مشاور",
-  "nav_roadmap": "نقشه راه",
+  "nav_roadmap": "برنامه‌ام",
   "nav_settings": "تنظیمات",
-  "nav_saved_pathways": "مسیرهای ذخیره‌شده",
+  "nav_saved_pathways": "ذخیره‌ها",
   "nav_sign_out": "خروج",
   "nav_home": "خانه",
   "nav_about": "درباره",
@@ -109,7 +109,7 @@
   "auth_sign_in_error_invalid_credentials": "ایمیل یا رمز عبور نامعتبر است.",
 
   "auth_sign_in_welcome_back": "خوش آمدید",
-  "auth_sign_in_description": "ایمیل و رمز عبور خود را وارد کنید تا به مسیر خود ادامه دهید.",
+  "auth_sign_in_description": "برای دیدن پیشنهادها و شغل‌های ذخیره‌شده وارد شوید.",
 
   "auth_email_label": "ایمیل",
   "auth_email_placeholder": "you@example.com",
@@ -192,7 +192,7 @@
 
   "auth_password_changed_successfully_description": "رمز عبور شما با موفقیت تغییر یافت. اکنون می‌توانید با استفاده از رمز عبور جدید خود وارد شوید و سفر خود را با AICA ادامه دهید.",
 
-  "pathway_assessment_title": "ارزیابی مسیر",
+  "pathway_assessment_title": "پرسش‌های شغلی",
   "pathway_assessment_progress_label": "مرحله {current} از {total}",
   "pathway_assessment_welcome_heading": "بیایید مسیر شما را پیدا کنیم",
   "pathway_assessment_welcome_subheading": "به چند سؤال پاسخ دهید تا پیشنهادهای شخصی‌سازی‌شده دریافت کنید.",
@@ -269,25 +269,25 @@
   "dashboard_continue_cta": "ادامه یادگیری",
   "dashboard_empty_state_heading": "شما هنوز هیچ مسیری را شروع نکرده‌اید.",
   "dashboard_empty_state_cta": "مسیر خود را پیدا کنید",
-  "dashboard_next_action_complete_onboarding_title": "پروفایل مسیر خود را تکمیل کنید",
-  "dashboard_next_action_complete_onboarding_description": "AICA پیش از آن‌که بتواند مسیرهای مفید را پیشنهاد کند، به توانایی‌ها، علاقه‌مندی‌ها و ترجیحات کاری شما نیاز دارد.",
-  "dashboard_next_action_complete_onboarding_cta": "شروع",
+  "dashboard_next_action_complete_onboarding_title": "کدام شغل‌ها مناسب شماست؟",
+  "dashboard_next_action_complete_onboarding_description": "به نُه پرسش دربارهٔ علاقه‌ها و شیوهٔ کار خود پاسخ دهید.",
+  "dashboard_next_action_complete_onboarding_cta": "شروع پرسش‌ها",
 
-  "dashboard_next_action_review_recommendations_title": "پیشنهادهای مسیر خود را بسازید",
-  "dashboard_next_action_review_recommendations_description": "پروفایل شما آماده است. پیشنهادها را بسازید تا AICA بهترین گزینه‌های مسیر را به شما نشان دهد.",
+  "dashboard_next_action_review_recommendations_title": "شغل‌های مناسب خود را بیابید",
+  "dashboard_next_action_review_recommendations_description": "ببینید پاسخ‌های شما با کدام شغل‌ها سازگار است و آن‌ها را برای مقایسه ذخیره کنید.",
   "dashboard_next_action_review_recommendations_cta": "دیدن پیشنهادها",
 
   "dashboard_next_action_complete_roadmap_setup_title": "ترجیحات نقشه راه خود را تنظیم کنید",
   "dashboard_next_action_complete_roadmap_setup_description": "پیش از ساختن برنامه، سطح شروع، زمان هفتگی، محدودیت‌ها و سبک نقشه راه خود را انتخاب کنید.",
   "dashboard_next_action_complete_roadmap_setup_cta": "تنظیم نقشه راه",
 
-  "dashboard_next_action_generate_roadmap_title": "نقشه راه بسازید",
-  "dashboard_next_action_generate_roadmap_description": "ترجیحات مسیر و برنامه‌ریزی شما آماده است. گام مفید بعدی یک نقشه راه عملی و واقع‌بینانه است.",
-  "dashboard_next_action_generate_roadmap_cta": "ساخت نقشه راه",
+  "dashboard_next_action_generate_roadmap_title": "برنامهٔ خود را بسازید",
+  "dashboard_next_action_generate_roadmap_description": "انتخاب‌های خود را مرور و برنامهٔ گام‌به‌گام بسازید.",
+  "dashboard_next_action_generate_roadmap_cta": "مرور تنظیمات برنامه",
 
-  "dashboard_next_action_continue_roadmap_title": "پیشرفت نقشه راه خود را مرور کنید",
+  "dashboard_next_action_continue_roadmap_title": "برنامه را مرور کنید",
   "dashboard_next_action_continue_roadmap_description": "کار را از گام بعدیِ ناتمام ادامه دهید.",
-  "dashboard_next_action_continue_roadmap_cta": "باز کردن نقشه راه",
+  "dashboard_next_action_continue_roadmap_cta": "باز کردن برنامه",
 
   "dashboard_status_needs_onboarding": "برای فعال شدن پیشنهادها، تنظیمات را کامل کنید.",
   "dashboard_status_needs_recommendations": "پروفایل شما آماده است.",
@@ -324,8 +324,8 @@
   "dashboard_insights_setup_ready": "تنظیمات آماده است. اکنون نقشه راه را ایجاد کنید.",
   "dashboard_insights_setup_needed": "پیش از ایجاد، تنظیم نقشه راه ضروری است.",
 
-  "explore_title": "کاوش",
-  "explore_search_placeholder": "جستجوی مسیرها، موضوعات...",
+  "explore_title": "جستجوی شغل‌ها",
+  "explore_search_placeholder": "نام شغل را جستجو کنید",
   "explore_filter_label": "فیلتر بر اساس",
   "explore_empty_results": "برای \"{query}\" نتیجه‌ای پیدا نشد.",
   "explore_results_count": "{count} نتیجه",
@@ -536,9 +536,9 @@
   "compare_details": "مشاهدهٔ مسیر",
   "compare_skills": "مهارت‌های مورد نیاز",
   "compare_missing": "ذکر نشده",
-  "saved_pathways_title": "مسیرهای ذخیره‌شده",
+  "saved_pathways_title": "شغل‌های ذخیره‌شده",
   "saved_pathways_empty": "شما هنوز هیچ مسیری ذخیره نکرده‌اید.",
-  "saved_pathways_explore_cta": "کاوش مسیرها",
+  "saved_pathways_explore_cta": "جستجوی شغل‌ها",
   "saved_pathways_remove": "حذف",
   "saved_pathways_enroll_cta": "ثبت‌نام",
 

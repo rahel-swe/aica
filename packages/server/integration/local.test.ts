@@ -95,7 +95,11 @@ test('local startup preserves authentication and refuses generation before any w
   expect((await fetch(base + '/health')).ok).toBe(true);
   expect((await fetch(base + '/api/admin/pathways')).status).toBe(404);
   const { cookie } = await signup('Amin');
-  expect((await api(cookie, 'users/me')).data.aiEnabled).toBe(false);
+  expect((await api(cookie, 'users/me')).data).toMatchObject({
+    aiEnabled: false,
+    hasRoadmap: false,
+    hasConversations: false,
+  });
   for (const path of ['advisor/chat', 'roadmaps/generate']) {
     await api('', path, {}, 401);
     expect(await api(cookie, path, {}, 503)).toMatchObject({
@@ -284,6 +288,11 @@ test('only explicit choices are saved and a failed plan replacement keeps progre
     process.env.CLOUDFLARE_ACCOUNT_ID = '';
     process.env.CLOUDFLARE_API_TOKEN = '';
   }
+  expect((await api(cookie, 'users/me')).data).toMatchObject({
+    aiEnabled: false,
+    hasRoadmap: true,
+    hasConversations: true,
+  });
   const saved = (await api(cookie, 'roadmaps/me')).data;
   expect(saved.title).toBe('First plan');
   expect(saved.steps.map((s: { status: string }) => s.status)).toEqual([

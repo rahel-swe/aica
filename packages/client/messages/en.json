@@ -18,11 +18,11 @@
   "nav_dashboard": "Dashboard",
   "nav_home": "Home",
   "nav_explore": "Explore",
-  "nav_recommendations": "Recommendations",
+  "nav_recommendations": "My matches",
   "nav_advisor": "Advisor",
-  "nav_roadmap": "Roadmap",
+  "nav_roadmap": "My plan",
   "nav_settings": "Settings",
-  "nav_saved_pathways": "Saved Pathways",
+  "nav_saved_pathways": "Saved",
   "nav_sign_out": "Sign Out",
   "nav_about": "About",
   "nav_notifications": "Notifications",
@@ -97,7 +97,7 @@
 
 
 
-  "auth_sign_in_title": "Sign In",
+  "auth_sign_in_title": "Sign in",
   "auth_sign_in_email_label": "Email",
   "auth_sign_in_email_placeholder": "Enter your email",
   "auth_sign_in_password_label": "Password",
@@ -136,7 +136,7 @@
   "auth_sign_in_have_account": "Already started your journey?",
 
   "auth_sign_in_welcome_back": "Welcome Back",
-  "auth_sign_in_description": "Enter your email and password to continue your journey.",
+  "auth_sign_in_description": "Sign in to see your matches and saved careers.",
 
   "auth_email_label": "Email",
   "auth_email_placeholder": "you@example.com",
@@ -191,7 +191,7 @@
   "auth_change_password_succeed_message": "Your password has been changed successfully.",
   "auth_change_password_succeed_cta": "Back to Sign In",
 
-  "pathway_assessment_title": "Pathway Assessment",
+  "pathway_assessment_title": "Career questions",
   "pathway_assessment_progress_label": "Step {current} of {total}",
   "pathway_assessment_welcome_heading": "Let's find your path",
   "pathway_assessment_welcome_subheading": "Answer a few questions to get personalized recommendations.",
@@ -265,25 +265,25 @@
   "dashboard_continue_cta": "Continue Learning",
   "dashboard_empty_state_heading": "You haven't started a pathway yet.",
   "dashboard_empty_state_cta": "Find Your Pathway",
-  "dashboard_next_action_complete_onboarding_title": "Complete your direction profile",
-  "dashboard_next_action_complete_onboarding_description": "AICA needs your strengths, interests, and work preferences before it can recommend useful pathways.",
-  "dashboard_next_action_complete_onboarding_cta": "Start onboarding",
+  "dashboard_next_action_complete_onboarding_title": "Which careers fit you?",
+  "dashboard_next_action_complete_onboarding_description": "Answer nine questions about what you enjoy and how you like to work.",
+  "dashboard_next_action_complete_onboarding_cta": "Start the questions",
 
-  "dashboard_next_action_review_recommendations_title": "Generate your pathway recommendations",
-  "dashboard_next_action_review_recommendations_description": "Your profile is ready. Generate recommendations so AICA can show your strongest pathway options.",
-  "dashboard_next_action_review_recommendations_cta": "View recommendations",
+  "dashboard_next_action_review_recommendations_title": "Explore your matches",
+  "dashboard_next_action_review_recommendations_description": "See how your answers relate to different careers. Save the ones you want to compare.",
+  "dashboard_next_action_review_recommendations_cta": "See my matches",
 
   "dashboard_next_action_complete_roadmap_setup_title": "Set up your roadmap preferences",
   "dashboard_next_action_complete_roadmap_setup_description": "Choose your starting level, weekly time, constraints, and roadmap style before generating a plan.",
   "dashboard_next_action_complete_roadmap_setup_cta": "Set up roadmap",
 
-  "dashboard_next_action_generate_roadmap_title": "Generate a roadmap",
-  "dashboard_next_action_generate_roadmap_description": "Your pathway and planning preferences are ready. The next useful step is a realistic action roadmap.",
-  "dashboard_next_action_generate_roadmap_cta": "Generate roadmap",
+  "dashboard_next_action_generate_roadmap_title": "Your plan is ready to create",
+  "dashboard_next_action_generate_roadmap_description": "Review your choices and create a step-by-step plan.",
+  "dashboard_next_action_generate_roadmap_cta": "Review plan settings",
 
-  "dashboard_next_action_continue_roadmap_title": "Review your roadmap progress",
+  "dashboard_next_action_continue_roadmap_title": "Review your plan",
   "dashboard_next_action_continue_roadmap_description": "Continue with the next incomplete roadmap step.",
-  "dashboard_next_action_continue_roadmap_cta": "Open roadmap",
+  "dashboard_next_action_continue_roadmap_cta": "Open my plan",
 
   "dashboard_status_needs_onboarding": "Finish setup to unlock recommendations.",
   "dashboard_status_needs_recommendations": "Your profile is ready.",
@@ -320,8 +320,8 @@
   "dashboard_insights_setup_ready": "Setup is ready. Generate a roadmap next.",
   "dashboard_insights_setup_needed": "Roadmap setup is needed before generation.",
 
-  "explore_title": "Explore",
-  "explore_search_placeholder": "Search pathways, topics...",
+  "explore_title": "Explore careers",
+  "explore_search_placeholder": "Search by career name",
   "explore_filter_label": "Filter by",
   "explore_empty_results": "No results found for \"{query}\".",
   "explore_results_count": "{count, plural, one {# result} other {# results}}",
@@ -533,9 +533,9 @@
   "compare_details": "View pathway",
   "compare_skills": "Skills to build",
   "compare_missing": "Not listed",
-  "saved_pathways_title": "Saved Pathways",
+  "saved_pathways_title": "Saved careers",
   "saved_pathways_empty": "You haven't saved any pathways yet.",
-  "saved_pathways_explore_cta": "Explore Pathways",
+  "saved_pathways_explore_cta": "Explore careers",
   "saved_pathways_remove": "Remove",
   "saved_pathways_enroll_cta": "Enroll",
 

@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 
 const DeleteAccountSuccessPage = () => {
   return (
-    <main className="flex min-h-screen items-center justify-center px-6 py-12">
+    <div className="flex min-h-screen items-center justify-center px-6 py-12">
       <div className="flex flex-col w-full max-w-md gap-8">
         {/* Header */}
         <section className="space-y-5 text-center">
@@ -63,7 +63,7 @@ const DeleteAccountSuccessPage = () => {
 
         {/* Back to sign in */}
       </div>
-    </main>
+    </div>
   );
 };
 

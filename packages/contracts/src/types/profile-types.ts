@@ -3,6 +3,8 @@ export type ProfileStatusResponse = {
   message: string;
   data: {
     aiEnabled: boolean;
+    hasRoadmap: boolean;
+    hasConversations: boolean;
     user: {
       id: string;
       name?: string | null;
@@ -14,8 +16,8 @@ export type ProfileStatusResponse = {
     };
     assessments: {
       pathwayAssessmentCompleted: boolean;
-      pathwayAssessmentId: string;
-      roadmapSetupAssessmentId: string;
+      pathwayAssessmentId?: string;
+      roadmapSetupAssessmentId?: string;
       roadmapSetupCompleted: boolean;
     };
   };

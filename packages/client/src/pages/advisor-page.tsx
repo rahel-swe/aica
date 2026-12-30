@@ -19,7 +19,7 @@ export default function AdvisorPage() {
       )}
 
       {/* Chat area */}
-      <main className="flex flex-col flex-1 max-w-dvw min-w-0 min-h-0 relative">
+      <div className="flex flex-col flex-1 max-w-dvw min-w-0 min-h-0 relative">
         {isMobile && <AdvisorChatHeader />}
 
         <AdvisorChatThread className="flex-1" onSend={send} />
@@ -29,7 +29,7 @@ export default function AdvisorPage() {
           onAbort={abort}
           isStreaming={isStreaming}
         />
-      </main>
+      </div>
     </div>
   );
 }

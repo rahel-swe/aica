@@ -11,8 +11,8 @@ export default function SavedPathwaysPage() {
   const query = useSavedPathwaysQuery();
   const choices = query.data?.pages.flatMap((page) => page.data.items) ?? [];
   return (
-    <div className="h-full overflow-y-auto px-4 py-6 md:py-8 md:pe-8">
-      <div className="mx-auto max-w-5xl space-y-6">
+    <div className="appPage">
+      <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">

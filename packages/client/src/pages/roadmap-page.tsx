@@ -31,7 +31,7 @@ export default function RoadmapPage() {
     );
 
   return (
-    <main className="lg:px-8 flex flex-col lg:flex-row gap-6 px-4 md:px-6 pt-18 pb-20 md:pt-0 md:pb-4">
+    <div className="lg:px-8 flex flex-col lg:flex-row gap-6 px-4 md:px-6 pt-18 pb-20 md:pt-0 md:pb-4">
       {!isMobile && (
         <RoadmapStepDetailsCard
           phases={roadmap.phases}
@@ -52,6 +52,6 @@ export default function RoadmapPage() {
           <RoadmapDeleteButton roadmapId={roadmap._id} />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -53,9 +53,9 @@ const PathwayDetailPanel = ({
 
       {/* Title + summary */}
       <div className="space-y-2">
-        <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
+        <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
           {detail.title}
-        </h3>
+        </h1>
         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
           {detail.summary}
         </p>
@@ -95,12 +95,12 @@ const PathwayDetailPanel = ({
       {/* Key skills */}
       {detail.keySkills.length > 0 && (
         <div className="space-y-3">
-          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <p className="text-xl font-semibold">
             {m.pathway_detail_key_skills_label()}
           </p>
           <ul className="flex flex-col gap-2 list-decimal ps-6">
             {detail.keySkills.map((skill) => (
-              <li key={skill} className="text-xs ">
+              <li key={skill} className="text-base leading-relaxed">
                 {skill}
               </li>
             ))}
@@ -111,7 +111,7 @@ const PathwayDetailPanel = ({
       {/* Journey phases — full mode only */}
       {!compact && detail.journeyPhases.length > 0 && (
         <div className="space-y-4">
-          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <p className="text-xl font-semibold">
             {m.pathway_detail_journey_label()} — {detail.roadmapWindowLabel}
           </p>
           <div className="space-y-0">
@@ -149,7 +149,7 @@ const PathwayDetailPanel = ({
       {/* Opportunities — full mode only */}
       {!compact && detail.opportunities.length > 0 && (
         <div className="space-y-3">
-          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <p className="text-xl font-semibold">
             {m.pathway_detail_opportunities_label()}
           </p>
           <ul className="space-y-1.5">
@@ -168,7 +168,7 @@ const PathwayDetailPanel = ({
 
       {/* Verification note — full mode only */}
       {!compact && detail.verificationNote && (
-        <p className="border-l-2 border-border pl-3 text-xs italic text-muted-foreground">
+        <p className="border-s-2 border-primary ps-3 text-sm italic text-muted-foreground">
           {detail.verificationNote}
         </p>
       )}

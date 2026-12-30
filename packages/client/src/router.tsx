@@ -117,11 +117,7 @@ const router = createBrowserRouter([
           },
           {
             path: ':stepId',
-            element: (
-              <RouterProtector>
-                <RoadmapSetupAssesmentStepsPage />
-              </RouterProtector>
-            ),
+            element: <RoadmapSetupAssesmentStepsPage />,
           },
         ],
       },
@@ -136,61 +132,35 @@ const router = createBrowserRouter([
           { index: true, element: <Navigate to="dashboard" replace /> },
           {
             path: 'dashboard',
-            element: (
-              <RouterProtector>
-                <DashboardPage />
-              </RouterProtector>
-            ),
+            element: <DashboardPage />,
           },
           {
             path: 'explore',
-            element: (
-              <RouterProtector>
-                <ExplorePage />
-              </RouterProtector>
-            ),
+            element: <ExplorePage />,
           },
           {
             path: 'pathways/:pathwaySlug',
-            element: (
-              <RouterProtector>
-                <PathwayDetailPage />
-              </RouterProtector>
-            ),
+            element: <PathwayDetailPage />,
           },
           {
             path: 'advisor',
             element: (
-              <RouterProtector>
-                <Suspense fallback={<SpinnerBars />}>
-                  <AdvisorPage />
-                </Suspense>
-              </RouterProtector>
+              <Suspense fallback={<SpinnerBars />}>
+                <AdvisorPage />
+              </Suspense>
             ),
           },
           {
             path: 'roadmap',
-            element: (
-              <RouterProtector>
-                <RoadmapPage />
-              </RouterProtector>
-            ),
+            element: <RoadmapPage />,
           },
           {
             path: 'settings',
-            element: (
-              <RouterProtector>
-                <SettingsPage />
-              </RouterProtector>
-            ),
+            element: <SettingsPage />,
           },
           {
             path: '/app/saved-pathways',
-            element: (
-              <RouterProtector>
-                <SavedPathwaysPage />
-              </RouterProtector>
-            ),
+            element: <SavedPathwaysPage />,
           },
         ],
       },

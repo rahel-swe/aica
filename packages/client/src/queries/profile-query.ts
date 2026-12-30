@@ -11,6 +11,6 @@ export const useProfileStatusQuery = () => {
     queryKey: profileKeys.me(),
     queryFn: getProfileStatus,
     refetchOnWindowFocus: true,
-    staleTime: 1500_0,
+    staleTime: 60_000,
   });
 };

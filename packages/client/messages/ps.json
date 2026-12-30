@@ -17,11 +17,11 @@
 
   "nav_dashboard": "ډشبورډ",
   "nav_explore": "سپړنه",
-  "nav_recommendations": "سپارښتنې",
+  "nav_recommendations": "زما وړاندیزونه",
   "nav_advisor": "سلاکار",
-  "nav_roadmap": "لارنقشه",
+  "nav_roadmap": "زما پلان",
   "nav_settings": "امستنې",
-  "nav_saved_pathways": "خوندي شوې لارې",
+  "nav_saved_pathways": "خوندي شوي",
   "nav_sign_out": "وتل",
   "nav_home": "کور",
   "nav_about": "په اړه",
@@ -136,7 +136,7 @@
   "auth_sign_in_have_account": "له مخکې مو خپل سفر پیل کړی؟",
 
   "auth_sign_in_welcome_back": "بیا ښه راغلاست",
-  "auth_sign_in_description": "خپل برېښنالیک او پټنوم دننه کړئ ترڅو خپل سفر ته دوام ورکړئ.",
+  "auth_sign_in_description": "د وړاندیزونو او خوندي شوو دندو لپاره ننوځئ.",
 
   "auth_email_label": "برېښنالیک",
   "auth_email_placeholder": "you@example.com",
@@ -193,7 +193,7 @@
 
   "auth_password_changed_successfully_description": "ستاسو پټنوم په بریالیتوب سره بدل شو. اوس کولی شئ د خپل نوي پټنوم په کارولو سره ننوتنه وکړئ او له AICA سره خپل سفر ته دوام ورکړئ.",
 
-  "pathway_assessment_title": "د لارې ارزونه",
+  "pathway_assessment_title": "د دندو پوښتنې",
   "pathway_assessment_progress_label": "پړاو {current} له {total}",
   "pathway_assessment_welcome_heading": "راځئ ستاسې لاره ومومو",
   "pathway_assessment_welcome_subheading": "یو څو پوښتنو ته ځواب ورکړئ ترڅو شخصي سپارښتنې ترلاسه کړئ.",
@@ -273,25 +273,25 @@
   "dashboard_continue_cta": "زده کړه دوام ورکړئ",
   "dashboard_empty_state_heading": "تاسې لا تر اوسه کومه لاره نه ده پیل کړې.",
   "dashboard_empty_state_cta": "خپله لاره ومومئ",
-  "dashboard_next_action_complete_onboarding_title": "خپل د لوري پروفایل بشپړ کړئ",
-  "dashboard_next_action_complete_onboarding_description": "AICA ته ستاسو قوتونه، لېوالتیاوې، او د کار ترجیحات پکار دي، څو ګټورې لارې درته وړاندیز کړي.",
-  "dashboard_next_action_complete_onboarding_cta": "پیل وکړئ",
+  "dashboard_next_action_complete_onboarding_title": "کومې دندې درته مناسبې دي؟",
+  "dashboard_next_action_complete_onboarding_description": "د خپلو خوښو او د کار د طریقې په اړه نهو پوښتنو ته ځواب ورکړئ.",
+  "dashboard_next_action_complete_onboarding_cta": "پوښتنې پیل کړئ",
 
-  "dashboard_next_action_review_recommendations_title": "خپلې لارې سپارښتنې جوړې کړئ",
-  "dashboard_next_action_review_recommendations_description": "ستاسو پروفایل چمتو دی. سپارښتنې جوړې کړئ څو AICA ستاسو تر ټولو پیاوړې لارې درته وښيي.",
-  "dashboard_next_action_review_recommendations_cta": "سپارښتنې وګورئ",
+  "dashboard_next_action_review_recommendations_title": "مناسبې دندې وګورئ",
+  "dashboard_next_action_review_recommendations_description": "وګورئ چې کومې دندې مو له ځوابونو سره سمون لري او د پرتله کولو لپاره یې خوندي کړئ.",
+  "dashboard_next_action_review_recommendations_cta": "وړاندیزونه وګورئ",
 
   "dashboard_next_action_complete_roadmap_setup_title": "د خپلې لارې نقشې غوره توبونه تنظیم کړئ",
   "dashboard_next_action_complete_roadmap_setup_description": "د پلان د جوړولو مخکې خپل د پیل کچه، اوونیز وخت، محدودیتونه، او د لارې نقشې طرز وټاکئ.",
   "dashboard_next_action_complete_roadmap_setup_cta": "د لارې نقشه تنظیم کړئ",
 
-  "dashboard_next_action_generate_roadmap_title": "د لارې نقشه جوړه کړئ",
-  "dashboard_next_action_generate_roadmap_description": "ستاسو د لارې او پلان غوره توبونه چمتو دي. بل ګټور ګام یوه واقعي عملي د لارې نقشه ده.",
-  "dashboard_next_action_generate_roadmap_cta": "د لارې نقشه جوړه کړئ",
+  "dashboard_next_action_generate_roadmap_title": "خپل پلان جوړ کړئ",
+  "dashboard_next_action_generate_roadmap_description": "خپل انتخابونه وګورئ او ګام په ګام پلان جوړ کړئ.",
+  "dashboard_next_action_generate_roadmap_cta": "د پلان امستنې وګورئ",
 
-  "dashboard_next_action_continue_roadmap_title": "د خپلې لارې نقشې پرمختګ وڅېړئ",
+  "dashboard_next_action_continue_roadmap_title": "خپل پلان وګورئ",
   "dashboard_next_action_continue_roadmap_description": "له راتلونکي نیمګړي ګام څخه دوام ورکړئ.",
-  "dashboard_next_action_continue_roadmap_cta": "د لارې نقشه پرانیزئ",
+  "dashboard_next_action_continue_roadmap_cta": "خپل پلان پرانیزئ",
 
   "dashboard_status_needs_onboarding": "د سپارښتنو د خلاصولو لپاره تنظیم بشپړ کړئ.",
   "dashboard_status_needs_recommendations": "ستاسو پروفایل چمتو دی.",
@@ -328,8 +328,8 @@
   "dashboard_insights_setup_ready": "تنظیمات چمتو دي. اوس د لارې نقشه جوړه کړئ.",
   "dashboard_insights_setup_needed": "د جوړولو څخه مخکې د لارې نقشې تنظیم ته اړتیا ده.",
 
-  "explore_title": "سپړنه",
-  "explore_search_placeholder": "لارې، موضوعات وپلټئ...",
+  "explore_title": "دندې ولټوئ",
+  "explore_search_placeholder": "د دندې نوم ولټوئ",
   "explore_filter_label": "فلټر له مخې",
   "explore_empty_results": "\"{query}\" لپاره هېڅ پایله ونه موندل شوه.",
   "explore_results_count": "{count} پایلې",
@@ -541,9 +541,9 @@
   "compare_details": "لاره وګورئ",
   "compare_skills": "اړین مهارتونه",
   "compare_missing": "نه دي یاد شوي",
-  "saved_pathways_title": "خوندي شوې لارې",
+  "saved_pathways_title": "خوندي شوې دندې",
   "saved_pathways_empty": "تاسې لا تر اوسه کومه لاره نه ده خوندي کړې.",
-  "saved_pathways_explore_cta": "لارې وپلټئ",
+  "saved_pathways_explore_cta": "دندې ولټوئ",
   "saved_pathways_remove": "لرې کول",
   "saved_pathways_enroll_cta": "شامل شئ",
 

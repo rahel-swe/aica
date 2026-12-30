@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bookmark, NotebookPen } from 'lucide-react';
+import { ArrowRight, NotebookPen } from 'lucide-react';
 import { useDashboardQuery } from '@/queries/dashboard-query';
 import { DashboardErrorState } from '@/components/dashboard/dashboard-error-state';
 import { DashboardSkeleton } from '@/components/dashboard/dashboard-skeleton';
@@ -20,7 +20,7 @@ export default function DashboardPage() {
   const action = DASHBOARD_NEXT_ACTION_DATA[nextActionType];
   const step = roadmap.nextStep;
   return (
-    <div className="h-full overflow-y-auto px-4 pb-28 pt-20 md:py-8 md:pe-8">
+    <div className="appPage">
       <div className="lab desk">
         <h1>{m.dashboard_welcome_heading({ name: profile.name ?? '' })}</h1>
         <section className="today">
@@ -54,19 +54,16 @@ export default function DashboardPage() {
           <img src="/scout.svg" alt="" width={248} height={184} />
         </section>
         <div className="labActions">
-          <Link to="/app/saved-pathways">
-            <Bookmark size={19} />
-            {m.nav_saved_pathways()}
-          </Link>
           <Link to="/notebook">
             <NotebookPen size={19} />
             {t.book}
           </Link>
-          {dashboard.recommendation.hasRecommendations && (
-            <Link to="/pathway-recommendations">
-              {m.dashboard_next_action_review_recommendations_cta()}
-            </Link>
-          )}
+          {dashboard.recommendation.hasRecommendations &&
+            nextActionType !== 'review_recommendations' && (
+              <Link to="/pathway-recommendations">
+                {m.dashboard_next_action_review_recommendations_cta()}
+              </Link>
+            )}
         </div>
         <h2>{t.trials}</h2>
         <TrialCards notes={notes} />

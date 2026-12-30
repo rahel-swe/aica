@@ -1,3 +1,4 @@
+import { profileKeys } from './profile-query';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   listConversations,
@@ -51,6 +52,7 @@ export const useDeleteConversationMutation = () => {
   return useMutation({
     mutationFn: deleteConversation,
     onSuccess: (_, deletedId) => {
+      queryClient.invalidateQueries({ queryKey: profileKeys.me() });
       // If the deleted conversation was active, reset to empty state
       if (deletedId === activeConversationId) {
         startNewConversation();

@@ -7,18 +7,34 @@ import { Outlet } from 'react-router-dom';
 import { DirectionProvider } from '@/components/ui/direction';
 import { getDirection } from '@/lib/get-direction';
 
-// Create once outside component
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 3,
-      refetchOnWindowFocus: true,
-      staleTime: 1000 * 60 * 5,
+import { authClient } from '@/lib/auth-client';
+import { useMemo, useLayoutEffect } from 'react';
+import { useAdvisorStore } from '@/stores/advisor-store';
+
+function createClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: 3,
+        refetchOnWindowFocus: true,
+        staleTime: 1000 * 60 * 5,
+      },
     },
-  },
-});
+  });
+}
 
 export default function RootLayout() {
+  // Keep cached account data and the in-memory conversation inside a session.
+  const userId = authClient.useSession().data?.user.id;
+  const queryClient = useMemo(createClient, [userId]);
+  useLayoutEffect(
+    () => () => {
+      queryClient.clear();
+      useAdvisorStore.getState().streaming?.controller.abort();
+      useAdvisorStore.setState(useAdvisorStore.getInitialState());
+    },
+    [queryClient]
+  );
   useDocumentDirection();
   return (
     <NuqsAdapter>
