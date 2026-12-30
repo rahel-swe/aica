@@ -13,8 +13,7 @@
   },
   "dependencies": {
     "@contracts/shared": "workspace:*",
-    "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource-variable/source-serif-4": "^5.2.9",
+    "@fontsource-variable/outfit": "^6.0.0",
     "@fontsource-variable/vazirmatn": "^5.2.8",
     "@hookform/resolvers": "^5.2.2",
     "@tailwindcss/vite": "^4.2.4",

@@ -14,14 +14,12 @@ export function TrialCards({ notes }: { notes: Notebook }) {
         const reaction = notes[role];
         return (
           <Link className={'trialCard ' + role} key={role} to={'/try/' + role}>
-            <div>
-              <span className="time">
-                <Clock3 size={15} />
-                {cases[role].minutes} {t.minute}
-              </span>
-              <h3>{t[role]}</h3>
-              <span>{t[`${role}Task`]}</span>
-            </div>
+            <span className="time">
+              <Clock3 size={15} />
+              {cases[role].minutes} {t.minute}
+            </span>
+            <h3>{t[role]}</h3>
+            <span className="taskLabel">{t[`${role}Task`]}</span>
             <TrialArt role={role} />
             <span className="cardFoot">
               {reaction ? t[reaction] : m.start()}

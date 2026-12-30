@@ -1,3 +1,4 @@
+import Students from '@/components/students';
 import { ArrowRight, Shuffle } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authClient } from '@/lib/auth-client';
@@ -37,13 +38,7 @@ export default function LandingPage() {
               <span>{t.free}</span>
             </div>
           </div>
-          <img
-            src="/scout.svg"
-            width="570"
-            height="424"
-            alt=""
-            fetchPriority="high"
-          />
+          <Students className="students" />
         </section>
         <section className="catalog">
           <h2>{Object.keys(notes).length ? t.again : t.choose}</h2>

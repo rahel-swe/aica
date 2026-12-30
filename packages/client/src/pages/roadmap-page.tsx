@@ -1,3 +1,4 @@
+import Students from '@/components/students';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle, ChevronDown, Trash } from 'lucide-react';
@@ -52,7 +53,7 @@ export default function RoadmapPage() {
       : m.plan_unavailable();
   return (
     <div className="appPage max-w-lg space-y-5 text-center">
-      <img className="mx-auto w-60" src="/scout.svg" alt="" />
+      <Students className="mx-auto w-60 max-h-[28vh]" />
       <h1 className="text-3xl font-semibold">{title}</h1>
       <p>{help}</p>
       <Button asChild className="min-h-11">
