@@ -20,7 +20,7 @@ Object.assign(process.env, {
 let server: Server;
 let base: string;
 
-beforeAll(async () => {
+async function seedCatalog() {
   const seed = Bun.spawn(
     [process.execPath, '--no-env-file', 'src/scripts/seed-pathway-domain.ts'],
     {
@@ -33,6 +33,10 @@ beforeAll(async () => {
     }
   );
   expect(await seed.exited).toBe(0);
+}
+
+beforeAll(async () => {
+  await seedCatalog();
   const { default: app } = await import('../app');
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -116,6 +120,7 @@ test('profiles, matching, explanations and saved careers stay account scoped wit
   await api(cookie, 'recommendations/generate', {});
   const matches = (await api(cookie, 'recommendations/me')).data.pathways;
   expect(matches).toHaveLength(188);
+  expect((await dashboard()).nextActionType).toBe('review_recommendations');
   const best = matches[0];
   expect(best.reasons.length).toBeGreaterThan(0);
   const why = 'recommendations/' + best.id + '/explanation';
@@ -143,4 +148,50 @@ test('profiles, matching, explanations and saved careers stay account scoped wit
   expect(
     (await api(second.cookie, 'saved-resources/pathways')).data.items
   ).toEqual([]);
+});
+
+test('exploring the catalog visits every path once and searches by the selected language', async () => {
+  const { cookie } = await signup('Fatima');
+  const slugs: string[] = [];
+  let cursor = '';
+  do {
+    const { data } = await api(
+      cookie,
+      'pathways?limit=12' + (cursor ? '&cursor=' + cursor : '')
+    );
+    slugs.push(...data.items.map((item: { slug: string }) => item.slug));
+    cursor = data.nextCursor;
+    expect(slugs.length).toBeLessThanOrEqual(188);
+  } while (cursor);
+  expect(new Set(slugs).size).toBe(188);
+  for (const locale of ['fa', 'ps']) {
+    const localized = cookie + '; PARAGLIDE_LOCALE=' + locale;
+    const path = (await api(localized, 'pathways/software-development')).data;
+    const hits = await api(
+      localized,
+      'pathways?search=' + encodeURIComponent(path.title)
+    );
+    expect(
+      hits.data.items.some((item: { slug: string }) => item.slug === path.slug)
+    ).toBe(true);
+  }
+  expect((await api(cookie, 'pathways?search=%5B')).data.items).toEqual([]);
+});
+
+test('re-seeding keeps saved career references and stable profile IDs', async () => {
+  const { cookie } = await signup('Lina');
+  const path = (await api(cookie, 'pathways/software-development')).data;
+  await api(cookie, 'saved-resources', {
+    resourceType: 'pathway',
+    resourceId: path.id,
+  });
+  const { PathwayModel } = await import('../src/models/pathway-model');
+  const before = await PathwayModel.findById(path.id).lean();
+  await seedCatalog();
+  const after = await PathwayModel.findById(path.id).lean();
+  expect(after?.matchProfileId).toEqual(before?.matchProfileId);
+  expect(after?.taxonomyNodeIds).toEqual(before?.taxonomyNodeIds);
+  expect((await api(cookie, 'saved-resources/pathways')).data.items[0].id).toBe(
+    path.id
+  );
 });

@@ -128,8 +128,8 @@ const DIMENSION_REASON_BUILDERS: Partial<
   },
 
   learningPreference: (a) => {
-    if (!a.learningPreference.length) return null;
     const top = a.learningPreference[0];
+    if (!top) return null;
     return `Your preference for ${label('learningPreference', top)} fits how this path is best learned`;
   },
 
@@ -158,8 +158,8 @@ const DIMENSION_REASON_BUILDERS: Partial<
   },
 
   impact: (a) => {
-    if (!a.impact.length) return null;
     const top = a.impact[0];
+    if (!top) return null;
     return `Your desire to spend time ${label('impact', top)} aligns with what this career produces`;
   },
 

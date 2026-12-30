@@ -5,9 +5,9 @@ import {
   type SupportedLocale,
 } from '@contracts/shared/schemas/i18n';
 
-import { pathwayMatchProfileRepository } from '../repositories/pathway-match-profile-repository';
-import { pathwayRepository } from '../repositories/pathway-repository';
-import { taxonomyNodeRepository } from '../repositories/taxonomy-node-repository';
+import { PathwayModel } from '../models/pathway-model';
+import { PathwayMatchProfileModel } from '../models/pathway-match-profile-model';
+import { TaxonomyNodeModel } from '../models/taxonomy-node-model';
 
 if (!Bun.env.MONGODB_URI) {
   throw new Error('MONGODB_URI is not defined in environment variables.');
@@ -20,7 +20,7 @@ async function connectDB() {
   });
 }
 
-type TranslationMap<T> = Partial<Record<SupportedLocale, T>>;
+type TranslationMap<T> = Map<SupportedLocale, T>;
 
 type TaxonomySeedItem = {
   name: string;
@@ -152,8 +152,9 @@ function buildTranslationMap<T extends { slug: string }, U>(
 
   for (const locale of SUPPORTED_LOCALES) {
     for (const item of localizedItems[locale]) {
-      const translations = translationsBySlug.get(item.slug) ?? {};
-      translations[locale] = pickFields(item);
+      const translations =
+        translationsBySlug.get(item.slug) ?? new Map<SupportedLocale, U>();
+      translations.set(locale, pickFields(item));
       translationsBySlug.set(item.slug, translations);
     }
   }
@@ -199,6 +200,14 @@ function requireId(
   return id;
 }
 
+// Keep references from bookmarks, recommendations and other catalog entries.
+// Only records listed in the seed files are refreshed.
+function upserts<T extends { _id: Types.ObjectId }>(docs: T[]) {
+  return docs.map(({ _id, ...fields }) => ({
+    updateOne: { filter: { _id }, update: { $set: fields }, upsert: true },
+  }));
+}
+
 async function seedPathwayDomain() {
   await connectDB();
 
@@ -241,90 +250,99 @@ async function seedPathwayDomain() {
     pickPathwayTranslation
   );
 
+  const [nodes, paths, profiles] = await Promise.all([
+    TaxonomyNodeModel.find({}, 'slug').lean(),
+    PathwayModel.find({}, 'slug').lean(),
+    PathwayMatchProfileModel.find({}, 'pathwayId').lean(),
+  ]);
+  const nodeIds = new Map(nodes.map((n) => [n.slug, n._id]));
+  const pathIds = new Map(paths.map((p) => [p.slug, p._id]));
+  const profileIds = new Map(profiles.map((p) => [String(p.pathwayId), p._id]));
   const taxonomyIdsBySlug = new Map(
-    taxonomyByLocale.en.map((node) => [
-      node.slug,
-      new mongoose.Types.ObjectId(),
+    taxonomyByLocale.en.map(({ slug }) => [
+      slug,
+      nodeIds.get(slug) ?? new mongoose.Types.ObjectId(),
     ])
   );
   const pathwayIdsBySlug = new Map(
-    pathwaysByLocale.en.map((pathway) => [
-      pathway.slug,
-      new mongoose.Types.ObjectId(),
+    pathwaysByLocale.en.map(({ slug }) => [
+      slug,
+      pathIds.get(slug) ?? new mongoose.Types.ObjectId(),
     ])
   );
   const matchProfileIdsByPathwaySlug = new Map(
-    profileSeed.map((profile) => [
-      profile.pathwaySlug,
-      new mongoose.Types.ObjectId(),
+    profileSeed.map(({ pathwaySlug }) => [
+      pathwaySlug,
+      profileIds.get(String(pathwayIdsBySlug.get(pathwaySlug))) ??
+        new mongoose.Types.ObjectId(),
     ])
   );
 
-  await pathwayMatchProfileRepository.deleteAll();
-  await pathwayRepository.deleteAll();
-  await taxonomyNodeRepository.deleteAll();
+  // Resolve all links before any writes, including cross-pathway references.
+  const nodeDocs = taxonomyByLocale.en.map((node) => ({
+    _id: requireId(taxonomyIdsBySlug, node.slug, 'taxonomy node'),
+    slug: node.slug,
+    kind: node.kind,
+    parentId: node.parentSlug
+      ? requireId(taxonomyIdsBySlug, node.parentSlug, 'parent taxonomy node')
+      : null,
+    order: node.order,
+    status: node.status,
+    translations: taxonomyTranslationsBySlug.get(node.slug),
+  }));
 
-  await taxonomyNodeRepository.createMany(
-    taxonomyByLocale.en.map((node) => ({
-      _id: requireId(taxonomyIdsBySlug, node.slug, 'taxonomy node'),
-      slug: node.slug,
-      kind: node.kind,
-      parentId: node.parentSlug
-        ? requireId(taxonomyIdsBySlug, node.parentSlug, 'parent taxonomy node')
-        : null,
-      order: node.order,
-      status: node.status,
-      translations: taxonomyTranslationsBySlug.get(node.slug),
-    }))
-  );
+  const pathDocs = pathwaysByLocale.en.map((pathway) => ({
+    _id: requireId(pathwayIdsBySlug, pathway.slug, 'pathway'),
+    slug: pathway.slug,
+    version: 1,
+    type: pathway.type,
+    status: pathway.status,
+    visibilityLayer: pathway.visibilityLayer,
+    durationProfile: pathway.durationProfile,
+    taxonomyNodeIds: pathway.taxonomySlugs.map((slug) =>
+      requireId(taxonomyIdsBySlug, slug, 'taxonomy node')
+    ),
+    relatedPathwayIds:
+      pathway.relatedPathwaySlugs?.map((slug) =>
+        requireId(pathwayIdsBySlug, slug, 'related pathway')
+      ) ?? [],
+    matchProfileId: requireId(
+      matchProfileIdsByPathwaySlug,
+      pathway.slug,
+      'match profile'
+    ),
+    translations: pathwayTranslationsBySlug.get(pathway.slug),
+  }));
 
-  await pathwayRepository.createMany(
-    pathwaysByLocale.en.map((pathway) => ({
-      _id: requireId(pathwayIdsBySlug, pathway.slug, 'pathway'),
-      slug: pathway.slug,
-      version: 1,
-      type: pathway.type,
-      status: pathway.status,
-      visibilityLayer: pathway.visibilityLayer,
-      durationProfile: pathway.durationProfile,
-      taxonomyNodeIds: pathway.taxonomySlugs.map((slug) =>
-        requireId(taxonomyIdsBySlug, slug, 'taxonomy node')
-      ),
-      relatedPathwayIds:
-        pathway.relatedPathwaySlugs?.map((slug) =>
-          requireId(pathwayIdsBySlug, slug, 'related pathway')
-        ) ?? [],
-      matchProfileId: requireId(
-        matchProfileIdsByPathwaySlug,
-        pathway.slug,
-        'match profile'
-      ),
-      translations: pathwayTranslationsBySlug.get(pathway.slug),
-    }))
-  );
+  const profileDocs = profileSeed.map((profile) => ({
+    _id: requireId(
+      matchProfileIdsByPathwaySlug,
+      profile.pathwaySlug,
+      'match profile'
+    ),
+    pathwayId: requireId(pathwayIdsBySlug, profile.pathwaySlug, 'pathway'),
+    version: profile.version,
+    status: profile.status,
+    strengths: profile.strengths,
+    passions: profile.passions,
+    subjects: profile.subjects,
+    learningPreference: profile.learningPreference,
+    collaborationStyle: profile.collaborationStyle,
+    workEnvironment: profile.workEnvironment,
+    workStyle: profile.workStyle,
+    impact: profile.impact,
+    goals: profile.goals,
+    notes: profile.notes,
+  }));
 
-  await pathwayMatchProfileRepository.createMany(
-    profileSeed.map((profile) => ({
-      _id: requireId(
-        matchProfileIdsByPathwaySlug,
-        profile.pathwaySlug,
-        'match profile'
-      ),
-      pathwayId: requireId(pathwayIdsBySlug, profile.pathwaySlug, 'pathway'),
-      version: profile.version,
-      status: profile.status,
-      strengths: profile.strengths,
-      passions: profile.passions,
-      subjects: profile.subjects,
-      learningPreference: profile.learningPreference,
-      collaborationStyle: profile.collaborationStyle,
-      workEnvironment: profile.workEnvironment,
-      workStyle: profile.workStyle,
-      impact: profile.impact,
-      goals: profile.goals,
-      notes: profile.notes,
-    }))
-  );
+  for (const doc of nodeDocs) await new TaxonomyNodeModel(doc).validate();
+  for (const doc of pathDocs) await new PathwayModel(doc).validate();
+  for (const doc of profileDocs)
+    await new PathwayMatchProfileModel(doc).validate();
+
+  await TaxonomyNodeModel.bulkWrite(upserts(nodeDocs));
+  await PathwayModel.bulkWrite(upserts(pathDocs));
+  await PathwayMatchProfileModel.bulkWrite(upserts(profileDocs));
 
   console.log(
     `Seeded ${taxonomyByLocale.en.length} taxonomy nodes, ` +

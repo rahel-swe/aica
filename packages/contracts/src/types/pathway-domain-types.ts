@@ -156,20 +156,6 @@ export type PathwayRelatedSummary = {
   summary: string;
 };
 
-// Scoring projection — zero translation data (used by scoring engine only)
-export type PathwayScoringProjection = {
-  id: string;
-  slug: string;
-  type: PathwayType;
-  visibilityLayer: PathwayVisibilityLayer;
-  durationProfile: PathwayDurationProfile;
-  taxonomyNodeIds: string[];
-  matchProfileId: string;
-  // English title only — used for explanation generation prompt context
-  titleEn: string;
-  summaryEn: string;
-};
-
 export type RecommendationDimensionScores = {
   strengths: number; // [−0.2, 1]
   passions: number;

@@ -1,7 +1,7 @@
 import mongoose, { type Types } from 'mongoose';
 
 import { PathwayModel } from '../models/pathway-model';
-import { DEFAULT_LOCALE } from '@contracts/shared/schemas/i18n';
+import type { SupportedLocale } from '@contracts/shared/schemas/i18n';
 
 import type {
   PathwayDurationProfile,
@@ -10,7 +10,6 @@ import type {
   PathwayVisibilityLayer,
   TaxonomyNodeKind,
   TaxonomyNodeTranslatableFields,
-  PathwayScoringProjection,
 } from '@contracts/shared/types/pathway-domain-types';
 
 export type LeanTranslations<T> = Partial<Record<string, T>>;
@@ -70,17 +69,8 @@ const RELATED_SELECT = 'slug type translations';
 class PathwayRepository {
   // ── List with cursor pagination ───────────────────────────────────────────
 
-  /**
-   * Paginated list of active pathways.
-   *
-   * Search queries `translations.en.title` using dot-notation into the
-   * MongoDB-stored Map subdocument. Always searches English — multilingual
-   * full-text search requires Atlas Search, not regex.
-   *
-   * Cursor is the last `_id` from the previous page (descending sort).
-   * relatedPathwayIds are NOT populated here — not needed for list views.
-   */
   async findAllActiveWithCursor(
+    locale: SupportedLocale,
     search?: string,
     type?: string,
     cursor?: string,
@@ -90,14 +80,12 @@ class PathwayRepository {
     nextCursor: string | null;
     hasMore: boolean;
   }> {
-    // const query: Record<string, unknown> = { status: 'active' };
-
-    const query: Record<string, unknown> = {};
+    const query: Record<string, unknown> = { status: 'active' };
 
     if (search?.trim()) {
-      // Dot-notation works on Mongoose Maps stored as subdocuments in MongoDB
-      query[`translations.${DEFAULT_LOCALE}.title`] = {
-        $regex: search.trim(),
+      // A learner's input is literal text, including punctuation.
+      query[`translations.${locale}.title`] = {
+        $regex: search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
         $options: 'i',
       };
     }
@@ -117,8 +105,8 @@ class PathwayRepository {
 
     if (raw.length > limit) {
       hasMore = true;
-      const nextItem = raw.pop();
-      nextCursor = nextItem?._id.toString() ?? null;
+      raw.pop();
+      nextCursor = raw.at(-1)?._id.toString() ?? null;
     }
 
     return { items: raw, nextCursor, hasMore };
@@ -127,67 +115,10 @@ class PathwayRepository {
   // ── Detail by slug ────────────────────────────────────────────────────────
 
   async findActiveDetailBySlug(slug: string): Promise<LeanPathwayDoc | null> {
-    return PathwayModel.findOne({ slug })
+    return PathwayModel.findOne({ slug, status: 'active' })
       .populate('taxonomyNodeIds', TAXONOMY_SELECT)
       .populate('relatedPathwayIds', RELATED_SELECT)
       .lean<LeanPathwayDoc>();
-  }
-
-  /**
-   * Minimal projection for the recommendation scoring engine.
-   * NO taxonomy populate — scoring uses raw ObjectId strings for later resolution.
-   * English title and summary are the ONLY translated fields loaded — used for
-   * explanation prompt context in recommendation-explanation.service.ts.
-   * Zero unnecessary data loaded from the DB.
-   */
-
-  async findAllActiveForScoring(): Promise<PathwayScoringProjection[]> {
-    const docs = await PathwayModel.find(
-      // { status: 'active' },
-      {
-        slug: 1,
-        type: 1,
-        visibilityLayer: 1,
-        durationProfile: 1,
-        taxonomyNodeIds: 1,
-        matchProfileId: 1,
-        'translations.en.title': 1,
-        'translations.en.summary': 1,
-      }
-    ).lean<
-      {
-        _id: Types.ObjectId;
-        slug: string;
-        type: PathwayType;
-        visibilityLayer: PathwayVisibilityLayer;
-        durationProfile: PathwayDurationProfile;
-        taxonomyNodeIds: Types.ObjectId[];
-        matchProfileId: Types.ObjectId;
-        translations: LeanTranslations<
-          Pick<PathwayTranslatableFields, 'title' | 'summary'>
-        >;
-      }[]
-    >();
-
-    return docs.map((d) => ({
-      id: String(d._id),
-      slug: d.slug,
-      type: d.type,
-      visibilityLayer: d.visibilityLayer,
-      durationProfile: d.durationProfile,
-      taxonomyNodeIds: d.taxonomyNodeIds.map(String),
-      matchProfileId: String(d.matchProfileId),
-      titleEn: d.translations?.['en']?.title ?? d.slug,
-      summaryEn: d.translations?.['en']?.summary ?? '',
-    }));
-  }
-
-  async createMany(data: Record<string, unknown>[]): Promise<void> {
-    await PathwayModel.insertMany(data, { ordered: true });
-  }
-
-  async deleteAll(): Promise<void> {
-    await PathwayModel.deleteMany({});
   }
 }
 

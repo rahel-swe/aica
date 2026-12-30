@@ -18,7 +18,6 @@ import type {
   PathwayMatchProfile,
   RecommendationDimensionScores,
   TaxonomyNodeKind,
-  TaxonomyNodeTranslatableFields,
 } from '@contracts/shared/types/pathway-domain-types';
 import type {
   RecommendationOverview,
@@ -30,16 +29,12 @@ import type { RecommendationInsertDoc } from '../repositories/recommendation-rep
 import { PathwayAssessmentModel } from '../models/pathway-assessment-model';
 import { PathwayMatchProfileModel } from '../models/pathway-match-profile-model';
 import { PathwayModel } from '../models/pathway-model';
-import {
-  TaxonomyNodeModel,
-  type TaxonomyNodeDbDocument,
-} from '../models/taxonomy-node-model';
+import { TaxonomyNodeModel } from '../models/taxonomy-node-model';
 import {
   pathwayScoringEngine,
   CURRENT_MATCHING_VERSION,
 } from '../utils/pathway-scoring-engin';
 import { buildReasons } from '../utils/recommendation-reasons';
-import { pathwayRepository } from '../repositories/pathway-repository';
 import { resolveTranslation } from './pathway-service';
 import type { SupportedLocale } from '@contracts/shared/schemas/i18n';
 import type { IRecommendation } from '../models/recommendation-model';
@@ -251,7 +246,7 @@ class RecommendationService {
   private async buildOverview(
     scored: ScoredPathway[],
     storedDocs?: IRecommendation[],
-    locale?: SupportedLocale
+    locale: SupportedLocale = 'en'
   ): Promise<RecommendationOverview> {
     // ── Layer 3: pathways ──
     const storedBySlug = new Map(
@@ -276,17 +271,8 @@ class RecommendationService {
       taxonomyNodes.map((node) => [node.slug, node])
     );
 
-    function getTranslation(
-      node: TaxonomyNodeDbDocument | null | undefined,
-      locale: SupportedLocale = 'en'
-    ) {
-      if (!node) return undefined;
-
-      return (
-        node.translations[locale] ??
-        node.translations['en'] ??
-        [...node.translations.values()][0]
-      );
+    function getTranslation(node: (typeof taxonomyNodes)[number] | undefined) {
+      return node && resolveTranslation(node.translations, locale, node.slug);
     }
 
     const pathways: PathwayRecommendation[] = scored.map((s, index) => {
@@ -294,7 +280,7 @@ class RecommendationService {
 
       const taxonomy = taxonomyBySlug.get(s.pathwaySlug);
 
-      const translated = getTranslation(taxonomy, locale);
+      const translated = getTranslation(taxonomy);
 
       return {
         id: stored ? String(stored._id) : '',
@@ -336,7 +322,7 @@ class RecommendationService {
 
         const taxonomy = taxonomyBySlug.get(fieldSlug);
 
-        const translated = getTranslation(taxonomy, locale);
+        const translated = getTranslation(taxonomy);
 
         return {
           fieldSlug,
@@ -378,7 +364,7 @@ class RecommendationService {
 
         const taxonomy = taxonomyBySlug.get(domainSlug);
 
-        const translated = getTranslation(taxonomy, locale);
+        const translated = getTranslation(taxonomy);
 
         return {
           domainSlug,
