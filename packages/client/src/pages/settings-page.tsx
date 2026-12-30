@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { KeyRound, LogOut, ArrowRight } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
@@ -77,11 +77,10 @@ export default function SettingsPage() {
   const user = authClient.useSession().data?.user;
   const profile = useProfileStatusQuery().data?.data;
   const { theme, setTheme } = useTheme();
-  const navigate = useNavigate();
   const signOut = useMutation({
     mutationFn: async () => {
       const { error } = await authClient.signOut({
-        fetchOptions: { onSuccess: () => navigate('/', { replace: true }) },
+        fetchOptions: { onSuccess: () => window.location.replace('/') },
       });
       if (error) throw new Error(error.message);
     },

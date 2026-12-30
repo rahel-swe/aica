@@ -6,7 +6,7 @@ import { authClient } from '@/lib/auth-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowUpRight, Loader } from 'lucide-react';
 import { Controller, useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import z from 'zod';
 import { m } from '../../paraglide/messages';
 
@@ -22,8 +22,6 @@ const changePasswordSchema = z.object({
 type ChangePasswordForm = z.infer<typeof changePasswordSchema>;
 
 const ChangePasswordPage = () => {
-  const navigate = useNavigate();
-
   const {
     handleSubmit,
     formState: { isSubmitting, errors },
@@ -50,7 +48,7 @@ const ChangePasswordPage = () => {
           await authClient.signOut({
             fetchOptions: {
               onSuccess: () =>
-                navigate('/auth/change-password-success', { replace: true }),
+                window.location.replace('/auth/change-password-success'),
               onError: () =>
                 setError('root', { message: m.common_error_generic() }),
             },
