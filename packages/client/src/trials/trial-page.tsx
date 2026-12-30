@@ -24,9 +24,10 @@ function Trial({ role }: { role: Role }) {
   const Workbench = { design: Design, analysis: Analysis, planning: Planning }[
     role
   ];
+  const completed = result === true;
   useEffect(() => {
     heading.current?.focus();
-  }, [result === true, role]);
+  }, [completed, role]);
   const next = roles.find((other) => other !== role && !notes[other]);
   return (
     <div className="lab">

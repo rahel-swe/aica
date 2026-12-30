@@ -14,8 +14,7 @@ import AuthLayout from '@/layouts/auth-layout';
 import RootLayout from '@/layouts/root-layout';
 import PathwayAssessmentStepsPage from './pages/pathway-assessment-steps-page';
 import PathwayRecommendedPathwaysLayout from './layouts/pathway-recommendations-layout.tsx';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
-import RoadmapSetupLayout from './layouts/roadmap-setup-assessment-layout';
+import Loading from '@/components/loading';
 import RoadmapSetupAssesmentStepsPage from './pages/roadmap-setup-assessment-steps-page.tsx';
 import RouterProtector from './router-protector.tsx';
 import ChangePasswordPage from './pages/auth/change-password-page.tsx';
@@ -28,10 +27,6 @@ import DeleteAccountPage from './pages/auth/delete-account-page.tsx';
 import DeleteAccountSuccessPage from './pages/auth/delete-account-success-page.tsx';
 
 const AdvisorPage = lazy(() => import('@/pages/advisor-page'));
-const PathwayCongratulations = lazy(
-  () => import('./layouts/pathway-congratulations')
-);
-
 const router = createBrowserRouter([
   {
     path: '/',
@@ -89,40 +84,26 @@ const router = createBrowserRouter([
         path: 'pathway-recommendations',
         element: (
           <RouterProtector>
-            <PathwayRecommendedPathwaysLayout />
-          </RouterProtector>
-        ),
-      },
-      {
-        path: 'pathway-congratulations',
-        element: (
-          <RouterProtector>
-            <Suspense fallback={<SpinnerBars />}>
-              <PathwayCongratulations />
-            </Suspense>
-          </RouterProtector>
-        ),
-      },
-      {
-        path: 'roadmap-setup-assessment',
-        element: (
-          <RouterProtector>
-            <RoadmapSetupLayout />
+            <AppLayout />
           </RouterProtector>
         ),
         children: [
-          {
-            index: true,
-            element: <Navigate to="current-stage" replace />,
-          },
-          {
-            path: ':stepId',
-            element: (
-              <RouterProtector>
-                <RoadmapSetupAssesmentStepsPage />
-              </RouterProtector>
-            ),
-          },
+          { index: true, element: <PathwayRecommendedPathwaysLayout /> },
+        ],
+      },
+      {
+        path: 'pathway-congratulations',
+        element: <Navigate to="/roadmap-setup-assessment" replace />,
+      },
+      {
+        path: 'roadmap-setup-assessment/:stepId?',
+        element: (
+          <RouterProtector>
+            <AppLayout />
+          </RouterProtector>
+        ),
+        children: [
+          { index: true, element: <RoadmapSetupAssesmentStepsPage /> },
         ],
       },
       {
@@ -136,61 +117,35 @@ const router = createBrowserRouter([
           { index: true, element: <Navigate to="dashboard" replace /> },
           {
             path: 'dashboard',
-            element: (
-              <RouterProtector>
-                <DashboardPage />
-              </RouterProtector>
-            ),
+            element: <DashboardPage />,
           },
           {
             path: 'explore',
-            element: (
-              <RouterProtector>
-                <ExplorePage />
-              </RouterProtector>
-            ),
+            element: <ExplorePage />,
           },
           {
             path: 'pathways/:pathwaySlug',
-            element: (
-              <RouterProtector>
-                <PathwayDetailPage />
-              </RouterProtector>
-            ),
+            element: <PathwayDetailPage />,
           },
           {
             path: 'advisor',
             element: (
-              <RouterProtector>
-                <Suspense fallback={<SpinnerBars />}>
-                  <AdvisorPage />
-                </Suspense>
-              </RouterProtector>
+              <Suspense fallback={<Loading />}>
+                <AdvisorPage />
+              </Suspense>
             ),
           },
           {
             path: 'roadmap',
-            element: (
-              <RouterProtector>
-                <RoadmapPage />
-              </RouterProtector>
-            ),
+            element: <RoadmapPage />,
           },
           {
             path: 'settings',
-            element: (
-              <RouterProtector>
-                <SettingsPage />
-              </RouterProtector>
-            ),
+            element: <SettingsPage />,
           },
           {
             path: '/app/saved-pathways',
-            element: (
-              <RouterProtector>
-                <SavedPathwaysPage />
-              </RouterProtector>
-            ),
+            element: <SavedPathwaysPage />,
           },
         ],
       },

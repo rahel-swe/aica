@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import PasswordInput from '@/components/form/password-input';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup } from '@/components/ui/field';
@@ -6,9 +5,8 @@ import { Label } from '@/components/ui/label';
 import { authClient } from '@/lib/auth-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowUpRight, Loader } from 'lucide-react';
-import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import z from 'zod';
 import { m } from '../../paraglide/messages';
 
@@ -24,15 +22,12 @@ const changePasswordSchema = z.object({
 type ChangePasswordForm = z.infer<typeof changePasswordSchema>;
 
 const ChangePasswordPage = () => {
-  const navigate = useNavigate();
-
   const {
     handleSubmit,
     formState: { isSubmitting, errors },
     setError,
     control,
     clearErrors,
-    watch,
   } = useForm<ChangePasswordForm>({
     resolver: zodResolver(changePasswordSchema),
     defaultValues: {
@@ -40,16 +35,6 @@ const ChangePasswordPage = () => {
       newPassword: '',
     },
   });
-
-  useEffect(() => {
-    if (!watch('currentPassword') || !watch('newPassword') || isSubmitting)
-      clearErrors('root');
-  }, [
-    clearErrors,
-    isSubmitting,
-    watch('currentPassword'),
-    watch('newPassword'),
-  ]);
 
   const onSubmit = async (data: ChangePasswordForm) => {
     await authClient.changePassword(
@@ -60,15 +45,17 @@ const ChangePasswordPage = () => {
       },
       {
         onSuccess: async () => {
-          await authClient.signOut();
-          navigate('/auth/change-password-success', {
-            replace: true,
-            viewTransition: true,
+          await authClient.signOut({
+            fetchOptions: {
+              onSuccess: () =>
+                window.location.replace('/auth/change-password-success'),
+              onError: () =>
+                setError('root', { message: m.common_error_generic() }),
+            },
           });
         },
         onError: ({ error }) => {
           setError('root', { message: error.message });
-          console.log(error);
         },
       }
     );
@@ -76,14 +63,20 @@ const ChangePasswordPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center flex-col px-4 py-10 gap-7 max-w-md w-full mx-auto">
-      <div className="space-y-4 text-center px-10">
-        <h1 className="text-5xl font-semibold uppercase">
+      <div className="space-y-4 text-center">
+        <h1 className="text-4xl font-semibold">
           {' '}
           {m.auth_change_password_title()}
         </h1>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        onChange={() => {
+          if (errors.root) clearErrors('root');
+        }}
+        className="space-y-4 w-full"
+      >
         <FieldGroup>
           {/* Email */}
           <Field>
@@ -96,6 +89,7 @@ const ChangePasswordPage = () => {
               name="currentPassword"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="current-password"
                   {...field}
                   placeholder={m.auth_current_password_placeholder()}
                   disabled={isSubmitting}
@@ -103,7 +97,7 @@ const ChangePasswordPage = () => {
               )}
             />
             {errors.currentPassword && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.currentPassword.message}
               </p>
             )}
@@ -117,6 +111,7 @@ const ChangePasswordPage = () => {
               name="newPassword"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="new-password"
                   {...field}
                   placeholder={m.auth_new_password_placeholder()}
                   disabled={isSubmitting}
@@ -124,7 +119,7 @@ const ChangePasswordPage = () => {
               )}
             />
             {errors.newPassword && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.newPassword.message}
               </p>
             )}
@@ -132,7 +127,9 @@ const ChangePasswordPage = () => {
 
           {/* Root Error */}
           {errors.root && (
-            <p className="text-sm text-destructive">{errors.root.message}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errors.root.message}
+            </p>
           )}
 
           <Button
@@ -150,16 +147,9 @@ const ChangePasswordPage = () => {
         </FieldGroup>
       </form>
 
-      <p className="text-sm text-muted-foreground">
-        {m.auth_forgot_password_question()}{' '}
-        <Link
-          className="font-medium text-primary border-b hover:border-primary"
-          to="#"
-          viewTransition
-        >
-          {m.auth_reset_password()}
-        </Link>
-      </p>
+      <Link className="text-primary underline" to="/app/settings">
+        {m.nav_settings()}
+      </Link>
     </div>
   );
 };

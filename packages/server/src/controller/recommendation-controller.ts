@@ -12,7 +12,7 @@ class RecommendationController {
   generate = async (req: AuthRequest, res: Response, next: NextFunction) => {
     try {
       const userId = req.user!.id;
-      const overview = await recommendationService.generate(userId);
+      const overview = await recommendationService.generate(userId, req.locale);
 
       res.status(200).json({
         success: true,

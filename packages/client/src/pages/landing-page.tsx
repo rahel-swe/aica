@@ -30,7 +30,7 @@ export default function LandingPage() {
             </h1>
             <p>{t.deck}</p>
             <div className="labActions">
-              <button className="pill blue" onClick={surprise}>
+              <button className="pill primaryAction" onClick={surprise}>
                 <Shuffle size={19} />
                 {t.surprise}
               </button>
@@ -56,7 +56,7 @@ export default function LandingPage() {
           </div>
           <Link
             to={data ? '/pathway-assessment' : '/auth/sign-up'}
-            className="pill ink"
+            className="pill secondaryAction"
           >
             {t.profile}
             <ArrowRight className="rtl:rotate-180" size={18} />

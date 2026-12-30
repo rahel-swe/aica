@@ -1,7 +1,4 @@
 import { Button } from '@/components/ui/button';
-import { useIsAdvisorOpen } from '@/hooks/use-is-advisor-open';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
 import { useAdvisorStore } from '@/stores/advisor-store';
 import { ArrowUp, Square } from 'lucide-react';
 import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
@@ -14,19 +11,17 @@ type AdvisorInputProps = {
   onSubmit: (message: string) => void;
   onAbort?: () => void;
   isStreaming?: boolean;
-  className?: string;
+  disabled: boolean;
 };
 
 export function AdvisorInput({
   onSubmit,
   onAbort,
   isStreaming = false,
-  className,
+  disabled,
 }: AdvisorInputProps) {
   const [value, setValue] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const isAdvisorOpen = useIsAdvisorOpen();
-  const isMobile = useIsMobile(768);
 
   const responseMode = useAdvisorStore((s) => s.responseMode);
   const setResponseMode = useAdvisorStore((s) => s.setResponseMode);
@@ -46,14 +41,14 @@ export function AdvisorInput({
 
   const handleSubmit = () => {
     const trimmed = value.trim();
-    if (!trimmed || isStreaming) return;
+    if (!trimmed || disabled) return;
     onSubmit(trimmed);
     setValue('');
     if (textareaRef.current) textareaRef.current.style.height = 'auto';
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSubmit();
     }
@@ -61,44 +56,41 @@ export function AdvisorInput({
 
   const charCount = value.length;
   const nearLimit = charCount > MAX_CHARS * 0.85;
-  const canSubmit = value.trim().length > 0 && !isStreaming;
+  const canSubmit = value.trim().length > 0 && !disabled;
 
   return (
-    <div
-      className={cn(
-        'px-4 pb-4 sm:pb-3 fixed md:absolute -bottom-34 w-full z-12 md:-translate-x-1/2 md:left-1/2 transition-all duration-400',
-        className,
-        isAdvisorOpen && isMobile && '-bottom-5',
-        !isMobile && 'bottom-0'
-      )}
-    >
-      <div className="relative flex flex-col gap-1 rounded-3xl bg-card  focus-within:ring-ring transition-shadow md:w-[80%] mx-auto mb-4 sm:mb-0">
+    <div className="w-full shrink-0">
+      <div className="flex flex-col gap-1 rounded-3xl border bg-card focus-within:ring-2 focus-within:ring-ring">
         <textarea
           ref={textareaRef}
+          aria-label={m.advisor_chat_placeholder()}
+          maxLength={MAX_CHARS}
+          dir="auto"
           value={value}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           placeholder={m.advisor_chat_placeholder()}
           rows={1}
-          disabled={isStreaming}
+          disabled={disabled}
           className="resize-none bg-transparent px-4 pt-3.5 pb-2 text-sm leading-relaxed placeholder:text-muted-foreground focus:outline-none min-h-[52px] max-h-[200px] w-full no-scrollbar"
         />
 
-        <div className="flex items-center justify-end px-3 pb-2.5 gap-1.5">
+        <div className="flex items-center justify-end flex-wrap px-3 pb-2.5 gap-1.5">
           {nearLimit && (
-            <span className="text-[11px] tabular-nums text-amber-600 dark:text-amber-400 me-auto ms-2">
+            <span className="text-[11px] tabular-nums text-muted-foreground me-auto ms-2">
               {charCount}/{MAX_CHARS}
             </span>
           )}
           <AdvisorModeSelector
             value={responseMode}
             onChange={setResponseMode}
-            disabled={isStreaming}
+            disabled={disabled}
           />
           {isStreaming && onAbort ? (
             <Button
               variant="outline"
               type="button"
+              aria-label={m.chat_stop()}
               onClick={onAbort}
               className="text-muted-foreground hover:text-foreground rounded-full p-4"
             >
@@ -106,16 +98,13 @@ export function AdvisorInput({
             </Button>
           ) : (
             <Button
+              aria-label={m.advisor_chat_send()}
               onClick={handleSubmit}
               disabled={!canSubmit}
-              className={cn(
-                'transition-all p-4',
-                canSubmit
-                  ? 'bg-foreground text-background hover:bg-foreground/85'
-                  : 'bg-muted text-muted-foreground cursor-not-allowed'
-              )}
+              className="min-h-11"
             >
               <ArrowUp className="size-4" />
+              {m.advisor_chat_send()}
             </Button>
           )}
         </div>

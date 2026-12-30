@@ -1,74 +1,60 @@
-import { useEffect, useRef } from 'react';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useAdvisorStore } from '@/stores/advisor-store';
 import {
   AdvisorMessageBubble,
   StreamingBubble,
 } from './advisor-message-bubble';
-import { AdvisorEmptyState } from './advisor-empty-state';
-import { cn } from '@/lib/utils';
-import type { AdvisorChatMessage } from '@contracts/shared/types/advisor-types';
 
 type AdvisorChatThreadProps = {
-  onSend: (message: string) => void;
-  className?: string;
+  onSend?: (message: string, retryId?: string) => void;
+  empty: ReactNode;
 };
 
-export function AdvisorChatThread({
-  onSend,
-  className,
-}: AdvisorChatThreadProps) {
-  const { messages, streaming, activeConversationId, error } =
-    useAdvisorStore();
+export function AdvisorChatThread({ onSend, empty }: AdvisorChatThreadProps) {
+  const { messages, streaming, error } = useAdvisorStore();
   const bottomRef = useRef<HTMLDivElement>(null);
   const isStreaming = streaming !== null;
+  const lastQuestion =
+    messages.length - (messages.at(-1)?.role === 'assistant' ? 2 : 1);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ block: 'nearest' });
   }, [messages.length, isStreaming, error]);
 
-  const isEmpty = messages.length === 0 && !isStreaming;
-
   return (
-    <ScrollArea className={cn('flex-1 min-h-0', className)} scrollFade>
-      <div
-        className="mx-auto px-4 space-y-6 w-full md:w-[80%] pt-6 pb-27 md:pt-6 md:pb-30"
-        dir="ltr"
-        lang="en"
-      >
-        {isEmpty && !error ? (
-          <AdvisorEmptyState />
-        ) : (
-          <>
-            {messages.map((message, i) => (
-              <AdvisorMessageBubble
-                key={i}
-                message={message as AdvisorChatMessage}
-                onFollowUp={onSend}
-              />
-            ))}
-
-            {isStreaming &&
-              (!streaming.conversationId ||
-                streaming.conversationId === activeConversationId) && (
-                <StreamingBubble
-                  content={streaming.content}
-                  searchingQuery={streaming.searchingQuery}
-                  resources={streaming.resources}
-                />
-              )}
-          </>
-        )}
-        {error && (
-          <div
-            role="alert"
-            className="bg-destructive/10 border border-destructive/20 rounded-2xl px-4 py-3 text-sm text-destructive"
-          >
-            {error}
-          </div>
-        )}
-        <div ref={bottomRef} className="h-1" />
-      </div>
-    </ScrollArea>
+    <div
+      role="log"
+      className="min-h-0 flex-1 space-y-5 overflow-y-auto py-3 [overflow-wrap:anywhere]"
+    >
+      {!messages.length && !streaming && !error && empty}
+      {messages.map((message, i) => (
+        <AdvisorMessageBubble
+          key={message.id ?? i}
+          message={message}
+          onFollowUp={onSend}
+          onRetry={
+            onSend && message.id && i === lastQuestion
+              ? () => onSend(message.content, message.id)
+              : undefined
+          }
+        />
+      ))}
+      {streaming && (
+        <StreamingBubble
+          content={streaming.content}
+          searchingQuery={streaming.searchingQuery}
+          resources={streaming.resources}
+        />
+      )}
+      {error && (
+        <p
+          role="alert"
+          className="rounded-2xl border border-destructive/30 p-4 text-destructive"
+        >
+          {error}
+        </p>
+      )}
+      {(streaming || messages.length > 0) && <div ref={bottomRef} />}
+    </div>
   );
 }

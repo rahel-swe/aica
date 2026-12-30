@@ -9,40 +9,26 @@ export function useAdvisorStream() {
   const queryClient = useQueryClient();
 
   const send = useCallback(
-    (message: string, roadmapStep?: AdvisorChatRequest['roadmapStep']) => {
+    (message: string, retryId?: string) => {
       const store = useAdvisorStore.getState();
-      const currentMessageId = store.messageId;
-      const shouldReplacePastMessages =
-        store.requestMode === 'edit' || store.requestMode === 'retry';
-
-      if (shouldReplacePastMessages && currentMessageId) {
-        store.removeMessagesAfterCurrentMessage(currentMessageId);
-      }
-
-      if (store.requestMode !== 'retry') {
-        store.appendUserMessage(message);
-      }
-
-      const controller = store.beginStream();
-
+      if (store.streaming) return;
+      if (!retryId) store.appendUserMessage(message);
+      const controller = store.beginStream(retryId);
       const request: AdvisorChatRequest = {
         message,
         conversationId: store.activeConversationId ?? undefined,
-        requestMode: store.requestMode,
-        responseMode: store.responseMode, // ← pass selected mode
-        messageId: store.messageId,
-        ...(roadmapStep ? { roadmapStep } : {}),
+        requestMode: retryId ? 'retry' : 'new',
+        responseMode: store.responseMode,
+        messageId: retryId ?? null,
       };
-
-      store.resetRequestState();
 
       streamAdvisorChat(
         request,
         {
-          onStart: (conversationId, messageId) => {
+          onStart: (conversationId, messageId, questionId) => {
             useAdvisorStore
               .getState()
-              .attachStreamMeta(conversationId, messageId);
+              .attachStreamMeta(conversationId, messageId, questionId);
           },
 
           // ← surface "searching" state to the streaming bubble

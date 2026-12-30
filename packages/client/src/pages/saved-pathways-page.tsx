@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Bookmark, Plus } from 'lucide-react';
 import PathwayListCard from '@/components/cards/pathway-list-card';
 import PathwayComparison from '@/components/pathway-comparison';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import { Button } from '@/components/ui/button';
 import { m } from '@/paraglide/messages';
 import { useSavedPathwaysQuery } from '@/queries/saved-resource-query';
@@ -11,8 +11,8 @@ export default function SavedPathwaysPage() {
   const query = useSavedPathwaysQuery();
   const choices = query.data?.pages.flatMap((page) => page.data.items) ?? [];
   return (
-    <div className="h-full overflow-y-auto px-4 py-6 md:py-8 md:pe-8">
-      <div className="mx-auto max-w-5xl space-y-6">
+    <div className="appPage">
+      <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight">
@@ -32,7 +32,7 @@ export default function SavedPathwaysPage() {
             {m.saved_pathways_explore_cta()}
           </Link>
         </div>
-        {query.isPending && <SpinnerBars />}
+        {query.isPending && <Loading />}
         {query.isSuccess && !choices.length && (
           <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed px-4 py-16 text-center">
             <Bookmark className="size-10" aria-hidden />

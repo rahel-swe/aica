@@ -33,6 +33,6 @@
       "@contracts/shared/*": ["../contracts/src/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "server.ts", "app.ts"],
   "exclude": ["node_modules"]
 }

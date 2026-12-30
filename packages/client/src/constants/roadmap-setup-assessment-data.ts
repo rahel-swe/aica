@@ -22,43 +22,9 @@ import {
   Brain,
 } from 'lucide-react';
 
-import type {
-  PathwayAssessmentOption,
-  PathwayAssessmentStepType,
-} from './pathway-assessment-steps-data';
-
-import type { RoadmapSetupAssessmentFormValues } from '@contracts/shared/types/roadmap-setup-assessment-types';
+import type { PathwayAssessmentOption } from './pathway-assessment-steps-data';
 
 import { m } from '../paraglide/messages';
-
-export const roadmapSetupDefaultValues: RoadmapSetupAssessmentFormValues = {
-  constraints: ['beginner'],
-  currentStage: 'self_learning',
-  roadmapStyle: 'balanced',
-  timeline: 'medium',
-  weeklyTime: 'medium',
-};
-
-export type RoadmapStepId =
-  | 'welcome'
-  | 'current-stage'
-  | 'weekly-time'
-  | 'timeline'
-  | 'constraints'
-  | 'roadmap-style'
-  | 'finish';
-
-export type RoadmapSetupStep = {
-  id: RoadmapStepId;
-  type: PathwayAssessmentStepType;
-  title: string;
-  description?: string;
-  helperText?: string;
-  fieldName?: keyof RoadmapSetupAssessmentFormValues;
-  minSelect?: number;
-  maxSelect?: number;
-  options?: PathwayAssessmentOption[];
-};
 
 const currentStageOptions: PathwayAssessmentOption[] = [
   {
@@ -202,55 +168,30 @@ const roadmapStyleOptions: PathwayAssessmentOption[] = [
   },
 ];
 
-export const ROADMAP_SETUP_STEPS: RoadmapSetupStep[] = [
+export const planQuestions = [
   {
-    id: 'welcome',
-    type: 'intro',
-    title: m.roadmap_setup_welcome_title(),
-    helperText: m.roadmap_setup_welcome_helper(),
-  },
-  {
-    id: 'current-stage',
-    type: 'single-select',
+    field: 'currentStage',
     title: m.roadmap_setup_current_stage_title(),
-    fieldName: 'currentStage',
     options: currentStageOptions,
   },
   {
-    id: 'weekly-time',
-    type: 'single-select',
+    field: 'weeklyTime',
     title: m.roadmap_setup_weekly_time_title(),
-    fieldName: 'weeklyTime',
     options: weeklyTimeOptions,
   },
   {
-    id: 'timeline',
-    type: 'single-select',
+    field: 'timeline',
     title: m.roadmap_setup_timeline_title(),
-    helperText: m.roadmap_setup_timeline_helper(),
-    fieldName: 'timeline',
     options: timelineOptions,
   },
   {
-    id: 'constraints',
-    type: 'multi-select',
-    title: m.roadmap_setup_constraints_title(),
-    fieldName: 'constraints',
-    minSelect: 0,
-    maxSelect: 3,
-    options: constraintOptions,
-  },
-  {
-    id: 'roadmap-style',
-    type: 'single-select',
+    field: 'roadmapStyle',
     title: m.roadmap_setup_roadmap_style_title(),
-    fieldName: 'roadmapStyle',
     options: roadmapStyleOptions,
   },
   {
-    id: 'finish',
-    type: 'cta',
-    title: m.roadmap_setup_finish_title(),
-    description: m.roadmap_setup_finish_description(),
+    field: 'constraints',
+    title: m.roadmap_setup_constraints_title(),
+    options: constraintOptions,
   },
 ] as const;

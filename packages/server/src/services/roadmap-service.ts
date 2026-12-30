@@ -1,31 +1,14 @@
-import type {
-  PathwayDurationProfile,
-  PathwayJourneyPhase,
-} from '@contracts/shared/types/pathway-domain-types';
+import { roadmapSetupAssessmentFormSchema } from '@contracts/shared/schemas/roadmap-setup-assessment-schema';
+import { pathwayService } from './pathway-service';
 import type { RoadmapSetupAssessmentFormValues } from '@contracts/shared/types/roadmap-setup-assessment-types';
-import { pathwayRepository } from '../repositories/pathway-repository';
 import { recommendationRepository } from '../repositories/recommendation-repository';
 import { roadmapRepository } from '../repositories/roadmap-repository';
 import { roadmapSetupAssessmentRepository } from '../repositories/roadmap-setup-assessment-repository';
 import { roadmapGenerationService } from './roadmap-generation-service';
 import type { RoadmapStepStatus } from '@contracts/shared/types/roadmap-types';
-import type { IRoadmap, IRoadmapStep } from '../models/roadmap-model';
-
-type PathwayDetailRecord = {
-  _id: string;
-  title: string;
-  slug: string;
-  summary: string;
-  description: string;
-  keySkills: string[];
-  opportunities: string[];
-  durationProfile: PathwayDurationProfile;
-  journeyPhases: PathwayJourneyPhase[];
-  verificationNote?: string;
-};
+import type { IRoadmapStep } from '../models/roadmap-model';
 
 export class RoadmapService {
-  private readonly pathwayRepository = pathwayRepository;
   private readonly recommendationRepository = recommendationRepository;
   private readonly roadmapRepository = roadmapRepository;
   private readonly roadmapSetupAssessmentRepository =
@@ -33,42 +16,43 @@ export class RoadmapService {
   private readonly roadmapGenerationService = roadmapGenerationService;
 
   async generateRoadmap(userId: string) {
-    const roadmapSetup =
-      await roadmapSetupAssessmentRepository.findByUserId(userId);
-
-    if (!roadmapSetup)
-      throw new Error(
-        'Complete roadmap setup assessment before generating a roadmap.'
+    const saved =
+      await this.roadmapSetupAssessmentRepository.findByUserId(userId);
+    if (!saved?.completed) throw new Error('Complete plan setup first.');
+    const roadmapSetup = roadmapSetupAssessmentFormSchema.parse(saved);
+    const pathway = await pathwayService.getPathwayDetail(
+      roadmapSetup.pickedPathwaySlug,
+      'en'
+    );
+    const recommendation =
+      await this.recommendationRepository.findOneByUserIdAndSlug(
+        userId,
+        pathway.slug
       );
-
-    const pathway = await this.pathwayRepository.findActiveDetailBySlug(
-      roadmapSetup!.pickedPathwaySlug
-    );
-
-    if (!pathway) throw new Error('Pathway not found.');
-
-    const savedRecommendations =
-      await this.recommendationRepository.findAllByUserId(userId, 10);
-    const recommendation = savedRecommendations.find(
-      (recom) => String(recom.pathwayId) === String(pathway._id)
-    );
-
-    const pathwayContext = pathway as unknown as PathwayDetailRecord;
 
     const generated =
       await this.roadmapGenerationService.generateStructuredRoadmap({
-        pathway: pathwayContext,
-        setup: roadmapSetup as unknown as RoadmapSetupAssessmentFormValues,
-        recommendation: recommendation,
+        pathway: {
+          slug: pathway.slug,
+          title: pathway.title,
+          summary: pathway.summary,
+          description: pathway.description,
+          durationProfile: pathway.durationProfile,
+          journeyPhases: pathway.journeyPhases,
+          keySkills: pathway.keySkills,
+          opportunities: pathway.opportunities,
+          verificationNote: pathway.verificationNote,
+        },
+        setup: roadmapSetup,
+        recommendation: recommendation
+          ? {
+              matchPercent: recommendation.matchPercent,
+              reasons: recommendation.reasons,
+            }
+          : undefined,
       });
-
-    const currentLevel = this.mapCurrentLevel(
-      roadmapSetup as unknown as RoadmapSetupAssessmentFormValues
-    );
-
-    const timeBudgetPerWeek = this.mapTimeBudget(
-      roadmapSetup as unknown as RoadmapSetupAssessmentFormValues
-    );
+    const currentLevel = this.mapCurrentLevel(roadmapSetup);
+    const timeBudgetPerWeek = this.mapTimeBudget(roadmapSetup);
 
     const roadmap = await this.roadmapRepository.replaceActiveForUserPathway(
       userId,
@@ -101,9 +85,7 @@ export class RoadmapService {
   }
 
   async getRoadmaps(userId: string) {
-    const roadmaps = await this.roadmapRepository.findByUserId(userId);
-
-    return roadmaps[0] ?? null;
+    return this.roadmapRepository.findOneByUserId(userId);
   }
 
   async changeStepStatus(
@@ -112,29 +94,29 @@ export class RoadmapService {
     stepId: string,
     status: RoadmapStepStatus
   ) {
-    // 1. Persist the new step status
-    const result = await this.roadmapRepository.changeStepStatus(
+    const roadmap = await this.roadmapRepository.findForUpdate(
       roadmapId,
-      userId,
-      stepId,
-      status
+      userId
     );
+    const step = roadmap?.steps.find((s) => s.id === stepId);
+    if (!roadmap || !step) return null;
 
-    // 2. Load the full roadmap
-    const roadmap = await this.roadmapRepository.findOneByUserId(userId);
-
-    if (!roadmap) return result;
-
-    const updatedStep = roadmap.steps.find((s) => s.id === stepId);
-    if (!updatedStep) return result;
-
-    // Start next step automaticly, later we might controll through settings
-
-    this.startNextStep(roadmap, roadmapId, userId, updatedStep.id);
-
-    this.syncPhaseStatus(roadmap, roadmapId, userId, updatedStep.phaseId);
-
-    return result;
+    // Save the learner's change and its derived progress in a single write.
+    const justCompleted = status === 'completed' && step.status !== 'completed';
+    step.status = status;
+    if (
+      justCompleted &&
+      !roadmap.steps.some((s) => s.status === 'in_progress')
+    ) {
+      const next = roadmap.steps.find((s) => s.status === 'pending');
+      if (next) next.status = 'in_progress';
+    }
+    for (const phase of roadmap.phases) {
+      phase.status = this.derivePhaseStatus(
+        roadmap.steps.filter((s) => s.phaseId === phase.id)
+      );
+    }
+    return roadmap.save();
   }
 
   private derivePhaseStatus(phaseSteps: IRoadmapStep[]): RoadmapStepStatus {
@@ -150,91 +132,6 @@ export class RoadmapService {
       return 'in_progress';
 
     return 'pending';
-  }
-
-  private async syncPhaseStatus(
-    roadmap: IRoadmap,
-    roadmapId: string,
-    userId: string,
-    phaseId: string
-  ) {
-    const phase = roadmap.phases.find((p) => p.id === phaseId);
-    if (!phase) return;
-
-    const phaseSteps = roadmap.steps
-      .filter((s) => s.phaseId === phase.id)
-      .sort((a, b) => a.order - b.order);
-
-    const newStatus = this.derivePhaseStatus(phaseSteps);
-
-    if (newStatus !== phase.status)
-      await this.roadmapRepository.changeRoadmapPhaseStatus(
-        roadmapId,
-        userId,
-        phase.id,
-        newStatus
-      );
-
-    if (newStatus === 'completed')
-      await this.startNextPhase(roadmap, roadmapId, userId, phase.order);
-  }
-
-  private async startNextStep(
-    roadmap: IRoadmap,
-    roadmapId: string,
-    userId: string,
-    updatedStepId: string
-  ) {
-    const step = roadmap.steps.find((s) => s.id === updatedStepId);
-
-    if (!step) return;
-
-    if (step.status === 'completed') {
-      const nextStep = roadmap.steps
-        .sort((a, b) => a.order - b.order)
-        .find((s) => s.order > step.order && s.status === 'pending');
-
-      if (nextStep)
-        this.roadmapRepository.changeStepStatus(
-          roadmapId,
-          userId,
-          nextStep.id,
-          'in_progress'
-        );
-    }
-  }
-
-  private async startNextPhase(
-    roadmap: IRoadmap,
-    roadmapId: string,
-    userId: string,
-    completedPhaseOrder: number
-  ): Promise<void> {
-    const nextPhase = roadmap.phases
-      .sort((a, b) => a.order - b.order)
-      .find((p) => p.order > completedPhaseOrder && p.status === 'pending');
-
-    if (!nextPhase) return;
-
-    // Activate the next phase
-    await this.roadmapRepository.changeRoadmapPhaseStatus(
-      roadmapId,
-      userId,
-      nextPhase.id,
-      'in_progress'
-    );
-
-    const firstStep = roadmap.steps
-      .filter((s) => s.phaseId === nextPhase.id)
-      .sort((a, b) => a.order - b.order)[0];
-
-    if (firstStep && firstStep.status === 'pending')
-      await this.roadmapRepository.changeStepStatus(
-        roadmapId,
-        userId,
-        firstStep.id,
-        'in_progress'
-      );
   }
 
   async deleteMyRoadmap(roadmapId: string, userId: string) {

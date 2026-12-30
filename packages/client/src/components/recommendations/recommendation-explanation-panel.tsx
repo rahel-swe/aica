@@ -1,85 +1,69 @@
 import { useState } from 'react';
-import { Loader, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import type { PathwayRecommendation } from '@contracts/shared/schemas/recommendation-schema';
 import { useExplanationQuery } from '@/queries/recommendation-query';
+import { PATHWAY_ASSESSMENT_STEPS } from '@/constants/pathway-assessment-steps-data';
+import { getLocale } from '@/paraglide/runtime';
+import { m } from '@/paraglide/messages';
 
-type Props = {
-  /** PathwayRecommendation.id — the recommendation document _id, used by GET /recommendations/:id/explanation */
-  recommendationId: string;
-  pathwayTitle: string;
-  /** Pass true when PathwayRecommendation.hasExplanation is true — shows a hint that it's already cached */
-  isCached?: boolean;
-};
-
-const RecommendationExplanationPanel = ({
-  recommendationId,
-  pathwayTitle,
-  isCached = false,
-}: Props) => {
-  const [triggered, setTriggered] = useState(false);
-
-  // Enabled only after user clicks — staleTime:Infinity means a second click
-  // hits the RQ cache, not the network (the DB also caches, but no point hitting it twice).
-  const { data, isPending, isError } = useExplanationQuery(
-    recommendationId,
-    triggered
+export default function RecommendationExplanationPanel({
+  match,
+  aiEnabled,
+}: {
+  match: PathwayRecommendation;
+  aiEnabled: boolean;
+}) {
+  const [requested, setRequested] = useState(false);
+  const query = useExplanationQuery(
+    match.id,
+    aiEnabled && requested && !match.explanation
   );
-
-  const explanation = data?.data.explanation;
-
-  if (!triggered) {
-    return (
-      <div className="flex items-center gap-3">
-        <Button
-          variant="outline"
-          className="gap-2 py-6 px-5"
-          onClick={() => setTriggered(true)}
-        >
-          <Sparkles className="size-3.5" />
-          Why {pathwayTitle}?
-        </Button>
-        {isCached && (
-          <span className="text-xs text-muted-foreground">
-            Explanation ready
-          </span>
-        )}
-      </div>
-    );
-  }
-
-  if (isPending) {
-    return (
-      <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
-        <Loader className="size-3.5 animate-spin" />
-        Generating your match explanation…
-      </div>
-    );
-  }
-
-  if (isError || !explanation)
-    return (
-      <p className="text-sm text-muted-foreground">
-        Couldn't generate explanation right now.{' '}
-        <button
-          className="underline underline-offset-2 hover:text-foreground transition-colors"
-          onClick={() => setTriggered(false)}
-        >
-          Try again
-        </button>
-      </p>
-    );
-
+  const explanation = match.explanation || query.data?.data.explanation;
+  // Stored reasons are English. Show the corresponding profile questions in the learner's language.
+  const localized = getLocale() !== 'en';
+  const reasons = localized
+    ? Object.entries(match.dimensionScores)
+        .filter(([, score]) => score >= 0.35)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(
+          ([field]) =>
+            PATHWAY_ASSESSMENT_STEPS.find((q) => q.fieldName === field)?.title
+        )
+    : match.reasons;
+  if (!reasons.length && !explanation && !aiEnabled) return null;
   return (
-    <div className="space-y-3">
-      <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-        <Sparkles className="size-3" />
-        Why this matches you
-      </p>
-      <p className="max-w-2xl border-l-2 border-foreground/20 pl-4 text-sm leading-relaxed text-muted-foreground">
-        {explanation}
-      </p>
-    </div>
+    <details className="mt-3">
+      <summary className="cursor-pointer py-3 font-medium text-primary">
+        {m.match_why()}
+      </summary>
+      {localized && reasons.length > 0 && <p>{m.match_influence()}</p>}
+      <ul className="list-disc ps-5 space-y-1 leading-relaxed">
+        {reasons.map((reason) => (
+          <li key={reason}>{reason}</li>
+        ))}
+      </ul>
+      {explanation ? (
+        <p dir="auto" className="mt-3 border-s-2 ps-3">
+          {explanation}
+        </p>
+      ) : (
+        aiEnabled && (
+          <button
+            type="button"
+            className="mt-3 underline min-h-11"
+            onClick={() =>
+              query.isError ? query.refetch() : setRequested(true)
+            }
+            disabled={query.isFetching}
+          >
+            {query.isFetching
+              ? m.match_explaining()
+              : query.isError
+                ? m.error_page_retry()
+                : m.match_explain()}
+          </button>
+        )
+      )}
+    </details>
   );
-};
-
-export default RecommendationExplanationPanel;
+}

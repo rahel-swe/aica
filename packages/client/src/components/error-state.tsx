@@ -1,3 +1,4 @@
+import { m } from '@/paraglide/messages';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -11,10 +12,10 @@ type ErrorStateProps = {
 };
 
 const ErrorState = ({
-  title = 'Something went wrong',
-  message = "We couldn't load the data. Please try again.",
+  title = m.error_page_title(),
+  message = m.error_page_message(),
   onRetry,
-  retryLabel = 'Retry',
+  retryLabel = m.error_page_retry(),
   isRetrying = false,
   fullScreen = true,
 }: ErrorStateProps) => {
@@ -42,7 +43,7 @@ const ErrorState = ({
             <RefreshCw
               className={`size-4.5 ${isRetrying ? 'animate-spin' : ''}`}
             />
-            {isRetrying ? 'Retrying...' : retryLabel}
+            {isRetrying ? m.common_loading() : retryLabel}
           </Button>
         )}
       </div>

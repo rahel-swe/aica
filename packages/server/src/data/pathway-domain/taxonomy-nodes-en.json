@@ -689,7 +689,7 @@
   },
   {
     "name": "Sustainability Consulting",
-    "description": "You help organizations reduce environmental and social impact in ways that are commercially viable. One of the fastest-growing advisory careers.",
+    "description": "You help organizations reduce environmental and social impact in ways that are commercially viable.",
     "slug": "sustainability-consulting",
     "kind": "specialization",
     "parentSlug": "strategy-and-consulting",
@@ -726,7 +726,7 @@
   },
   {
     "name": "E-commerce and Retail Strategy",
-    "description": "You design and optimize how products move from warehouse to doorstep. One of the fastest-growing commercial sectors in the world.",
+    "description": "You design and optimize how products move from warehouse to doorstep.",
     "slug": "e-commerce-retail-strategy",
     "kind": "specialization",
     "parentSlug": "marketing-and-growth",
@@ -1779,7 +1779,7 @@
   },
   {
     "name": "Esports and Gaming Industry",
-    "description": "You work in competition management, broadcasting, analytics, or event production in one of the world's fastest-growing entertainment sectors.",
+    "description": "You work in competition management, broadcasting, analytics, or event production for competitive video games.",
     "slug": "esports-and-gaming-industry",
     "kind": "specialization",
     "parentSlug": "entertainment-and-events",
@@ -1808,7 +1808,7 @@
 
   {
     "name": "Space Technology",
-    "description": "You build systems for the new era of commercial spaceflight, satellite infrastructure, and deep-space exploration — a field accelerating faster than any other.",
+    "description": "You build or test equipment for satellites, spacecraft and missions beyond Earth.",
     "slug": "space-technology",
     "kind": "specialization",
     "parentSlug": "emerging-and-frontier",

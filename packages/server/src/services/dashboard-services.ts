@@ -8,10 +8,10 @@ import { recommendationRepository } from '../repositories/recommendation-reposit
 import { roadmapRepository } from '../repositories/roadmap-repository';
 import { roadmapSetupAssessmentRepository } from '../repositories/roadmap-setup-assessment-repository';
 import type { User } from 'better-auth';
-import type { PathwayRoadmap } from '@contracts/shared/types/roadmap-types';
+import type { IRoadmap } from '../models/roadmap-model';
+import { workersAIConfig } from '../llm/llm-client';
 import type { IRecommendation } from '../models/recommendation-model';
 
-type DashboardNextAction = DashboardResponse['nextActionType'];
 type DashboardRoadmap = DashboardResponse['roadmap'];
 type DashboardRecommendation = DashboardResponse['recommendation'];
 
@@ -26,7 +26,7 @@ export class DashboardService {
     const [onboarding, recommendations, roadmapSetup, roadmap] =
       await Promise.all([
         this.pathwayAssessmentRepo.findByUserId(user.id),
-        this.recommendationRepo.findAllByUserId(user.id),
+        this.recommendationRepo.findAllByUserId(user.id, 3),
         this.roadmapSetupAssessmentRepo.findByUserId(user.id),
         this.roadmapRepo.findOneByUserId(user.id),
       ]);
@@ -52,11 +52,7 @@ export class DashboardService {
         roadmapSetupCompleted,
       },
       status,
-      nextActionType: this.buildNextActionType(
-        status,
-        recommendation,
-        roadmapSummary
-      ),
+      nextActionType: this.buildNextActionType(status),
       recommendation,
       roadmap: roadmapSummary,
       insights: this.buildInsights({
@@ -84,9 +80,7 @@ export class DashboardService {
     };
   }
 
-  private buildRoadmapSummary(
-    roadmap: PathwayRoadmap | null
-  ): DashboardRoadmap {
+  private buildRoadmapSummary(roadmap: IRoadmap | null): DashboardRoadmap {
     if (!roadmap) {
       return {
         hasRoadmap: false,
@@ -110,10 +104,10 @@ export class DashboardService {
     ).length;
 
     const totalSteps = steps.length;
-    const nextStep = steps.find((step: any) => step.status !== 'completed');
+    const nextStep = steps.find((step) => step.status !== 'completed');
     const currentPhase = nextStep
-      ? roadmap.phases?.find((phase: any) => phase.id === nextStep.phaseId)
-      : roadmap.phases?.find((phase: any) => phase.status !== 'completed');
+      ? roadmap.phases?.find((phase) => phase.id === nextStep.phaseId)
+      : roadmap.phases?.find((phase) => phase.status !== 'completed');
     const progressPercent =
       totalSteps === 0 ? 0 : Math.round((completedSteps / totalSteps) * 100);
 
@@ -149,31 +143,22 @@ export class DashboardService {
     roadmapSetupCompleted: boolean;
     hasRoadmap: boolean;
   }): DashboardStatus {
+    if (input.hasRoadmap) return 'active';
     if (!input.onboardingCompleted) return 'needs_onboarding';
     if (!input.hasRecommendations) return 'needs_recommendations';
     if (!input.roadmapSetupCompleted) return 'needs_roadmap_setup';
-    if (!input.hasRoadmap) return 'needs_roadmap';
-    return 'active';
+    return 'needs_roadmap';
   }
 
   private buildNextActionType(
-    status: DashboardStatus,
-    recommendation: DashboardRecommendation,
-    roadmap: DashboardRoadmap
-  ): DashboardNextAction {
-    const actions: Record<DashboardStatus, DashboardNextAction> = {
-      needs_onboarding: this.nextAction('complete_onboarding'),
-      needs_recommendations: this.nextAction('review_recommendations'),
-      needs_roadmap_setup: this.nextAction('complete_roadmap_setup'),
-      needs_roadmap: this.nextAction('generate_roadmap'),
-      active: this.nextAction('continue_roadmap'),
-    };
-
-    return actions[status];
-  }
-
-  private nextAction(type: DashboardNextActionType): DashboardNextAction {
-    return type;
+    status: DashboardStatus
+  ): DashboardNextActionType {
+    if (status === 'active') return 'continue_roadmap';
+    if (status === 'needs_onboarding') return 'complete_onboarding';
+    if (status === 'needs_roadmap' && workersAIConfig())
+      return 'generate_roadmap';
+    // A career has to be selected before we can start a plan.
+    return 'review_recommendations';
   }
 
   private buildInsights(input: {

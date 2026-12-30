@@ -27,7 +27,7 @@ export const changeRoadmapStepStatus = async ({
   stepStatus,
 }: RoadmapServiceStepStutusProps): Promise<RoadmapGenerateResponse> => {
   const response = await apiClient.put(
-    `/api/roadmaps/${roadmapId}/steps/${stepId}`,
+    `/api/roadmaps/${roadmapId}/steps/${encodeURIComponent(stepId)}`,
     {
       status: stepStatus,
     }

@@ -3,9 +3,6 @@ import { AdvisorConversationModel } from '../models/advisor-conversation-model';
 
 const MAX_HISTORY_FOR_LIST = 20;
 
-type AdvisorConversationMessage = Omit<AdvisorChatMessage, 'id'> &
-  Partial<Pick<AdvisorChatMessage, 'id'>>;
-
 export class AdvisorConversationRepository {
   // ─── Write
 
@@ -13,7 +10,7 @@ export class AdvisorConversationRepository {
     userId: string;
     title: string;
     contextSnapshot: Record<string, unknown>;
-    firstMessage: AdvisorConversationMessage;
+    firstMessage: AdvisorChatMessage;
   }) {
     return AdvisorConversationModel.create({
       userId: data.userId,
@@ -23,16 +20,48 @@ export class AdvisorConversationRepository {
     });
   }
 
-  async appendMessage(
+  async appendQuestion(
+    userId: string,
     conversationId: string,
-    message: AdvisorConversationMessage
+    message: AdvisorChatMessage
   ) {
-    // $push is atomic — safe for concurrent requests (though the UX shouldn't allow that)
-    return AdvisorConversationModel.findByIdAndUpdate(
-      conversationId,
+    return AdvisorConversationModel.findOneAndUpdate(
+      { _id: conversationId, userId },
       { $push: { messages: message } },
       { returnDocument: 'after', lean: true }
     );
+  }
+
+  // Compare the last ID and length so a late response cannot replace a newer turn.
+  async saveReply(
+    userId: string,
+    conversationId: string,
+    messages: AdvisorChatMessage[],
+    reply: AdvisorChatMessage,
+    editedQuestion?: string
+  ) {
+    const last = messages.at(-1);
+    if (!last?.id) return false;
+    const length = messages.length;
+    const index = last.role === 'assistant' ? length - 1 : length;
+    const result = await AdvisorConversationModel.updateOne(
+      {
+        _id: conversationId,
+        userId,
+        [`messages.${length - 1}.id`]: last.id,
+        [`messages.${length}`]: { $exists: false },
+      },
+      {
+        $set: {
+          [`messages.${index}`]: reply,
+          ...(editedQuestion
+            ? { [`messages.${index - 1}.content`]: editedQuestion }
+            : {}),
+        },
+      },
+      { runValidators: true }
+    );
+    return result.modifiedCount === 1;
   }
 
   // ─── Read
@@ -66,34 +95,6 @@ export class AdvisorConversationRepository {
       _id: conversationId,
       userId,
     });
-  }
-
-  async removeMessagesAfterCurrentMessage(
-    conversationId: string,
-    messageId: string
-  ) {
-    const conversation =
-      await AdvisorConversationModel.findById(conversationId);
-
-    if (!conversation) throw new Error('Not found conversation with that id');
-
-    const messageIndex = conversation?.messages.findIndex(
-      (m) => m.id === messageId
-    );
-
-    if (messageIndex === -1) throw new Error('Not found message with that id');
-
-    const messages = conversation?.messages.slice(0, messageIndex + 1);
-
-    return AdvisorConversationModel.findByIdAndUpdate(
-      conversationId,
-      {
-        $set: {
-          messages,
-        },
-      },
-      { returnDocument: 'after', lean: true }
-    );
   }
 }
 

@@ -12,7 +12,7 @@ export function PathLink({ role }: { role: Role }) {
   const { data } = authClient.useSession();
   return (
     <Link
-      className="pill blue"
+      className="pill primaryAction"
       to={
         data
           ? '/app/pathways/' + cases[role].slug
@@ -61,7 +61,7 @@ export default function NotebookPage() {
               </article>
             );
           })}
-          <Link className="pill ink" to="/">
+          <Link className="pill secondaryAction" to="/">
             {saved.length ? t.again : t.trials}{' '}
             <ArrowRight size={18} className="rtl:rotate-180" />
           </Link>

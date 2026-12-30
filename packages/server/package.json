@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "test": "bun test ./tests",
+    "test:local": "bun test ./integration/local.ts --timeout 30000",
+    "test:journey": "AICA_TEST_BROWSER=1 bun run test:local",
     "dev": "bun run --watch server.ts",
     "start": "bun run server.ts",
     "build": "bun build server.ts --outdir ./build --target=bun",

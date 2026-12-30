@@ -11,7 +11,12 @@
  *   - Scoring time: 0 tokens (reasons[] are rule-based, no LLM)
  */
 
-import { createTextCompletion, LLM_MODEL } from '../llm/llm-client';
+import {
+  workersAIConfig,
+  AIUnavailableError,
+  createTextCompletion,
+  LLM_MODEL,
+} from '../llm/llm-client';
 import { PathwayModel } from '../models/pathway-model';
 import { recommendationRepository } from '../repositories/recommendation-repository';
 
@@ -101,7 +106,10 @@ class RecommendationExplanationService {
       userId
     );
 
-    if (!rec) throw new Error('Recommendation not found.');
+    if (!rec)
+      throw Object.assign(new Error('Recommendation not found.'), {
+        status: 404,
+      });
 
     // ── 2. Return cached explanation if available ─────────────────────────
     if (rec.explanation && rec.explanationGeneratedAt)
@@ -117,15 +125,16 @@ class RecommendationExplanationService {
         },
       };
 
+    if (!workersAIConfig()) throw new AIUnavailableError();
+
     // ── 3. Load pathway English content for prompt context ─────────────────
     const pathway = await PathwayModel.findOne(
       { slug: rec.pathwaySlug },
       { 'translations.en.title': 1, 'translations.en.summary': 1 }
-    ).lean();
+    ).lean<{ translations?: { en?: { title?: string; summary?: string } } }>();
 
-    const titleEn =
-      pathway?.translations?.get?.('en')?.title ?? rec.pathwaySlug;
-    const summaryEn = pathway?.translations?.get?.('en')?.summary ?? '';
+    const titleEn = pathway?.translations?.en?.title ?? rec.pathwaySlug;
+    const summaryEn = pathway?.translations?.en?.summary ?? '';
 
     // ── 4. Extract profile values from snapshot ────────────────────────────
     const snapshot = rec.sourceProfileSnapshot;
@@ -164,7 +173,7 @@ class RecommendationExplanationService {
 
     // ── 6. Cache in DB ─────────────────────────────────────────────────────
     await recommendationRepository.updateExplanation(
-      recommendationId,
+      rec,
       explanation.trim(),
       LLM_MODEL
     );

@@ -1,10 +1,10 @@
 import { durationEstimate } from '@/lib/pathway-comparison';
 import { getLocale } from '@/paraglide/runtime';
-import { Bookmark, ShieldAlert } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { m } from '@/paraglide/messages';
-import { useBookmark } from '@/queries/saved-resource-query';
+import SaveCareerButton from '@/components/save-career-button';
 import type { PathwayListView } from '@contracts/shared/types/pathway-domain-types';
 
 type Props = {
@@ -13,20 +13,16 @@ type Props = {
 };
 
 export default function PathwayListCard({ pathway, isSaved }: Props) {
-  const bookmark = useBookmark(pathway.id);
   const types = {
     study: m.pathway_type_study,
     career: m.pathway_type_career,
     hybrid: m.pathway_type_hybrid,
   };
-  const action = isSaved
-    ? m.pathway_card_unsave_aria_label()
-    : m.pathway_card_save_aria_label();
   return (
     <Card className="relative transition-shadow hover:ring-foreground/20">
       <CardContent className="flex flex-1 flex-col gap-4">
-        <div className="flex justify-between gap-3">
-          <div className="space-y-2">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-36 flex-1 space-y-2 break-words">
             <p className="text-sm text-muted-foreground">
               {types[pathway.type]()}
             </p>
@@ -39,20 +35,12 @@ export default function PathwayListCard({ pathway, isSaved }: Props) {
               </Link>
             </h2>
           </div>
-          <button
-            type="button"
-            className="relative grid size-11 shrink-0 place-items-center rounded-full bg-muted hover:bg-accent disabled:opacity-50"
-            disabled={isSaved === undefined || bookmark.isPending}
-            onClick={() => bookmark.mutate(!isSaved)}
-            aria-label={`${action} — ${pathway.title}`}
-          >
-            <Bookmark
-              aria-hidden
-              className={isSaved ? 'size-5 fill-current' : 'size-5'}
-            />
-          </button>
+          <SaveCareerButton
+            id={pathway.id}
+            title={pathway.title}
+            saved={isSaved}
+          />
         </div>
-        {bookmark.isError && <p role="alert">{m.error_page_message()}</p>}
         <p className="line-clamp-3 leading-6 text-muted-foreground">
           {pathway.summary}
         </p>

@@ -25,7 +25,9 @@ export const getPathways = async (
 export const getPathwayDetail = async (
   slug?: string
 ): Promise<PathwayDetailResponse> => {
-  const response = await apiClient.get(`/api/pathways/${slug}`);
+  const response = await apiClient.get(
+    `/api/pathways/${encodeURIComponent(slug ?? '')}`
+  );
 
   return response.data;
 };

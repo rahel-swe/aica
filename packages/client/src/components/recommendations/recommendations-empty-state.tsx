@@ -14,8 +14,11 @@ const RecommendationsEmptyState = ({
 }: RecommendationsEmptyStateProps) => {
   const navigate = useNavigate();
 
-  const { mutate: generateRecommendations, isPending: isGenerating } =
-    useGenerateRecommendationsMutation();
+  const {
+    mutate: generateRecommendations,
+    isPending: isGenerating,
+    isError,
+  } = useGenerateRecommendationsMutation();
 
   const title = pathwayAssessmentCompleted
     ? m.pathway_recommendations_empty_no_recommendations_title()
@@ -41,7 +44,7 @@ const RecommendationsEmptyState = ({
   };
 
   return (
-    <div className="grid min-h-dvh place-items-center px-6">
+    <div className="grid min-h-[68dvh] place-items-center px-6">
       <div className="w-full max-w-md  text-center">
         <h1 className="text-2xl font-semibold tracking-tight font-heading">
           {title}
@@ -51,6 +54,11 @@ const RecommendationsEmptyState = ({
           {description}
         </p>
 
+        {isError && (
+          <p role="alert" className="mt-4 text-destructive">
+            {m.error_page_message()}
+          </p>
+        )}
         <Button
           onClick={handleClick}
           disabled={pathwayAssessmentCompleted && isGenerating}

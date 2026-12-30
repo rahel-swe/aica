@@ -1,5 +1,8 @@
 import arcjet, { detectBot, shield, tokenBucket } from '@arcjet/bun';
 
+if (!Bun.env.ARCJET_KEY?.trim())
+  throw new Error('ARCJET_KEY is required in production.');
+
 const aj = arcjet({
   key: Bun.env.ARCJET_KEY,
   rules: [

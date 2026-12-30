@@ -1,189 +1,158 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import ErrorState from '@/components/error-state';
-import DomainStage from '@/components/recommendations/domain-stage';
-import FieldStage from '@/components/recommendations/field-stage';
-import SpecializationStage from '@/components/recommendations/specialization-stage';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
-
-import NavigationBackButton from '@/components/navigation-back-button';
+import RecommendationExplanationPanel from '@/components/recommendations/recommendation-explanation-panel';
 import RecommendationsEmptyState from '@/components/recommendations/recommendations-empty-state';
-import {
-  DOMAIN_ICONS,
-  type DomainSlug,
-} from '@/constants/recommendation-ui-data';
-import { roadmapSetupDefaultValues } from '@/constants/roadmap-setup-assessment-data';
-import { cn } from '@/lib/utils';
-import { usePathwayPickerParams } from '@/params/use-picker-pathway-params';
+import Loading from '@/components/loading';
 import { useProfileStatusQuery } from '@/queries/profile-query';
 import { useRecommendationQuery } from '@/queries/recommendation-query';
-import { useRoadmapSetupAssessmentSubmitMutation } from '@/queries/roadmap-setup-assessment-queries';
-import { m } from '../paraglide/messages';
+import { formatSlug } from '@/lib/slug-formatter';
+import { m } from '@/paraglide/messages';
 
-const PathwayRecommendationsLayout = () => {
-  const navigate = useNavigate();
-
-  const {
-    data: recResponse,
-    isPending: isRecPending,
-    error,
-    refetch: refetchRecommendations,
-  } = useRecommendationQuery();
-
-  const {
-    data: profileStatus,
-    isPending: isProfilePending,
-    refetch: refetchProfileStatus,
-  } = useProfileStatusQuery();
-
-  const {
-    mutate,
-    isPending: isSubmitting,
-    isSuccess: isSubmitted,
-  } = useRoadmapSetupAssessmentSubmitMutation();
-
-  const {
-    params,
-    isNavigatingBack,
-    selectDomain,
-    selectField,
-    selectSpecialization,
-    goToField,
-    goToSpecialization,
-    goBack,
-  } = usePathwayPickerParams();
-
-  useEffect(() => {}, [isSubmitted, navigate]);
-
-  // ── Loading───────
-
-  if (isProfilePending || isRecPending)
-    return (
-      <div className="grid min-h-dvh place-items-center">
-        <SpinnerBars />
-      </div>
-    );
-
-  if (error || !profileStatus?.data) {
+export default function PathwayRecommendationsLayout() {
+  const profile = useProfileStatusQuery();
+  const matches = useRecommendationQuery();
+  const [params, setParams] = useSearchParams();
+  const [limit, setLimit] = useState(5);
+  if (profile.isPending || matches.isPending) return <Loading />;
+  if (!profile.data?.data || !matches.data?.data)
     return (
       <ErrorState
         onRetry={() => {
-          refetchRecommendations();
-          refetchProfileStatus();
+          profile.refetch();
+          matches.refetch();
         }}
-        title="Couldn't load recommendations"
-        message={
-          error?.message ?? "Couldn'n load data, please refetch the data"
-        }
       />
     );
-  }
-
-  const {
-    assessments: { pathwayAssessmentCompleted },
-  } = profileStatus.data;
-
-  const data = recResponse?.data;
-
-  if (!data || data.domains.length === 0)
+  const { aiEnabled, assessments } = profile.data.data;
+  const { domains, pathways } = matches.data.data;
+  if (!pathways.length)
     return (
       <RecommendationsEmptyState
-        pathwayAssessmentCompleted={pathwayAssessmentCompleted}
+        pathwayAssessmentCompleted={assessments.pathwayAssessmentCompleted}
       />
     );
-
-  // ── Derived stage data ───────────────────────────────────────────────────
-
-  const { domains, pathways } = data;
-
-  // Directions are embedded inside FamilyRecommendation — no extra filter needed
-  const selectedDomain = domains.find(
-    (f) => f.domainSlug === params.domainSlug
+  const domain = domains.find((d) => d.domainSlug === params.get('domainSlug'));
+  const field = domain?.fields.find(
+    (f) => f.fieldSlug === params.get('fieldSlug')
   );
-  const fieldsForDomain = selectedDomain?.fields ?? [];
-
-  const selectedField = fieldsForDomain.find(
-    (f) => f.fieldSlug === params.fieldSlug
+  const choices = pathways.filter(
+    (p) =>
+      (!domain || domain.domainSlug === p.domainSlug) &&
+      (!field || field.fieldSlug === p.fieldSlug)
   );
-
-  const Icon = DOMAIN_ICONS[params.domainSlug as DomainSlug];
-
-  // Pathways for the selected direction, ranked ascending, capped at 5
-  const pathwaysForFields = pathways
-    .filter(
-      (p) =>
-        p.fieldSlug === params.fieldSlug && p.pathwaySlug !== params.fieldSlug
-    )
-    .sort((a, b) => a.rank - b.rank)
-    .slice(0, 7);
-
-  // ── Submit handler
-
-  const handleSubmit = (pathwaySlug: string) => {
-    mutate({ ...roadmapSetupDefaultValues, pickedPathwaySlug: pathwaySlug });
-    navigate('/pathway-congratulations', { viewTransition: true });
+  const update = (area: string, category?: string) => {
+    setParams(
+      {
+        ...(area && { domainSlug: area }),
+        ...(category && { fieldSlug: category }),
+      },
+      { replace: true }
+    );
+    setLimit(5);
   };
-
-  // ── Render
-
   return (
-    <div className="min-h-dvh px-4 py-10 md:px-8 md:py-16 relative">
-      {params.domainSlug && (
-        <Icon
-          className={cn(
-            'pointer-events-none absolute size-60 scale-180 opacity-10 inset-e-[25%] top-40 z-0'
-          )}
-        />
-      )}
-
-      <div className="mx-auto max-w-4xl space-y-12 relative z-10">
-        {/* Back button — hidden on Stage 1 */}
-        {isNavigatingBack && (
-          <NavigationBackButton
-            onClick={goBack}
-            title={m.common_back()}
-            className="group -ml-2 gap-1"
-          />
-        )}
-
-        {/* Stage 1 — pick a domain */}
-        {params.stage === 'domain' && (
-          <DomainStage
-            domains={domains}
-            selectedDomainSlug={params.domainSlug}
-            onSelectDomain={selectDomain}
-            onContinue={goToField}
-          />
-        )}
-
-        {/* Stage 2 — pick a field within the selected domain or continue with field */}
-        {params.stage === 'field' && selectedDomain && (
-          <FieldStage
-            fields={fieldsForDomain}
-            allPathways={pathways}
-            selectedFieldSlug={params.fieldSlug}
-            domainName={selectedDomain.domainName!}
-            onSelectField={selectField}
-            onStartHere={handleSubmit}
-            onExploreDeeper={goToSpecialization}
-            isSubmitting={isSubmitting}
-          />
-        )}
-
-        {params.stage === 'specialization' && (
-          <SpecializationStage
-            pathways={pathwaysForFields}
-            selectedPathwaySlug={params.specializationSlug}
-            fieldName={selectedField!.fieldName!}
-            onSelectPathway={selectSpecialization}
-            onSubmit={handleSubmit}
-            isSubmitting={isSubmitting}
-          />
+    <div className="appPage max-w-3xl space-y-6">
+      <div>
+        <h1 className="text-4xl font-semibold">{m.nav_recommendations()}</h1>
+        <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">
+          {m.match_intro()}
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <select
+          className="min-h-11 max-w-full rounded-xl border border-input bg-card px-3"
+          aria-label={m.match_all_areas()}
+          value={domain?.domainSlug ?? ''}
+          onChange={(e) => update(e.target.value)}
+        >
+          <option value="">{m.match_all_areas()}</option>
+          {domains.map((d) => (
+            <option value={d.domainSlug} key={d.domainSlug}>
+              {d.domainName}
+            </option>
+          ))}
+        </select>
+        {domain && (
+          <select
+            className="min-h-11 max-w-full rounded-xl border border-input bg-card px-3"
+            aria-label={m.match_all_fields()}
+            value={field?.fieldSlug ?? ''}
+            onChange={(e) => update(domain.domainSlug, e.target.value)}
+          >
+            <option value="">{m.match_all_fields()}</option>
+            {domain.fields.map((f) => (
+              <option value={f.fieldSlug} key={f.fieldSlug}>
+                {f.fieldName}
+              </option>
+            ))}
+          </select>
         )}
       </div>
+      <ol className="space-y-4">
+        {choices.slice(0, limit).map((item) => {
+          const title = item.pathwayName || formatSlug(item.pathwaySlug);
+          const detail = '/app/pathways/' + item.pathwaySlug;
+          return (
+            <li
+              key={item.pathwaySlug}
+              className="rounded-3xl border bg-card p-5 sm:p-7"
+            >
+              <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 items-baseline">
+                <h2 className="text-2xl font-semibold">
+                  <Link
+                    to={detail}
+                    state={{ fromMatches: true }}
+                    className="hover:underline"
+                  >
+                    {title}
+                  </Link>
+                </h2>
+                <span className="font-medium text-primary tabular-nums">
+                  {item.matchPercent}% {m.pathway_recommendations_match_title()}
+                </span>
+              </div>
+              <p className="mt-2 text-muted-foreground leading-relaxed">
+                {item.pathwayDescription}
+              </p>
+              <RecommendationExplanationPanel
+                match={item}
+                aiEnabled={aiEnabled}
+              />
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                <Button asChild className="min-h-11">
+                  <Link state={{ fromMatches: true }} to={detail}>
+                    {m.match_learn()}
+                    <ArrowRight className="rtl:rotate-180" />
+                  </Link>
+                </Button>
+                {aiEnabled && (
+                  <Link
+                    className="font-medium text-sm py-3 underline underline-offset-4"
+                    to={
+                      '/roadmap-setup-assessment?pathway=' +
+                      encodeURIComponent(item.pathwaySlug)
+                    }
+                  >
+                    {m.plan_build()}
+                  </Link>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {limit < choices.length && (
+        <Button
+          className="min-h-11"
+          variant="outline"
+          onClick={() => setLimit(limit + 5)}
+        >
+          {m.explore_load_more()}
+        </Button>
+      )}
     </div>
   );
-};
-
-export default PathwayRecommendationsLayout;
+}

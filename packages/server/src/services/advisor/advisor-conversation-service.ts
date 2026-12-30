@@ -36,22 +36,6 @@ export class AdvisorConversationService {
   async deleteConversation(conversationId: string, userId: string) {
     return this.conversations.deleteByIdAndUserId(conversationId, userId);
   }
-
-  // Remove all messages after current edited or retry message
-  removeMessagesAfterCurrentMessage(conversationId: string, messageId: string) {
-    if (!conversationId) {
-      throw new Error('Conversation Id is not valid');
-    }
-
-    if (!messageId) {
-      throw new Error('Message Id is not valid');
-    }
-
-    return this.conversations.removeMessagesAfterCurrentMessage(
-      conversationId,
-      messageId
-    );
-  }
 }
 
 export const advisorConversationService = new AdvisorConversationService();

@@ -15,10 +15,6 @@ type TavilyOptions = {
   searchDepth?: 'basic' | 'advanced';
 };
 
-const tvly = tavily({
-  apiKey: process.env.TAVILY_API_KEY!,
-});
-
 export async function tavilySearch(
   query: string,
   options: TavilyOptions = {}
@@ -28,6 +24,7 @@ export async function tavilySearch(
   }
 
   try {
+    const tvly = tavily({ apiKey: process.env.TAVILY_API_KEY });
     const response = await tvly.search(query, {
       max_results: options.maxResults ?? 3,
       search_depth: options.searchDepth ?? 'basic',

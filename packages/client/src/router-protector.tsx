@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import ErrorState from './components/error-state';
-import SpinnerBars from './components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import { authClient } from './lib/auth-client';
 
 const RouterProtector = ({ children }: { children: ReactNode }) => {
@@ -11,7 +11,7 @@ const RouterProtector = ({ children }: { children: ReactNode }) => {
   if (isPending)
     return (
       <div className="grid place-items-center min-h-dvh">
-        <SpinnerBars />
+        <Loading />
       </div>
     );
 

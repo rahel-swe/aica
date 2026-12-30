@@ -7,7 +7,7 @@ import type OpenAI from 'openai';
 import { z } from 'zod';
 import { toSearchContext } from '../utils/to-search-context';
 import { SEARCH_TOOLS, METADATA_TOOLS_BY_MODE } from './advisor-tools';
-import { type LLMMessage, openaiClient, LLM_MODEL } from './llm-client';
+import { type LLMMessage, getAIClient, LLM_MODEL } from './llm-client';
 import { tavilySearch, type TavilySearchResult } from './tavily-client';
 import {
   createAdvisorAnswerFilter,
@@ -64,6 +64,7 @@ export async function runAdvisorCompletion(
   callbacks: CompletionCallbacks,
   options: { signal?: AbortSignal } = {}
 ): Promise<AdvisorCompletionResult> {
+  const openaiClient = getAIClient();
   const deadline = AbortSignal.timeout(90000);
   const signal = options.signal
     ? AbortSignal.any([options.signal, deadline])

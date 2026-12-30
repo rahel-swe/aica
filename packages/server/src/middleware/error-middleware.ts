@@ -1,9 +1,17 @@
+import { AIUnavailableError } from '../llm/llm-client';
 import type { ErrorRequestHandler } from 'express';
 
 const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
   // If some earlier middleware already started sending a response, let Express handle the error
 
   if (res.headersSent) return next(err);
+
+  if (err instanceof AIUnavailableError) {
+    res
+      .status(503)
+      .json({ success: false, code: 'AI_UNAVAILABLE', message: err.message });
+    return;
+  }
 
   // Normalize original error for inspection
   const original = err as any;

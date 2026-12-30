@@ -18,7 +18,6 @@ import type {
   PathwayMatchProfile,
   RecommendationDimensionScores,
   TaxonomyNodeKind,
-  TaxonomyNodeTranslatableFields,
 } from '@contracts/shared/types/pathway-domain-types';
 import type {
   RecommendationOverview,
@@ -30,16 +29,12 @@ import type { RecommendationInsertDoc } from '../repositories/recommendation-rep
 import { PathwayAssessmentModel } from '../models/pathway-assessment-model';
 import { PathwayMatchProfileModel } from '../models/pathway-match-profile-model';
 import { PathwayModel } from '../models/pathway-model';
-import {
-  TaxonomyNodeModel,
-  type TaxonomyNodeDbDocument,
-} from '../models/taxonomy-node-model';
+import { TaxonomyNodeModel } from '../models/taxonomy-node-model';
 import {
   pathwayScoringEngine,
   CURRENT_MATCHING_VERSION,
 } from '../utils/pathway-scoring-engin';
 import { buildReasons } from '../utils/recommendation-reasons';
-import { pathwayRepository } from '../repositories/pathway-repository';
 import { resolveTranslation } from './pathway-service';
 import type { SupportedLocale } from '@contracts/shared/schemas/i18n';
 import type { IRecommendation } from '../models/recommendation-model';
@@ -67,7 +62,10 @@ interface TaxonomyNodeMinimal {
 class RecommendationService {
   // ── Generate
 
-  async generate(userId: string): Promise<RecommendationOverview> {
+  async generate(
+    userId: string,
+    locale: SupportedLocale = 'en'
+  ): Promise<RecommendationOverview> {
     // ── 1. Load assessment
     const assessmentDoc = await PathwayAssessmentModel.findOne({
       userId,
@@ -176,40 +174,25 @@ class RecommendationService {
     // ── 6. Sort and assign ranks
     scored.sort((a, b) => b.totalScore - a.totalScore);
 
-    // ── 7. Atomic replace in a transaction
-    const session = await mongoose.startSession();
+    const insertDocs: RecommendationInsertDoc[] = scored.map((s, i) => ({
+      userId: new mongoose.Types.ObjectId(userId),
+      pathwayId: new mongoose.Types.ObjectId(s.pathwayId),
+      pathwaySlug: s.pathwaySlug,
+      fieldSlug: s.fieldSlug,
+      domainSlug: s.domainSlug,
+      totalScore: s.totalScore,
+      matchPercent: s.matchPercent,
+      dimensionScores: s.dimensionScores,
+      rank: i + 1,
+      matchingVersion: CURRENT_MATCHING_VERSION,
+      profileVersion,
+      profileVersionId: new mongoose.Types.ObjectId(profileVersionId),
+      reasons: s.reasons,
+      sourceProfileSnapshot: assessment as unknown as Record<string, unknown>,
+    }));
 
-    try {
-      // await session.withTransaction(async () => {
-      const insertDocs: RecommendationInsertDoc[] = scored.map((s, i) => ({
-        userId: new mongoose.Types.ObjectId(userId),
-        pathwayId: new mongoose.Types.ObjectId(s.pathwayId),
-        pathwaySlug: s.pathwaySlug,
-        fieldSlug: s.fieldSlug,
-        domainSlug: s.domainSlug,
-        totalScore: s.totalScore,
-        matchPercent: s.matchPercent,
-        dimensionScores: s.dimensionScores,
-        rank: i + 1,
-        matchingVersion: CURRENT_MATCHING_VERSION,
-        profileVersion,
-        profileVersionId: new mongoose.Types.ObjectId(profileVersionId),
-        reasons: s.reasons,
-        sourceProfileSnapshot: assessment as unknown as Record<string, unknown>,
-      }));
-
-      await recommendationRepository.replaceAllForUser(
-        userId,
-        insertDocs,
-        session
-      );
-      // });
-    } finally {
-      await session.endSession();
-    }
-
-    // ── 8. Return 3-layer overview ─────────────────────────────────────────
-    return this.buildOverview(scored);
+    await recommendationRepository.replaceAllForUser(userId, insertDocs);
+    return this.getOverview(userId, locale);
   }
 
   // ── Get overview (read-only) ──
@@ -221,7 +204,7 @@ class RecommendationService {
     userId: string,
     locale: SupportedLocale
   ): Promise<RecommendationOverview> {
-    const stored = await recommendationRepository.findAllByUserId(userId, 188);
+    const stored = await recommendationRepository.findAllByUserId(userId, 0);
 
     if (!stored.length) return { domains: [], fields: [], pathways: [] };
 
@@ -251,7 +234,7 @@ class RecommendationService {
   private async buildOverview(
     scored: ScoredPathway[],
     storedDocs?: IRecommendation[],
-    locale?: SupportedLocale
+    locale: SupportedLocale = 'en'
   ): Promise<RecommendationOverview> {
     // ── Layer 3: pathways ──
     const storedBySlug = new Map(
@@ -276,17 +259,8 @@ class RecommendationService {
       taxonomyNodes.map((node) => [node.slug, node])
     );
 
-    function getTranslation(
-      node: TaxonomyNodeDbDocument | null | undefined,
-      locale: SupportedLocale = 'en'
-    ) {
-      if (!node) return undefined;
-
-      return (
-        node.translations[locale] ??
-        node.translations['en'] ??
-        [...node.translations.values()][0]
-      );
+    function getTranslation(node: (typeof taxonomyNodes)[number] | undefined) {
+      return node && resolveTranslation(node.translations, locale, node.slug);
     }
 
     const pathways: PathwayRecommendation[] = scored.map((s, index) => {
@@ -294,7 +268,7 @@ class RecommendationService {
 
       const taxonomy = taxonomyBySlug.get(s.pathwaySlug);
 
-      const translated = getTranslation(taxonomy, locale);
+      const translated = getTranslation(taxonomy);
 
       return {
         id: stored ? String(stored._id) : '',
@@ -336,7 +310,7 @@ class RecommendationService {
 
         const taxonomy = taxonomyBySlug.get(fieldSlug);
 
-        const translated = getTranslation(taxonomy, locale);
+        const translated = getTranslation(taxonomy);
 
         return {
           fieldSlug,
@@ -378,7 +352,7 @@ class RecommendationService {
 
         const taxonomy = taxonomyBySlug.get(domainSlug);
 
-        const translated = getTranslation(taxonomy, locale);
+        const translated = getTranslation(taxonomy);
 
         return {
           domainSlug,

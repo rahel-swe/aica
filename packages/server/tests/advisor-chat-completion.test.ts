@@ -2,12 +2,12 @@ import { afterAll, afterEach, beforeEach, expect, spyOn, test } from 'bun:test';
 
 process.env.CLOUDFLARE_ACCOUNT_ID ||= 'test-account';
 process.env.CLOUDFLARE_API_TOKEN ||= 'test-token';
-const { openaiClient } = await import('../src/llm/llm-client');
+const { getAIClient } = await import('../src/llm/llm-client');
 const { runAdvisorCompletion } =
   await import('../src/llm/advisor-chat-completion');
 const search = await import('../src/llm/tavily-client');
 const originalSearchKey = process.env.TAVILY_API_KEY;
-const create = spyOn(openaiClient.chat.completions, 'create');
+const create = spyOn(getAIClient().chat.completions, 'create');
 const tavilySearch = spyOn(search, 'tavilySearch');
 const logError = spyOn(console, 'error');
 

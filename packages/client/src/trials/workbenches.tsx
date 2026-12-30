@@ -51,7 +51,7 @@ export function Design({ onCheck, onEdit }: Props) {
         ))}
       </fieldset>
       <button
-        className="pill blue"
+        className="pill primaryAction"
         disabled={ticket === undefined || clear === undefined}
         onClick={() => onCheck(Boolean(ticket && clear))}
       >
@@ -117,7 +117,7 @@ export function Analysis({ onCheck, onEdit }: Props) {
         })}
       </div>
       <button
-        className="pill blue"
+        className="pill primaryAction"
         disabled={!pick}
         onClick={() =>
           onCheck(courses.some((c) => c.id === pick && rate(c) === best))
@@ -162,7 +162,7 @@ export function Planning({ onCheck, onEdit }: Props) {
         <Bus size={18} className="inline" />
       </p>
       <button
-        className="pill blue"
+        className="pill primaryAction"
         disabled={stops.length !== 2}
         onClick={() => onCheck(total >= target)}
       >

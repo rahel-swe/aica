@@ -37,6 +37,30 @@ const fit = async () =>
     'page should fit viewport'
   );
 let loggedIn = false;
+let aiEnabled = false;
+let existingPlan = null;
+let hasConversations = false;
+const chat = {
+  _id: 'past',
+  title: 'First steps',
+  updatedAt: '2026-01-02T12:00:00.000Z',
+};
+const chatMessage = {
+  actions: [],
+  followUps: [],
+  cautions: [],
+  contextUsed: [],
+  createdAt: chat.updatedAt,
+};
+let triedReplacement = false;
+const match = {
+  id: 'm1',
+  pathwaySlug: 'data-analysis',
+  pathwayName: 'Data Analysis',
+  matchPercent: 60,
+  dimensionScores: { subjects: 0.6 },
+  reasons: ['Your interest in math fits this work.'],
+};
 const writes = [];
 let generationAttempts = 0;
 await page.route('**/api/**', async (route) => {
@@ -49,7 +73,7 @@ await page.route('**/api/**', async (route) => {
   };
   if (request.method() === 'OPTIONS')
     return route.fulfill({ status: 204, headers });
-  if (request.method() === 'POST') writes.push(path);
+  if (['POST', 'DELETE', 'PUT'].includes(request.method())) writes.push(path);
   let json = { success: true, data: {} };
   let status = 200;
   if (path.endsWith('/get-session'))
@@ -78,15 +102,85 @@ await page.route('**/api/**', async (route) => {
       },
     };
   if (path.endsWith('/users/me'))
-    json.data = { assessments: { pathwayAssessmentCompleted: true } };
+    json.data = {
+      aiEnabled,
+      hasRoadmap: !!existingPlan,
+      hasConversations,
+      assessments: { pathwayAssessmentCompleted: true },
+    };
   if (path.endsWith('/pathway-assessment/submit')) {
     assert.equal(Object.keys(request.postDataJSON()).length, 9);
     json.data = { submissionId: 's', savedAt: new Date().toISOString() };
   }
   if (path.endsWith('/recommendations/generate') && ++generationAttempts === 1)
     status = 503;
-  if (path.endsWith('/recommendations/me'))
-    json.data = { domains: [], pathways: [] };
+  if (
+    path.endsWith('/recommendations/me') ||
+    path.endsWith('/recommendations/generate')
+  )
+    json.data = { domains: [], pathways: [match] };
+  if (path.endsWith('/pathways/data-analysis'))
+    json.data = { title: 'Data Analysis' };
+  if (path.endsWith('/roadmap-setup-assessment/status'))
+    json.data = { completed: false };
+  if (path.endsWith('/roadmaps/me')) json.data = existingPlan;
+  if (path.endsWith('/roadmap-setup-assessment/submit')) {
+    const answers = request.postDataJSON();
+    assert.equal(answers.pickedPathwaySlug, 'data-analysis');
+    assert.equal(Object.keys(answers).length, 6);
+  }
+  if (path.endsWith('/roadmaps/generate')) {
+    if (!triedReplacement) {
+      status = 503;
+      triedReplacement = true;
+    } else {
+      existingPlan = { ...existingPlan, title: 'Revised plan' };
+      json.data = existingPlan;
+    }
+  }
+  if (path.endsWith('/advisor/conversations'))
+    json.data = hasConversations ? [chat] : [];
+  if (path.endsWith('/advisor/conversations/past'))
+    json.data = {
+      ...chat,
+      messages: [
+        {
+          ...chatMessage,
+          id: 'question',
+          role: 'user',
+          content: 'What should I try?',
+        },
+        {
+          ...chatMessage,
+          id: 'reply',
+          role: 'assistant',
+          content: 'Interview two commuters.',
+          followUps: ['What next?'],
+        },
+      ],
+    };
+  if (path.endsWith('/advisor/chat')) {
+    const payload = request.postDataJSON();
+    assert.equal(payload.conversationId, 'past');
+    assert.equal(payload.responseMode, 'deep');
+    assert.equal(payload.message, 'What next?');
+    const events = [
+      {
+        type: 'start',
+        conversationId: 'past',
+        questionId: 'new-question',
+        messageId: 'new-reply',
+      },
+      { type: 'delta', content: 'Compare what they said.' },
+      { type: 'done' },
+    ];
+    return route.fulfill({
+      status,
+      headers,
+      contentType: 'text/event-stream',
+      body: events.map((e) => 'data: ' + JSON.stringify(e) + '\n\n').join(''),
+    });
+  }
   await route.fulfill({ status, headers, json });
 });
 
@@ -104,7 +198,7 @@ try {
   await button('Show ticket').click();
   await button('Check my work').click();
   await button('I want more').click();
-  await page.getByRole('link', { name: /Explore this pathway/ }).click();
+  await page.getByRole('link', { name: /Explore this career/ }).click();
   await page.locator('#password').waitFor();
   assert.equal(new URL(page.url()).search, '?trial=design');
   await button('Show password').click();
@@ -200,6 +294,86 @@ try {
   ]);
   console.log(
     'PASS dashboard, chapter limits, backtracking and retry without duplicate submission'
+  );
+  await page.getByText('Data Analysis').waitFor();
+  await page.locator('summary').click();
+  await page.getByText('Your interest in math fits this work.').waitFor();
+  assert.equal(await page.locator('a[href*="roadmap-setup"]').count(), 0);
+  await page.goto('/roadmap-setup-assessment/current-stage');
+  await page.getByText(/Creating a new plan is turned off/).waitFor();
+  assert.equal(writes.length, 3);
+  existingPlan = {
+    _id: 'saved',
+    pathwaySlug: 'data-analysis',
+    title: 'Saved plan',
+    summary: 'Practice',
+    phases: [{ id: 'p', title: 'Begin', objective: 'Test your skills' }],
+    steps: [
+      {
+        id: 's1',
+        phaseId: 'p',
+        title: 'Interview a learner',
+        status: 'in_progress',
+        why: 'Understand their goals',
+      },
+    ],
+  };
+  await page.reload();
+  await page.getByText('Interview a learner').waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Edit plan' }).count(), 0);
+  aiEnabled = true;
+  await page.goto('/pathway-recommendations');
+  await page.getByRole('link', { name: 'Create my plan' }).click();
+  await page.locator('form fieldset').first().waitFor();
+  assert.equal(writes.length, 3, 'selection alone should never write a setup');
+  for (const group of await page.locator('form fieldset').all())
+    await group.locator('label').first().click();
+  await page.locator('form input[type=checkbox]:not([name])').check();
+  await screenshot('setup');
+  await button('Replace my plan').click();
+  await page.getByRole('alert').waitFor();
+  assert.equal(existingPlan.title, 'Saved plan');
+  assert(!writes.includes('/api/roadmaps/saved'));
+  await button('Replace my plan').click();
+  await page.getByRole('heading', { name: 'Revised plan' }).waitFor();
+  assert(!writes.includes('/api/roadmaps/saved'));
+  console.log(
+    'PASS local matches, read-only generation controls, setup validation and safe plan replacement'
+  );
+  aiEnabled = false;
+  hasConversations = true;
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/app/advisor');
+  const picker = page.getByRole('combobox', { name: 'Open a conversation' });
+  await picker.selectOption('past');
+  await page.getByText('Interview two commuters.').waitFor();
+  await page.getByText(/New chats are turned off/).waitFor();
+  assert.equal(await page.locator('textarea').count(), 0);
+  for (const action of ['New chat', 'Retry last question', 'What next?'])
+    assert.equal(await button(action).count(), 0);
+  assert.equal(await button('Copy message').count(), 2);
+  await fit();
+  await screenshot('chat-history');
+  await button('Delete').click();
+  await button('Cancel').click();
+  assert(!writes.some((path) => path.includes('advisor')));
+  aiEnabled = true;
+  await page.reload();
+  await picker.selectOption('past');
+  await page
+    .getByRole('combobox', { name: 'Reply style' })
+    .selectOption('deep');
+  await button('What next?').click();
+  await page.getByText('Compare what they said.').waitFor();
+  assert.equal(await button('Retry last question').count(), 1);
+  assert.equal(writes.filter((path) => path.includes('advisor')).length, 1);
+  await fit();
+  await screenshot('chat-enabled');
+  await button('New chat').click();
+  await page.locator('textarea').fill('Hello');
+  assert.equal(await page.getByText('Compare what they said.').count(), 0);
+  console.log(
+    'PASS saved conversations, disabled chat actions, deletion cancellation, streamed answer and fresh chat'
   );
   assert.deepEqual(errors, []);
 } finally {

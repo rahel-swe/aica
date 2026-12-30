@@ -14,7 +14,11 @@ export type AdvisorStreamMetadata = {
 };
 
 export type AdvisorStreamHandlers = {
-  onStart: (conversationId: string, messageId: string) => void;
+  onStart: (
+    conversationId: string,
+    messageId: string,
+    questionId?: string
+  ) => void;
   onSearching: (query: string) => void;
   onDelta: (content: string) => void;
   onResources: (items: SearchResult[]) => void;
@@ -68,7 +72,11 @@ export async function readAdvisorStream(
         const event = parsed.data;
         switch (event.type) {
           case 'start':
-            handlers.onStart(event.conversationId, event.messageId);
+            handlers.onStart(
+              event.conversationId,
+              event.messageId,
+              event.questionId
+            );
             break;
           case 'searching':
             handlers.onSearching(event.query);

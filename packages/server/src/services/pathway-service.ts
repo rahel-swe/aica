@@ -18,7 +18,6 @@ import type {
   PathwayDetailView,
   TaxonomyNodeRef,
   PathwayRelatedSummary,
-  PathwayScoringProjection,
 } from '@contracts/shared/types/pathway-domain-types';
 import type {
   LeanPathwayDoc,
@@ -148,6 +147,7 @@ class PathwayService {
   }> {
     const { items, nextCursor, hasMore } =
       await pathwayRepository.findAllActiveWithCursor(
+        locale,
         search,
         type,
         cursor,
@@ -174,11 +174,6 @@ class PathwayService {
     }
 
     return toDetailView(doc, locale);
-  }
-
-  /** Used only by the recommendation engine — returns scoring projections. */
-  async getAllActiveForScoring(): Promise<PathwayScoringProjection[]> {
-    return pathwayRepository.findAllActiveForScoring();
   }
 }
 

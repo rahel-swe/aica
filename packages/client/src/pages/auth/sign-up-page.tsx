@@ -18,11 +18,13 @@ type SignUpForm = z.infer<typeof signUpSchema>;
 export default function SignUpPage() {
   const navigate = useNavigate();
   const trial = useTrialReturn();
+  const { refetch } = authClient.useSession();
 
   const {
     handleSubmit,
     formState: { isSubmitting, errors },
     setError,
+    clearErrors,
     register,
     control,
   } = useForm<SignUpForm>({
@@ -41,10 +43,13 @@ export default function SignUpPage() {
         email: data.email,
         name: data.name,
         password: data.password,
-        isOnboardDone: false,
       },
       {
-        onSuccess: () => navigate(trial.path ?? '/pathway-assessment'),
+        onSuccess: async () => {
+          // Protected routes need the new session before the redirect.
+          await refetch();
+          navigate(trial.path ?? '/pathway-assessment', { replace: true });
+        },
         onError: ({ error }) => setError('root', { message: error.message }),
       }
     );
@@ -56,7 +61,13 @@ export default function SignUpPage() {
         <h1 className="text-4xl">{m.auth_sign_up_title()}</h1>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        onChange={() => {
+          if (errors.root) clearErrors('root');
+        }}
+        className="space-y-4 w-full"
+      >
         <FieldGroup>
           {/* Name */}
           <Field>
@@ -70,7 +81,9 @@ export default function SignUpPage() {
               className="bg-background py-7 rounded-full"
             />
             {errors.name && (
-              <p className="text-sm text-destructive">{errors.name.message}</p>
+              <p role="alert" className="text-sm text-destructive">
+                {errors.name.message}
+              </p>
             )}
           </Field>
 
@@ -87,7 +100,9 @@ export default function SignUpPage() {
               disabled={isSubmitting}
             />
             {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
+              <p role="alert" className="text-sm text-destructive">
+                {errors.email.message}
+              </p>
             )}
           </Field>
 
@@ -107,7 +122,7 @@ export default function SignUpPage() {
               )}
             />
             {errors.password && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.password.message}
               </p>
             )}
@@ -132,7 +147,7 @@ export default function SignUpPage() {
               )}
             />
             {errors.confirmPassword && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.confirmPassword.message}
               </p>
             )}
@@ -140,13 +155,15 @@ export default function SignUpPage() {
 
           {/* Root Error */}
           {errors.root && (
-            <p className="text-sm text-destructive">{errors.root.message}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errors.root.message}
+            </p>
           )}
 
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="pill blue w-full"
+            className="pill primaryAction w-full"
           >
             {m.auth_sign_up_title()}
             {isSubmitting ? (

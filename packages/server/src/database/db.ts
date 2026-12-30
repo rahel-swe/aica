@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 if (!Bun.env.MONGODB_URI) {
-  throw new Error('DATABASE_URL is not defined in environment variables.');
+  throw new Error('MONGODB_URI is not defined in environment variables.');
 }
 
 async function connectDB(): Promise<typeof mongoose> {
