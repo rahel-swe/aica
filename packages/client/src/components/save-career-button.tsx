@@ -13,13 +13,13 @@ export default function SaveCareerButton({ id, title, saved }: Props) {
         className="flex min-h-11 items-center gap-2 rounded-full border bg-muted px-3 text-sm font-medium hover:bg-accent disabled:opacity-60"
         disabled={saved === undefined || bookmark.isPending}
         onClick={() => bookmark.mutate(!saved)}
-        aria-label={
-          (saved
-            ? m.pathway_card_unsave_aria_label()
-            : m.pathway_card_save_aria_label()) +
-          ' · ' +
-          title
-        }
+        aria-label={[
+          saved ? m.nav_saved_pathways() : m.common_save(),
+          title,
+          saved && m.saved_pathways_remove(),
+        ]
+          .filter(Boolean)
+          .join(' · ')}
         aria-pressed={saved}
       >
         <Bookmark
