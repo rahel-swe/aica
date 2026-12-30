@@ -1,50 +1,47 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/outfit';
 @import '@fontsource-variable/vazirmatn';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   color-scheme: light;
-  --background: #efcfaa;
-  --foreground: #361c10;
-  --card: #f8dfbc;
-  --popover: #ffe5c3;
-  --primary: #6b311a;
-  --primary-foreground: #ffeccc;
-  --muted: #e3bc91;
-  --muted-foreground: #674028;
-  --accent: #deb084;
-  --destructive: #922c17;
-  --border: #bc9064;
-  --input: #94633f;
-  --ring: #893907;
-  --peach: #e5ae82;
-  --honey: #efc583;
-  --clay: #e7a783;
-  --radius: 1rem;
+  --lavender: #a6a4ff;
+  --sun: #ffcc67;
+  --paper: #f8f8fa;
+  --ink: #181818;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #fff;
+  --popover: #fff;
+  --primary: #4439a6;
+  --primary-foreground: #fff;
+  --muted: #eae9f7;
+  --muted-foreground: #514f5c;
+  --accent: #d6d5ff;
+  --destructive: #9e2430;
+  --border: #c3c2cd;
+  --input: #787782;
+  --ring: #483fc3;
+  --radius: 0.75rem;
 }
 .dark {
   color-scheme: dark;
-  --background: #301c15;
-  --foreground: #ffebce;
-  --card: #41271d;
-  --popover: #482c20;
-  --primary: #ffbd75;
-  --primary-foreground: #351a0f;
-  --muted: #513324;
-  --muted-foreground: #dec1a9;
-  --accent: #67402a;
-  --destructive: #ffa28b;
-  --border: #73503c;
-  --input: #b48b6e;
-  --ring: #ffd392;
-  --peach: #603923;
-  --honey: #574020;
-  --clay: #623025;
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: #232324;
+  --popover: #27272b;
+  --primary: var(--sun);
+  --primary-foreground: var(--ink);
+  --muted: #303034;
+  --muted-foreground: #cbcad2;
+  --accent: #41405e;
+  --destructive: #ff9d9d;
+  --border: #49494e;
+  --input: #92919f;
+  --ring: var(--lavender);
 }
 :root,
 .dark {
@@ -56,8 +53,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Inter Variable', sans-serif;
-  --font-heading: 'Source Serif 4 Variable';
+  --font-sans: 'Outfit Variable', sans-serif;
+  --font-heading: 'Outfit Variable', sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);

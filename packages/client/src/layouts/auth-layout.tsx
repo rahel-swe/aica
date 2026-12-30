@@ -1,3 +1,4 @@
+import Students from '@/components/students';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import AppLogo from '@/components/app-logo';
 import { trialCopy } from '@/trials/copy';
@@ -26,7 +27,7 @@ export default function AuthLayout() {
           </Link>
         </header>
         <div className="labAuth">
-          <img src="/scout.svg" alt="" width={460} height={342} />
+          <Students className="students" />
           <Outlet />
         </div>
       </div>

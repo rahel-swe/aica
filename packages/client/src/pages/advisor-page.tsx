@@ -1,3 +1,4 @@
+import Students from '@/components/students';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
@@ -125,7 +126,7 @@ export default function AdvisorPage() {
         onSend={canSend ? send : undefined}
         empty={
           <div className="mx-auto flex h-full max-w-sm flex-col items-center justify-center gap-4 text-center">
-            <img src="/scout.svg" alt="" className="w-60 max-h-[28vh]" />
+            <Students className="mx-auto w-60 max-h-[28vh]" />
             {enabled ? (
               <p className="text-2xl font-semibold">
                 {m.advisor_chat_placeholder()}

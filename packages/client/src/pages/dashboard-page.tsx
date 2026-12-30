@@ -1,3 +1,4 @@
+import Students from '@/components/students';
 import { Link } from 'react-router-dom';
 import { ArrowRight, NotebookPen } from 'lucide-react';
 import { useDashboardQuery } from '@/queries/dashboard-query';
@@ -51,7 +52,7 @@ export default function DashboardPage() {
               <ArrowRight size={18} className="rtl:rotate-180" />
             </Link>
           </div>
-          <img src="/scout.svg" alt="" width={248} height={184} />
+          <Students className="students" />
         </section>
         <div className="labActions">
           <Link to="/notebook">

@@ -19,7 +19,7 @@
   outline-offset: 4px;
 }
 .lab :is(h1, h2, h3) {
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.08;
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -55,9 +55,9 @@
 .labLogo {
   margin-inline-end: auto;
   gap: 7px;
-  font-size: 34px;
-  font-weight: 780;
-  letter-spacing: -0.065em;
+  font-size: 32px;
+  font-weight: 620;
+  letter-spacing: -0.048em;
   direction: ltr;
 }
 .lang {
@@ -79,7 +79,7 @@
   padding: 11px 23px;
   border: 1px solid var(--border);
   border-radius: 40px;
-  font-weight: 650;
+  font-weight: 550;
   text-align: center;
   line-height: 1.3;
   text-decoration: none;
@@ -117,32 +117,22 @@
 }
 .labHero {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 20px;
-  padding-block: clamp(24px, 2.3vw, 42px) 32px;
+  padding-block: clamp(36px, 3.6vw, 60px) 48px;
 }
 .labHero h1 {
   font-size: clamp(3rem, 6.5vw, 5.65rem);
-  letter-spacing: -0.065em;
+  letter-spacing: -0.048em;
   line-height: 1.02;
 }
 .labHero em {
-  position: relative;
   color: var(--primary);
-  font-style: italic;
-  font-weight: 570;
+  font-style: normal;
 }
-.labHero em:after {
-  content: '';
-  position: absolute;
-  bottom: -1%;
-  left: 4%;
-  width: 94%;
-  height: 9%;
-  border-top: 5px solid var(--primary);
-  border-radius: 60%;
-  transform: rotate(-2deg);
+.dark .labHero em {
+  color: var(--lavender);
 }
 .labHero p,
 .labGuide p {
@@ -154,9 +144,9 @@
 .labHero .labActions span {
   font-size: 14px;
 }
-.labHero img {
+.labHero .students {
   width: 100%;
-  max-height: 390px;
+  max-height: 396px;
   object-fit: contain;
   height: auto;
 }
@@ -169,20 +159,24 @@
   gap: 22px;
 }
 .design {
-  --tint: var(--peach);
+  --tint: var(--lavender);
 }
 .analysis {
-  --tint: var(--honey);
+  --tint: var(--sun);
 }
 .planning {
-  --tint: var(--clay);
+  --tint: var(--paper);
 }
 .trialCard,
 .brief,
 .entry {
   background: var(--tint);
+  color: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --ring: var(--ink);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 18px;
 }
 .trialCard {
   position: relative;
@@ -205,28 +199,31 @@
 }
 .trialCard div > span:last-child {
   display: block;
-  max-width: 55%;
+  max-width: 61%;
   font-size: 15px;
 }
 .trialCard .trialArt {
   position: absolute;
-  bottom: 9px;
-  inset-inline-end: 6px;
-  width: 43%;
+  bottom: 17px;
+  inset-inline-end: 18px;
+  width: 29%;
   z-index: -1;
 }
 .cardFoot {
   margin-top: 22px;
   max-width: 56%;
-  font-weight: 650;
+  font-weight: 550;
   font-size: 15px;
-  color: var(--primary);
+  color: inherit;
   gap: 8px;
 }
 .cardFoot svg {
   flex-shrink: 0;
   width: 19px;
   height: 19px;
+}
+.trialCard:focus-visible {
+  outline: 3px solid var(--foreground);
 }
 .trialCard:hover {
   border-color: var(--primary);
@@ -266,7 +263,7 @@
   padding: clamp(20px, 3vw, 40px);
 }
 .brief .trialArt {
-  max-width: 194px;
+  max-width: 115px;
   margin: auto auto 24px;
 }
 .brief h1,
@@ -285,7 +282,7 @@
 }
 .bench {
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 18px;
   background: var(--card);
   box-shadow: inset 0 1px color-mix(in srgb, var(--foreground) 7%, transparent);
 }
@@ -295,7 +292,7 @@
   flex-wrap: wrap;
 }
 .bench legend {
-  font-weight: 650;
+  font-weight: 550;
   margin-bottom: 8px;
 }
 .bench button[aria-pressed] {
@@ -430,7 +427,7 @@
     min-height: 238px;
   }
   .trialCard div > span:last-child {
-    max-width: 100%;
+    max-width: 84%;
   }
   .labHero h1 {
     font-size: 6.7vw;
@@ -474,8 +471,8 @@
   .labHero p {
     margin-block: 23px 20px;
   }
-  .labHero img {
-    max-height: 220px;
+  .labHero .students {
+    max-height: 216px;
     max-width: 330px;
     margin: auto;
   }
@@ -558,7 +555,7 @@
 }
 .profileFlow legend {
   font-size: 1.18rem;
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.4;
 }
 .profileFlow small {
@@ -635,7 +632,6 @@
   font-size: clamp(2rem, 3.4vw, 3rem);
   margin: 0 0 24px;
 }
-.desk .trialCard,
 .today {
   color: var(--foreground);
 }
@@ -652,8 +648,8 @@
 .today div {
   flex: 1;
 }
-.today img {
-  width: 27%;
+.today .students {
+  width: 30%;
 }
 .today p {
   max-width: 55ch;
@@ -680,7 +676,7 @@
   margin-top: 20px;
 }
 @media (max-width: 740px) {
-  .today img {
+  .today .students {
     display: none;
   }
 }
@@ -711,7 +707,7 @@
     margin: auto;
     padding: 32px 0;
   }
-  .labAuth > img {
+  .labAuth > .students {
     display: none;
   }
 }
