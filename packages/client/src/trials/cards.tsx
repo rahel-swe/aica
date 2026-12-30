@@ -1,5 +1,6 @@
-import { ArrowUpRight, Clock3 } from 'lucide-react';
+import { ArrowRight, Clock3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { m } from '@/paraglide/messages';
 import { trialCopy } from './copy';
 import { roles, type Notebook } from './model';
 import TrialArt from './art';
@@ -23,8 +24,8 @@ export function TrialCards({ notes }: { notes: Notebook }) {
             </div>
             <TrialArt role={role} />
             <span className="cardFoot">
-              {reaction && <strong>{t[reaction]}</strong>}
-              <ArrowUpRight aria-hidden />
+              {reaction ? t[reaction] : m.start()}
+              <ArrowRight aria-hidden />
             </span>
           </Link>
         );

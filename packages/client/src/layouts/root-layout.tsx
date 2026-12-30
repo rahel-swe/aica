@@ -2,7 +2,6 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { useDocumentDirection } from '@/hooks/use-document-direction';
 import { ThemeProvider } from '@/providers/theme-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { NuqsAdapter } from 'nuqs/adapters/react';
 import { Outlet } from 'react-router-dom';
 import { DirectionProvider } from '@/components/ui/direction';
@@ -31,8 +30,6 @@ export default function RootLayout() {
                 <Outlet />
               </main>
             </TooltipProvider>
-
-            <ReactQueryDevtools initialIsOpen={false} />
           </QueryClientProvider>
         </ThemeProvider>
       </DirectionProvider>

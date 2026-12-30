@@ -37,7 +37,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
         <button
           type="button"
           onClick={() => setShowPassword((prev) => !prev)}
-          className="absolute inset-e-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+          className="absolute grid size-11 place-items-center inset-e-1 top-1/2 -translate-y-1/2 text-muted-foreground"
           aria-label={trialCopy().showPassword}
           aria-pressed={showPassword}
           aria-controls={name}

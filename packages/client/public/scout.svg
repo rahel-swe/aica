@@ -1,71 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 424" fill="none" stroke="#17233b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 424" fill="none" stroke="#32180f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <defs>
- <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#17233b" stroke="none"/></pattern>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#32180f" stroke="none"/></pattern>
  <path id="twinkle" d="M0-22Q3-3 17 0Q2 3 0 22Q-3 4-17 0Q-3-3 0-22Z"/>
+ <linearGradient id="star" x2=".34" y2="1">
+  <stop stop-color="#ffcf74"/><stop offset=".6" stop-color="#f4a64f"/><stop offset="1" stop-color="#d97937"/>
+ </linearGradient>
+ <linearGradient id="brass" x2="0" y2="1">
+  <stop stop-color="#d08045"/><stop offset=".46" stop-color="#a35630"/><stop offset=".48" stop-color="#8b4226"/><stop offset="1" stop-color="#542618"/>
+ </linearGradient>
+ <linearGradient id="earth" x2="0" y2="1">
+  <stop stop-color="#e49754"/><stop offset="1" stop-color="#86472c"/>
+ </linearGradient>
+ <radialGradient id="planet" cx=".35" cy=".25" r=".8">
+  <stop stop-color="#ffb060"/><stop offset="1" stop-color="#9d4123"/>
+ </radialGradient>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#663621"/><stop offset=".65" stop-color="#ac5a32"/><stop offset="1" stop-color="#fdad58"/>
+ </linearGradient>
+ <clipPath id="horizon"><path d="M67 360Q59 326 74 266C111 107 218 38 347 37C465 36 533 154 502 306Q497 333 467 360Z"/></clipPath>
+ <pattern id="stardust" width="87" height="60" patternUnits="userSpaceOnUse">
+   <g fill="#ffcc85" stroke="none"><circle cx="8" cy="36" r="1.7"/><circle cx="39" cy="6" r="1.1"/><circle cx="78" cy="48" r="1.1"/></g>
+ </pattern>
+ <path id="pine" d="M-3 0V-12H-14L-7-26H-12L-4-40H-8L0-62L9-40H5L13-26H8L15-12H3V0Z"/>
 </defs>
+<!-- An amber sky and three ridgelines behind the scout -->
+<g clip-path="url(#horizon)" stroke="none">
+ <path fill="url(#sky)" d="M0 0H570V370H0Z"/>
+ <path fill="url(#stardust)" d="M0 0H570V300H0Z"/>
+ <circle cx="390" cy="268" r="72" fill="#f5a45d" opacity=".56"/>
+ <circle cx="390" cy="268" r="54" fill="#ffc070"/>
+ <path fill="#b76536" d="M42 292L153 209L270 286L322 221L369 262L439 216L467 242L529 190V360H43Z"/>
+ <path fill="#874124" d="M35 278L134 235L238 305Q315 237 411 277L524 231V360H35Z"/>
+ <path fill="#5a2d1c" d="M34 306Q167 256 285 317Q422 260 527 300V360H34Z"/>
+ <g fill="#4a2416"><use href="#pine" transform="translate(441 318) scale(.87)"/><use href="#pine" transform="translate(461 314) scale(1.32)"/><use href="#pine" transform="translate(487 311)"/><use href="#pine" transform="translate(117 317) scale(.7)"/></g>
+ <path fill="#361b10" d="M33 319Q151 277 311 342Q418 282 535 299V360H33Z"/>
+ <g fill="#f8b065"><path d="M374 162h74q-6-10-21-7q-6-22-26-15q-8 2-12 12q-14-2-15 10Z"/><path d="M89 189h62q-6-6-16-6q-12-22-26-2q-16 1-20 8Z"/></g>
+</g>
+<g stroke="#f5b364" stroke-width="2" fill="#f5b364">
+ <path d="M372 54L413 26L453 59L490 42" fill="none" stroke-dasharray="2 6"/>
+ <circle cx="372" cy="54" r="3"/><circle cx="413" cy="26" r="4"/><circle cx="453" cy="59" r="3"/><circle cx="490" cy="42" r="4"/>
+ <use href="#twinkle" transform="translate(42 170) scale(.46)"/><use href="#twinkle" transform="translate(182 131) scale(.4)"/>
+</g>
 <!-- Orbital trail and landmarks -->
-<path d="M98 315C-9 303 44 181 213 105S555 57 548 160Q548 218 469 262" stroke-width="2" stroke-dasharray="6 9"/>
-<circle cx="524" cy="105" r="7" fill="#ff674c"/>
-<circle cx="48" cy="249" r="6" fill="#3159da"/>
-<g stroke-width="3"><use href="#twinkle" x="76" y="113" fill="#ff684b"/><use href="#twinkle" x="467" y="282" fill="#ffca32"/><use href="#twinkle" transform="translate(328 40) scale(.7)" fill="#17233b"/><use href="#twinkle" transform="translate(535 242) scale(.6)" fill="#3159da"/></g>
+<path d="M98 315C-9 303 44 181 213 105S555 57 548 160Q548 218 469 262" stroke="#f7b768" stroke-width="2" stroke-dasharray="5 10"/>
+<circle cx="524" cy="105" r="7" fill="#e18549"/>
+<circle cx="48" cy="249" r="6" fill="#de814a"/>
+<g stroke-width="3"><use href="#twinkle" x="76" y="113" fill="#eeae67"/><use href="#twinkle" x="467" y="282" fill="#fcc680"/><use href="#twinkle" transform="translate(328 40) scale(.7)" fill="#ffcf89"/><use href="#twinkle" transform="translate(535 242) scale(.6)" fill="#de814a"/></g>
 <!-- a tiny ringed planet -->
 <g transform="translate(154 64) rotate(-24)" stroke-width="3">
-<circle r="29" fill="#ff795d"/><path d="M-28-6C-84-4-52 14 0 13S81-4 28-6L29 0Q0 9-29 0Z" fill="#ffcd41"/><path d="M-21-12q6-9 17-11M10 20l5-3" stroke="#fff9e9"/>
+<circle r="29" fill="url(#planet)"/><path d="M-28-6C-84-4-52 14 0 13S81-4 28-6L29 0Q0 9-29 0Z" fill="#f8b866"/><path d="M-21-12q6-9 17-11M10 20l5-3" stroke="#ffd6a0"/>
 </g>
 <!-- rolling world -->
-<path d="M51 394Q261 248 516 394Z" fill="#83c9ad"/>
+<path d="M51 394Q261 248 516 394Z" fill="url(#earth)"/>
 <path d="M62 394Q262 316 503 394M131 394Q205 328 277 325Q388 333 440 394M290 326Q355 362 359 394M269 326Q215 355 211 394M280 326V394" stroke-width="2.3"/>
-<path d="M27 394H542M58 408H114M148 408H162M446 408H503" stroke-width="3.5"/>
+<path d="M27 394H542M58 408H114M148 408H162M446 408H503" stroke="#cd8251" stroke-width="3.5"/>
 <!-- walking legs -->
 <path d="M227 253Q252 314 181 331M292 264Q318 281 337 323" stroke-width="23"/>
-<g fill="#fff9ed"><path d="M154 316l32-12 16 28-37 18zM305 312l32-16 17 23-38 22z"/></g>
+<g fill="#e99f60"><path d="M154 316l32-12 16 28-37 18zM305 312l32-16 17 23-38 22z"/></g>
 <path d="M162 318l9 13m-2-16 9 12m146-17 10 18m-3-20 10 15" stroke-width="3"/>
+<path d="M140 382q30-18 63-18m95-2q33 3 69 15" stroke="#673218" stroke-width="8"/>
 <!-- sneakers -->
 <g transform="translate(174 330) rotate(-26)">
-<path d="M-45-15Q-35-38-20-26L-5-7Q24-8 29 5L27 22H-68Q-74-9-45-15Z" fill="#ff6546"/>
-<path d="M-68 13Q-17 18 28 11V24H-68Z" fill="#fffaf0"/>
-<path d="M-35-19l12 10m-20-3 11 9" stroke="#fffaf0"/>
+<path d="M-45-15Q-35-38-20-26L-5-7Q24-8 29 5L27 22H-68Q-74-9-45-15Z" fill="#b75028"/>
+<path d="M-68 13Q-17 18 28 11V24H-68Z" fill="#f7c583"/>
+<path d="M-35-19l12 10m-20-3 11 9" stroke="#f7c583"/>
 </g>
 <g transform="translate(345 323) rotate(-9)">
-<path d="M-32-5L-8-14Q11-33 37-23Q63-19 62 16Q22 25-31 11Z" fill="#ff6546"/>
-<path d="M-32 4Q17 15 62 4V17Q12 25-32 14Z" fill="#fffaf0"/>
-<path d="M4-17l-5 11m16-14-5 11" stroke="#fffaf0"/>
+<path d="M-32-5L-8-14Q11-33 37-23Q63-19 62 16Q22 25-31 11Z" fill="#b75028"/>
+<path d="M-32 4Q17 15 62 4V17Q12 25-32 14Z" fill="#f7c583"/>
+<path d="M4-17l-5 11m16-14-5 11" stroke="#f7c583"/>
 </g>
 <!-- far hand on telescope -->
 <path d="M324 213q76 16 69-64" stroke-width="15"/>
-<path d="M378 165c-16-21-7-34 9-35s39-2 28 22q-12 28-37 13" fill="#fffaf0"/>
+<path d="M378 165c-16-21-7-34 9-35s39-2 28 22q-12 28-37 13" fill="#f7c583"/>
 <!-- five point scout -->
-<path d="M216 147L245 75Q258 46 275 75L308 135L368 141Q402 145 379 170L333 215L343 276Q347 307 318 293L256 262L196 299Q166 313 170 284L179 214L126 174Q102 151 136 149Z" fill="#ffce39"/>
+<path d="M216 147L245 75Q258 46 275 75L308 135L368 141Q402 145 379 170L333 215L343 276Q347 307 318 293L256 262L196 299Q166 313 170 284L179 214L126 174Q102 151 136 149Z" fill="url(#star)"/>
 <path d="M128 155L188 208L178 287L232 267L186 299L172 295L181 215Z" stroke="none" fill="url(#dots)"/>
-<path d="M251 91l-16 38" stroke="#fff5bf" stroke-width="7"/>
+<path d="M251 91l-16 38" stroke="#ffe2a7" stroke-width="7"/>
+<path d="M143 157L220 155L255 79M193 222L187 264M310 147L362 152" stroke="#ffda98" stroke-width="3"/>
+<path d="M181 286L257 245L333 287L257 262L186 299Z" fill="#b9642c" opacity=".6" stroke="none"/>
 <!-- swinging arm and glove -->
 <path d="M195 205Q144 201 118 244" stroke-width="15"/>
-<g transform="translate(109 251) rotate(35)" fill="#fffaf0">
+<g transform="translate(109 251) rotate(35)" fill="#f7c583">
 <rect x="-16" y="-16" width="34" height="13" rx="6"/>
 <path d="M-12-3q-25 20-11 30q-2 20 15 17q18 12 25-10q13 5 15-7q2-9-18-30Z"/>
 <path d="M-8 44l2-12M-23 27l4-5m36 12-2-9" stroke-width="3"/>
 </g>
 <!-- face -->
-<ellipse cx="255" cy="171" rx="6" ry="15" transform="rotate(9 255 171)" fill="#17233b"/>
+<ellipse cx="255" cy="171" rx="6" ry="15" transform="rotate(9 255 171)" fill="#32180f"/>
 <path d="M243 144q8-8 17-2M273 207q14 14 30-6"/>
-<ellipse cx="237" cy="198" rx="15" ry="8" fill="#ff8054" stroke="none"/>
+<ellipse cx="237" cy="198" rx="15" ry="8" fill="#c46533" stroke="none"/>
 <!-- spyglass -->
 <g transform="translate(292 169) rotate(-22)">
-<rect x="-5" y="-14" width="46" height="28" rx="5" fill="#17233b"/>
-<path d="M22-19L90-25V25L22 19Z" fill="#fff9ed"/>
-<path d="M70-28L177-42V42L70 28Z" fill="#3962ed"/>
+<rect x="-5" y="-14" width="46" height="28" rx="5" fill="#32180f"/>
+<path d="M22-19L90-25V25L22 19Z" fill="#e99f60"/>
+<path d="M70-28L177-42V42L70 28Z" fill="url(#brass)"/>
 <path d="M75 13L176 22V41L75 28Z" stroke="none" fill="url(#dots)"/>
-<path d="M87-15L149-23" stroke="#a8c8ff" stroke-width="6"/>
-<rect x="59" y="-28" width="17" height="56" rx="6" fill="#ff674c"/>
-<path d="M163-47H186V47H163Q143 0 163-47Z" fill="#ff674c"/>
-<ellipse cx="186" cy="0" rx="21" ry="47" fill="#17233b"/>
-<ellipse cx="189" cy="0" rx="14" ry="39" fill="#a8dcf9"/>
-<path d="M190-25l-8 19m13-7-12 30" stroke="white" stroke-width="4"/>
-<path d="M221-14l21-10m-19 25 31-1m-34 16 21 10"/>
+<path d="M87-15L149-23" stroke="#f6b36e" stroke-width="6"/>
+<rect x="59" y="-28" width="17" height="56" rx="6" fill="#e18549"/>
+<path d="M163-47H186V47H163Q143 0 163-47Z" fill="#e18549"/>
+<ellipse cx="186" cy="0" rx="21" ry="47" fill="#32180f"/>
+<ellipse cx="189" cy="0" rx="14" ry="39" fill="#a55831"/>
+<path d="M190-25l-8 19m13-7-12 30" stroke="#ffd090" stroke-width="4"/>
+<path d="M221-14l21-10m-19 25 31-1m-34 16 21 10" stroke="#ffc978"/>
+</g>
+<!-- Brass hoops and fastening screw -->
+<g transform="translate(292 169) rotate(-22)" stroke-width="2.5">
+ <path d="M139 -36Q128 0 139 36L146 37Q135 0 146 -37Z" fill="#f3a556"/>
+ <circle cx="109" r="5" fill="#efac65"/>
+ <path d="M105 0h8"/>
 </g>
 <!-- near arm -->
 <path d="M264 235Q333 283 359 184" stroke-width="16"/>
-<g transform="translate(359 184) rotate(18)" fill="#fffaf0">
+<g transform="translate(359 184) rotate(18)" fill="#f7c583">
 <path d="M-14 1Q-40-17-24-25L-15-21Q-24-45-8-40Q3-54 12-39Q26-39 25-23Q28-8 13 2Z"/>
 <path d="M-8-40L-5-27M12-39L13-25M-15-21Q-6-16-6-9" stroke-width="3"/>
 <rect x="-19" y="0" width="38" height="14" rx="7"/>

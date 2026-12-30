@@ -162,7 +162,11 @@ export default function PathwayAssessmentPage() {
                   {m.common_back()}
                 </button>
               )}
-              <button className="pill blue" type="submit" disabled={busy}>
+              <button
+                className="pill primaryAction"
+                type="submit"
+                disabled={busy}
+              >
                 {busy
                   ? t.generating
                   : final

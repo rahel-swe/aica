@@ -115,7 +115,7 @@ export default function SignInPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="pill blue w-full"
+            className="pill primaryAction w-full"
           >
             {m.auth_sign_in_title()}
             {isSubmitting ? (

@@ -35,7 +35,10 @@ export function LabHeader() {
           <option value="ps">پښتو</option>
         </select>
       </label>
-      <Link className="pill ink" to={data ? '/app/dashboard' : '/auth/sign-in'}>
+      <Link
+        className="pill secondaryAction"
+        to={data ? '/app/dashboard' : '/auth/sign-in'}
+      >
         {data ? t.home : m.auth_sign_in_title()}
       </Link>
     </header>

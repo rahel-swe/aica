@@ -146,7 +146,7 @@ export default function SignUpPage() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="pill blue w-full"
+            className="pill primaryAction w-full"
           >
             {m.auth_sign_up_title()}
             {isSubmitting ? (

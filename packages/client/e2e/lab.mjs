@@ -104,7 +104,7 @@ try {
   await button('Show ticket').click();
   await button('Check my work').click();
   await button('I want more').click();
-  await page.getByRole('link', { name: /Explore this pathway/ }).click();
+  await page.getByRole('link', { name: /Explore this career/ }).click();
   await page.locator('#password').waitFor();
   assert.equal(new URL(page.url()).search, '?trial=design');
   await button('Show password').click();

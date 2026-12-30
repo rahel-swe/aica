@@ -46,7 +46,7 @@ export default function DashboardPage() {
             ) : (
               <p>{action.description}</p>
             )}
-            <Link className="pill blue" to={action.href}>
+            <Link className="pill primaryAction" to={action.href}>
               {action.ctaLabel}
               <ArrowRight size={18} className="rtl:rotate-180" />
             </Link>
