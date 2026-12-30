@@ -36,6 +36,45 @@ const fit = async () =>
     ),
     'page should fit viewport'
   );
+async function checkArtwork() {
+  const portraits = page.locator('.labHero image[href="/students.webp"]');
+  assert.equal(await portraits.count(), 3);
+  await portraits.first().evaluate(async (portrait) => {
+    const photo = new Image();
+    photo.src = portrait.getAttribute('href');
+    await photo.decode();
+    await document.fonts.ready;
+  });
+  const collisions = await page.locator('.trialCard').evaluateAll((cards) =>
+    cards
+      .filter((card) => {
+        const art = card.querySelector('.trialArt').getBoundingClientRect();
+        const range = document.createRange();
+        const text = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+        while (text.nextNode()) {
+          range.selectNodeContents(text.currentNode);
+          if (
+            [...range.getClientRects()].some(
+              (line) =>
+                line.top < art.bottom &&
+                line.bottom > art.top &&
+                line.left < art.right &&
+                line.right > art.left
+            )
+          )
+            return true;
+        }
+        return false;
+      })
+      .map((card) => card.getAttribute('href'))
+  );
+  assert.deepEqual(
+    collisions,
+    [],
+    'trial artwork must leave room for the text'
+  );
+}
+
 let loggedIn = false;
 let aiEnabled = false;
 let existingPlan = null;
@@ -188,6 +227,7 @@ try {
   await page.goto('/');
   await page.locator('.trialCard').first().waitFor();
   assert.equal(await page.locator('.trialCard').count(), 3);
+  await checkArtwork();
   await screenshot('lab');
   await page.locator('.design').first().click();
   await button('Travel offers').click();
@@ -247,6 +287,7 @@ try {
     await page.goto('/');
     await page.waitForSelector('html[dir=rtl] .trialCard');
     await fit();
+    await checkArtwork();
     await screenshot('lab-' + locale);
   }
   console.log('PASS Persian and Pashto phone layouts');
