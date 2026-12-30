@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useTrialReturn } from '@/trials/use-trial-return';
 import PasswordInput from '@/components/form/password-input';
 import { Button } from '@/components/ui/button';
@@ -9,7 +8,6 @@ import { authClient } from '@/lib/auth-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { m } from '../../paraglide/messages';
 import { ArrowUpRight, Loader } from 'lucide-react';
-import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
@@ -24,6 +22,7 @@ type SignInForm = z.infer<typeof signInSchema>;
 export default function SignInPage() {
   const navigate = useNavigate();
   const trial = useTrialReturn();
+  const { refetch } = authClient.useSession();
 
   const {
     handleSubmit,
@@ -31,7 +30,6 @@ export default function SignInPage() {
     setError,
     register,
     control,
-    watch,
     clearErrors,
   } = useForm<SignInForm>({
     resolver: zodResolver(signInSchema),
@@ -41,11 +39,6 @@ export default function SignInPage() {
     },
   });
 
-  useEffect(() => {
-    if (!watch('email') || !watch('password') || isSubmitting)
-      clearErrors('root');
-  }, [clearErrors, isSubmitting, watch('email'), watch('password')]);
-
   const onSubmit = async (data: SignInForm) => {
     await authClient.signIn.email(
       {
@@ -53,7 +46,11 @@ export default function SignInPage() {
         password: data.password,
       },
       {
-        onSuccess: () => navigate(trial.path ?? '/app/dashboard'),
+        onSuccess: async () => {
+          // Protected routes need the new session before the redirect.
+          await refetch();
+          navigate(trial.path ?? '/app/dashboard', { replace: true });
+        },
         onError: ({ error }) => setError('root', { message: error.message }),
       }
     );
@@ -66,7 +63,13 @@ export default function SignInPage() {
         <p className="text-md">{m.auth_sign_in_description()}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        onChange={() => {
+          if (errors.root) clearErrors('root');
+        }}
+        className="space-y-4 w-full"
+      >
         <FieldGroup>
           {/* Email */}
           <Field>
@@ -81,7 +84,9 @@ export default function SignInPage() {
               className="bg-background py-7 rounded-full"
             />
             {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
+              <p role="alert" className="text-sm text-destructive">
+                {errors.email.message}
+              </p>
             )}
           </Field>
 
@@ -101,7 +106,7 @@ export default function SignInPage() {
               )}
             />
             {errors.password && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.password.message}
               </p>
             )}
@@ -109,7 +114,9 @@ export default function SignInPage() {
 
           {/* Root Error */}
           {errors.root && (
-            <p className="text-sm text-destructive">{errors.root.message}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errors.root.message}
+            </p>
           )}
 
           <Button

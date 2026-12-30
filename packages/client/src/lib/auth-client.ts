@@ -1,15 +1,4 @@
 import { createAuthClient } from 'better-auth/react';
-import { inferAdditionalFields } from 'better-auth/client/plugins';
+import { API_BASE_URL } from './api-client';
 
-export const authClient = createAuthClient({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000',
-  plugins: [
-    inferAdditionalFields({
-      user: {
-        isOnboardDone: {
-          type: 'boolean',
-        },
-      },
-    }),
-  ],
-});
+export const authClient = createAuthClient({ baseURL: API_BASE_URL });

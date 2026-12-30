@@ -80,10 +80,11 @@ export default function SettingsPage() {
   const navigate = useNavigate();
   const signOut = useMutation({
     mutationFn: async () => {
-      const { error } = await authClient.signOut();
+      const { error } = await authClient.signOut({
+        fetchOptions: { onSuccess: () => navigate('/', { replace: true }) },
+      });
       if (error) throw new Error(error.message);
     },
-    onSuccess: () => navigate('/', { replace: true }),
   });
   if (!user) return null;
   return (

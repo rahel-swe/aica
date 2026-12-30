@@ -7,7 +7,8 @@ import { DirectionProvider } from '@/components/ui/direction';
 import { getDirection } from '@/lib/get-direction';
 
 import { authClient } from '@/lib/auth-client';
-import { useMemo, useLayoutEffect } from 'react';
+import { useState, useLayoutEffect } from 'react';
+import { usePathwaysStore } from '@/stores/pathways-store';
 import { useAdvisorStore } from '@/stores/advisor-store';
 
 function createClient() {
@@ -25,12 +26,17 @@ function createClient() {
 export default function RootLayout() {
   // Keep cached account data and the in-memory conversation inside a session.
   const userId = authClient.useSession().data?.user.id;
-  const queryClient = useMemo(createClient, [userId]);
+  return <SessionLayout key={userId ?? 'guest'} />;
+}
+
+function SessionLayout() {
+  const [queryClient] = useState(createClient);
   useLayoutEffect(
     () => () => {
       queryClient.clear();
       useAdvisorStore.getState().streaming?.controller.abort();
       useAdvisorStore.setState(useAdvisorStore.getInitialState());
+      usePathwaysStore.setState(usePathwaysStore.getInitialState());
     },
     [queryClient]
   );

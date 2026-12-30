@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import PasswordInput from '@/components/form/password-input';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup } from '@/components/ui/field';
@@ -6,7 +5,6 @@ import { Label } from '@/components/ui/label';
 import { authClient } from '@/lib/auth-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowUpRight, Loader } from 'lucide-react';
-import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import z from 'zod';
@@ -32,7 +30,6 @@ const ChangePasswordPage = () => {
     setError,
     control,
     clearErrors,
-    watch,
   } = useForm<ChangePasswordForm>({
     resolver: zodResolver(changePasswordSchema),
     defaultValues: {
@@ -40,16 +37,6 @@ const ChangePasswordPage = () => {
       newPassword: '',
     },
   });
-
-  useEffect(() => {
-    if (!watch('currentPassword') || !watch('newPassword') || isSubmitting)
-      clearErrors('root');
-  }, [
-    clearErrors,
-    isSubmitting,
-    watch('currentPassword'),
-    watch('newPassword'),
-  ]);
 
   const onSubmit = async (data: ChangePasswordForm) => {
     await authClient.changePassword(
@@ -60,10 +47,13 @@ const ChangePasswordPage = () => {
       },
       {
         onSuccess: async () => {
-          await authClient.signOut();
-          navigate('/auth/change-password-success', {
-            replace: true,
-            viewTransition: true,
+          await authClient.signOut({
+            fetchOptions: {
+              onSuccess: () =>
+                navigate('/auth/change-password-success', { replace: true }),
+              onError: () =>
+                setError('root', { message: m.common_error_generic() }),
+            },
           });
         },
         onError: ({ error }) => {
@@ -82,7 +72,13 @@ const ChangePasswordPage = () => {
         </h1>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        onChange={() => {
+          if (errors.root) clearErrors('root');
+        }}
+        className="space-y-4 w-full"
+      >
         <FieldGroup>
           {/* Email */}
           <Field>
@@ -103,7 +99,7 @@ const ChangePasswordPage = () => {
               )}
             />
             {errors.currentPassword && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.currentPassword.message}
               </p>
             )}
@@ -125,7 +121,7 @@ const ChangePasswordPage = () => {
               )}
             />
             {errors.newPassword && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.newPassword.message}
               </p>
             )}
@@ -133,7 +129,9 @@ const ChangePasswordPage = () => {
 
           {/* Root Error */}
           {errors.root && (
-            <p className="text-sm text-destructive">{errors.root.message}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errors.root.message}
+            </p>
           )}
 
           <Button

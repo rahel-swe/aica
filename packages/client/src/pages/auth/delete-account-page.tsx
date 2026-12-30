@@ -6,7 +6,6 @@ import { authClient } from '@/lib/auth-client';
 import { m } from '@/paraglide/messages';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowUpRight, Loader } from 'lucide-react';
-import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import z from 'zod';
@@ -26,19 +25,12 @@ const DeleteAccountPage = () => {
     setError,
     control,
     clearErrors,
-    watch,
   } = useForm<DeleteAccountForm>({
     resolver: zodResolver(deleteAccountSchema),
     defaultValues: {
       password: '',
     },
   });
-
-  useEffect(() => {
-    if (!watch('password') || isSubmitting) {
-      clearErrors('root');
-    }
-  }, [clearErrors, isSubmitting, watch('password')]);
 
   const onSubmit = async (data: DeleteAccountForm) => {
     await authClient.deleteUser(
@@ -75,6 +67,9 @@ const DeleteAccountPage = () => {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
+        onChange={() => {
+          if (errors.root) clearErrors('root');
+        }}
         className="flex flex-col gap-4 items-center w-full"
       >
         <FieldGroup>
@@ -95,14 +90,16 @@ const DeleteAccountPage = () => {
             />
 
             {errors.password && (
-              <p className="text-sm text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {errors.password.message}
               </p>
             )}
           </Field>
 
           {errors.root && (
-            <p className="text-sm text-destructive">{errors.root.message}</p>
+            <p role="alert" className="text-sm text-destructive">
+              {errors.root.message}
+            </p>
           )}
 
           <Button

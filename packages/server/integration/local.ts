@@ -6,15 +6,17 @@ import { dashboardApiResponseSchema } from '@contracts/shared/schemas/dashboard-
 
 // A fresh database on loopback only. Never reuse the developer's URI or secrets.
 const database = 'aica_test_' + crypto.randomUUID().replaceAll('-', '');
-const origin = 'http://localhost:5173';
+const origin = 'http://127.0.0.1:4292';
 Object.assign(process.env, {
   NODE_ENV: 'test',
+  environment: 'test',
+  ARCJET_KEY: '',
   BRAVE_SEARCH_API_KEY: '',
   TAVILY_API_KEY: '',
   DB_NAME: database,
   MONGODB_URI: 'mongodb://127.0.0.1:27017/' + database,
   BETTER_AUTH_SECRET: crypto.randomUUID() + crypto.randomUUID(),
-  BETTER_AUTH_URL: 'http://localhost:5000',
+  BETTER_AUTH_URL: 'http://127.0.0.1:5000',
   CLIENT_URL: origin,
   CLOUDFLARE_API_TOKEN: '',
   CLOUDFLARE_ACCOUNT_ID: '',
@@ -410,3 +412,24 @@ test('advisor retains the last answer on errors and only rewrites the owner’s 
     message
   );
 });
+
+// Run this last, against the same isolated database. The browser uses real
+// sessions, the Vite client, the API and MongoDB, with no intercepted requests.
+if (process.env.AICA_TEST_BROWSER === '1') {
+  test('a learner can sign up, save matches and return on a shared device', async () => {
+    const browser = Bun.spawn(['node', 'e2e/local.mjs'], {
+      cwd: new URL('../../client/', import.meta.url).pathname,
+      env: {
+        PATH: process.env.PATH,
+        HOME: process.env.HOME,
+        CHROMIUM_PATH: process.env.CHROMIUM_PATH,
+        AICA_SCREENSHOTS: process.env.AICA_SCREENSHOTS,
+        VITE_API_URL: base,
+        CLIENT_URL: origin,
+      },
+      stdout: 'inherit',
+      stderr: 'inherit',
+    });
+    expect(await browser.exited).toBe(0);
+  }, 180000);
+}
