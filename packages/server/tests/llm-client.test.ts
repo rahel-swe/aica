@@ -2,9 +2,9 @@ import { afterAll, beforeEach, expect, spyOn, test } from 'bun:test';
 
 process.env.CLOUDFLARE_ACCOUNT_ID ||= 'test-account';
 process.env.CLOUDFLARE_API_TOKEN ||= 'test-token';
-const { openaiClient, createTextCompletion, LLM_MODEL } =
+const { getAIClient, createTextCompletion, LLM_MODEL } =
   await import('../src/llm/llm-client');
-const create = spyOn(openaiClient.chat.completions, 'create');
+const create = spyOn(getAIClient().chat.completions, 'create');
 beforeEach(() => create.mockReset());
 afterAll(() => create.mockRestore());
 

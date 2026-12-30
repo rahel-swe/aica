@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "test": "bun test ./tests",
+    "test:local": "bun test ./integration --timeout 30000",
     "dev": "bun run --watch server.ts",
     "start": "bun run server.ts",
     "build": "bun build server.ts --outdir ./build --target=bun",

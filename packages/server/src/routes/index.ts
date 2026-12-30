@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import pathwayAssessmentRouter from './pathway-assessment-route';
 import advisorRouter from './advisor-route';
-import adminRouter from './admin-route';
 import pathwayRouter from './pathway-route';
 import profileRouter from './profile-route';
 import roadmapRouter from './roadmap-router';
@@ -20,7 +19,6 @@ apiRouter.use('/recommendations', recommendationRouter);
 apiRouter.use('/roadmaps', roadmapRouter);
 apiRouter.use('/advisor', advisorRouter);
 apiRouter.use('/dashboard', dashboardRouter);
-apiRouter.use('/admin', adminRouter);
 
 apiRouter.use('/saved-resources', savedResourceRouter);
 

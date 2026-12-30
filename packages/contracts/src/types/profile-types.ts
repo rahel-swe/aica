@@ -2,6 +2,7 @@ export type ProfileStatusResponse = {
   success: boolean;
   message: string;
   data: {
+    aiEnabled: boolean;
     user: {
       id: string;
       name?: string | null;

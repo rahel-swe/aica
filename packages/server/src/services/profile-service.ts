@@ -2,6 +2,8 @@ import type { User } from 'better-auth';
 import { PathwayAssessmentRepository } from '../repositories/pathway-assessment-repository';
 import { roadmapSetupAssessmentRepository } from '../repositories/roadmap-setup-assessment-repository';
 
+import { workersAIConfig } from '../llm/llm-client';
+
 export class ProfileService {
   private readonly pathwayAssessmentRepo = PathwayAssessmentRepository;
   private readonly roadmapSetupAssessmentRepository =
@@ -14,6 +16,7 @@ export class ProfileService {
     ]);
 
     return {
+      aiEnabled: Boolean(workersAIConfig()),
       user: {
         id: user.id,
         name: user.name,
