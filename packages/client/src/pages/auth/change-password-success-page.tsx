@@ -21,12 +21,12 @@ const ChangePasswordSuccessPage = () => {
           </p>
         </div>
 
-        <Link to="/auth/sign-in">
-          <Button className="py-6.5 w-min mx-auto px-10">
+        <Button asChild className="min-h-11">
+          <Link to="/auth/sign-in">
             {m.auth_sign_in_title()}
-            <ArrowUpRight className="rtl:rotate-270" />
-          </Button>
-        </Link>
+            <ArrowUpRight />
+          </Link>
+        </Button>
       </div>
     </div>
   );

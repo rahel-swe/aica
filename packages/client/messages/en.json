@@ -123,7 +123,7 @@
   "auth_sign_up_error_password_mismatch": "Passwords do not match.",
 
   "auth_sign_up_heading": "Start Your Guidance Journey",
-  "auth_sign_up_description": "Tell us about your interests and goals. We'll match you with the right academic pathways and build a clear roadmap forward.",
+  "auth_sign_up_description": "Create an account to find careers that fit your interests and save your choices.",
 
   "auth_full_name_label": "Full Name",
   "auth_full_name_placeholder": "How should we address you?",
@@ -171,14 +171,14 @@
 
   "auth_password_changed_successfully_description": "Your password has been updated successfully. You can now sign in using your new password and continue your journey with AICA.",
   "auth_delete_account_title": "Delete Account",
-  "auth_delete_account_description": "Deleting your account is permanent. All your data will be permanently removed and cannot be recovered.",
+  "auth_delete_account_description": "Deleting your account is permanent. You will lose access to your saved work.",
   "auth_delete_account_button": "Delete Account",
 
   "auth_delete_password_label": "Password",
   "auth_delete_password_placeholder": "Enter your password",
   "auth_delete_password_required": "Password is required",
   "auth_delete_account_success_title": "Account Deleted",
-  "auth_delete_account_success_description": "Your account and personal data have been permanently deleted.",
+  "auth_delete_account_success_description": "Your account has been deleted.",
 
   "auth_delete_account_feedback_label": "Would you mind telling us why you left?",
   "auth_delete_account_feedback_placeholder": "Your feedback helps us improve the product.",
@@ -442,7 +442,7 @@
   "account_delete_warning": "Account deletion is permanent and cannot be reversed.",
   "delete_account": "Delete Account",
   "delete_account_dialog_title": "Delete your AICA account?",
-  "delete_account_dialog_description": "Your account and all associated guidance data will be permanently removed.",
+  "delete_account_dialog_description": "Deleting your account ends your access to your saved work. Notes on this browser stay here.",
   "delete_account_you_will_lose": "You will lose access to:",
   "delete_account_item_1": "Your guidance profile and assessment results",
   "delete_account_item_2": "Saved academic and career pathways",
@@ -487,7 +487,7 @@
   "about_title": "About AICA",
   "about_description": "Learn more about the platform and legal information.",
   "app_name": "AICA",
-  "about_app_description": "An AI-assisted academic and career guidance platform designed to help students, graduates, and career changers discover educational pathways and make more confident decisions.",
+  "about_app_description": "Aica helps you try short tasks, explore careers and compare the ones you save.",
   "source_code": "Source Code",
   "license": "Apache 2.0 License",
   "terms_of_service": "Terms of Service",

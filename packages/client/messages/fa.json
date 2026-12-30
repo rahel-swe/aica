@@ -119,7 +119,7 @@
   "auth_password_required": "رمز عبور الزامی است",
 
   "auth_sign_up_heading": "سفر راهنمایی خود را آغاز کنید",
-  "auth_sign_up_description": "درباره علاقه‌مندی‌ها و اهداف خود برای ما بگویید. ما شما را با مسیرهای مناسب تحصیلی و شغلی مطابقت داده و یک نقشه راه روشن برایتان ایجاد می‌کنیم.",
+  "auth_sign_up_description": "برای یافتن شغل‌های مناسب علاقه‌های خود و ذخیرهٔ انتخاب‌ها، حساب بسازید.",
 
   "auth_full_name_label": "نام کامل",
   "auth_full_name_placeholder": "مایل هستید شما را چگونه خطاب کنیم؟",
@@ -157,7 +157,7 @@
   "auth_change_password_succeed_cta": "بازگشت به ورود",
 
   "auth_delete_account_title": "حذف حساب کاربری",
-  "auth_delete_account_description": "حذف حساب کاربری دائمی است. تمام اطلاعات شما برای همیشه حذف خواهد شد و قابل بازیابی نیست.",
+  "auth_delete_account_description": "حذف حساب دایمی است. دیگر به کارهای ذخیره‌شده دسترسی نخواهید داشت.",
   "auth_delete_account_button": "حذف حساب کاربری",
 
   "auth_delete_password_label": "رمز عبور",
@@ -166,7 +166,7 @@
 
   "auth_delete_account_cancel": "انصراف",
   "auth_delete_account_success_title": "حساب کاربری حذف شد",
-  "auth_delete_account_success_description": "حساب کاربری و اطلاعات شخصی شما به صورت دائمی حذف شد.",
+  "auth_delete_account_success_description": "حساب شما حذف شد.",
 
   "auth_delete_account_feedback_label": "مایل هستید دلیل حذف حساب خود را با ما در میان بگذارید؟",
   "auth_delete_account_feedback_placeholder": "بازخورد شما به ما در بهبود محصول کمک می‌کند.",
@@ -440,7 +440,7 @@
   "account_delete_warning": "حذف حساب دائمی است و قابل بازگردانی نیست.",
   "delete_account": "حذف حساب",
   "delete_account_dialog_title": "حساب AICA خود را حذف می‌کنید؟",
-  "delete_account_dialog_description": "حساب شما و تمام اطلاعات راهنمایی مرتبط با آن به‌صورت دائمی حذف خواهد شد.",
+  "delete_account_dialog_description": "با حذف حساب، دسترسی به کارهای ذخیره‌شده از بین می‌رود. یادداشت‌های مرورگر باقی می‌مانند.",
   "delete_account_you_will_lose": "دسترسی خود را به موارد زیر از دست خواهید داد:",
   "delete_account_item_1": "پروفایل راهنمایی و نتایج ارزیابی شما",
   "delete_account_item_2": "مسیرهای تحصیلی و شغلی ذخیره‌شده",
@@ -485,7 +485,7 @@
   "about_title": "درباره AICA",
   "about_description": "درباره پلتفرم و اطلاعات حقوقی بیشتر بدانید.",
   "app_name": "AICA",
-  "about_app_description": "یک پلتفرم راهنمایی تحصیلی و شغلی مبتنی بر هوش مصنوعی است که به دانش‌آموزان، فارغ‌التحصیلان و تغییر دهندگان مسیر شغلی کمک می‌کند مسیرهای آموزشی را پیدا کنند و تصمیم‌های مطمئن‌تری بگیرند.",
+  "about_app_description": "آیکا کمک می‌کند کارهای کوتاه را بیازمایید، شغل‌ها را بشناسید و گزینه‌های ذخیره‌شده را مقایسه کنید.",
   "source_code": "کد منبع",
   "license": "مجوز Apache 2.0",
   "terms_of_service": "شرایط استفاده",

@@ -68,7 +68,6 @@ const ChangePasswordPage = () => {
         },
         onError: ({ error }) => {
           setError('root', { message: error.message });
-          console.log(error);
         },
       }
     );
@@ -76,8 +75,8 @@ const ChangePasswordPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center flex-col px-4 py-10 gap-7 max-w-md w-full mx-auto">
-      <div className="space-y-4 text-center px-10">
-        <h1 className="text-5xl font-semibold uppercase">
+      <div className="space-y-4 text-center">
+        <h1 className="text-4xl font-semibold">
           {' '}
           {m.auth_change_password_title()}
         </h1>
@@ -96,6 +95,7 @@ const ChangePasswordPage = () => {
               name="currentPassword"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="current-password"
                   {...field}
                   placeholder={m.auth_current_password_placeholder()}
                   disabled={isSubmitting}
@@ -117,6 +117,7 @@ const ChangePasswordPage = () => {
               name="newPassword"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="new-password"
                   {...field}
                   placeholder={m.auth_new_password_placeholder()}
                   disabled={isSubmitting}
@@ -150,16 +151,9 @@ const ChangePasswordPage = () => {
         </FieldGroup>
       </form>
 
-      <p className="text-sm text-muted-foreground">
-        {m.auth_forgot_password_question()}{' '}
-        <Link
-          className="font-medium text-primary border-b hover:border-primary"
-          to="#"
-          viewTransition
-        >
-          {m.auth_reset_password()}
-        </Link>
-      </p>
+      <Link className="text-primary underline" to="/app/settings">
+        {m.nav_settings()}
+      </Link>
     </div>
   );
 };

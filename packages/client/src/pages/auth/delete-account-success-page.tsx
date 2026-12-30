@@ -1,7 +1,4 @@
 import { Button } from '@/components/ui/button';
-import { Field, FieldGroup } from '@/components/ui/field';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { m } from '@/paraglide/messages';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -27,41 +24,12 @@ const DeleteAccountSuccessPage = () => {
           </div>
         </section>
 
-        {/* Feedback */}
-        <section className="rounded-xl p-6 flex flex-col gap-4">
-          <FieldGroup className="gap-4">
-            <Field>
-              <Label htmlFor="feedback">
-                {m.auth_delete_account_feedback_label()}
-              </Label>
-
-              <Textarea
-                id="feedback"
-                rows={5}
-                className="resize-none placeholder:text-sm min-h-26"
-                placeholder={m.auth_delete_account_feedback_placeholder()}
-              />
-            </Field>
-
-            <p className="text-xs leading-5 text-muted-foreground">
-              {m.auth_delete_account_feedback_hint()}
-            </p>
-
-            <Button className="py-6.5 mx-auto px-10 w-min mt-2">
-              {m.auth_delete_account_feedback_button()}
-              <ArrowUpRight className="rtl:rotate-270" />
-            </Button>
-          </FieldGroup>
-
-          <Link to="/auth/sign-in" className="mx-auto">
-            <Button variant="outline" className="py-6.5 mx-auto px-10 w-min">
-              {m.auth_sign_in_title()}
-              <ArrowUpRight className="rtl:rotate-270" />
-            </Button>
+        <Button asChild className="min-h-11 mx-auto">
+          <Link to="/">
+            {m.nav_home()}
+            <ArrowUpRight />
           </Link>
-        </section>
-
-        {/* Back to sign in */}
+        </Button>
       </div>
     </div>
   );

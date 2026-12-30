@@ -13,11 +13,11 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { cn } from '@/lib/utils';
-import { Button } from '../ui/button';
-import { ScrollArea, ScrollBar } from '../ui/scroll-area';
-import { m } from '../../paraglide/messages';
+import { Button } from './ui/button';
+import { ScrollArea, ScrollBar } from './ui/scroll-area';
+import { m } from '../paraglide/messages';
 
-const DeleteAccountComfirmDialog = ({
+const DeleteAccountDialog = ({
   open,
   onOpenChange,
   className,
@@ -37,8 +37,8 @@ const DeleteAccountComfirmDialog = ({
         </Button>
       </AlertDialogTrigger>
 
-      <AlertDialogContent className="max-h-[80dvh] h-full">
-        <ScrollArea className="overflow-auto">
+      <AlertDialogContent className="max-h-[80dvh]">
+        <ScrollArea className="overflow-auto min-h-0">
           <div className="space-y-4">
             <AlertDialogHeader>
               <div className="flex items-center gap-2">
@@ -98,4 +98,4 @@ const DeleteAccountComfirmDialog = ({
   );
 };
 
-export default DeleteAccountComfirmDialog;
+export default DeleteAccountDialog;

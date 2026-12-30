@@ -123,7 +123,7 @@
   "auth_sign_up_error_password_mismatch": "پټنومونه سره نه سمون خوري.",
 
   "auth_sign_up_heading": "د خپل لارښود سفر پیل کړئ",
-  "auth_sign_up_description": "موږ ته د خپلو لېوالتیاوو او موخو په اړه ووایئ. موږ به تاسو ته مناسبې تحصیلي او مسلکي لارې وړاندیز کړو او روښانه نقشه به درته جوړه کړو.",
+  "auth_sign_up_description": "د خپلې خوښې دندو موندلو او د خپلو انتخابونو خوندي کولو لپاره حساب جوړ کړئ.",
 
   "auth_full_name_label": "بشپړ نوم",
   "auth_full_name_placeholder": "غواړئ تاسو ته څنګه خطاب وکړو؟",
@@ -172,7 +172,7 @@
   "auth_new_password_min": "ستاسو نوی پټنوم باید لږ تر لږه ۸ توري ولري.",
 
   "auth_delete_account_title": "حساب ړنګول",
-  "auth_delete_account_description": "د حساب ړنګول دایمي دي. ستاسو ټول معلومات به د تل لپاره حذف شي او بیا به بېرته ترلاسه نشي.",
+  "auth_delete_account_description": "د حساب ړنګول دایمي دي. خپلو خوندي شوو کارونو ته به لاسرسی له لاسه ورکړئ.",
   "auth_delete_account_button": "حساب ړنګ کړئ",
 
   "auth_delete_password_label": "پټنوم",
@@ -182,7 +182,7 @@
   "auth_delete_account_success_title": "حساب ړنګ شو",
 
   "auth_delete_account_cancel": "لغوه",
-  "auth_delete_account_success_description": "ستاسو حساب او شخصي معلومات په بشپړ ډول ړنګ شول.",
+  "auth_delete_account_success_description": "ستاسو حساب ړنګ شو.",
 
   "auth_delete_account_feedback_label": "که وغواړئ، د حساب د ړنګولو دلیل راسره شریک کړئ.",
   "auth_delete_account_feedback_placeholder": "ستاسو نظر زموږ سره د محصول په ښه کولو کې مرسته کوي.",
@@ -447,7 +447,7 @@
   "account_delete_warning": "د حساب حذف کول دایمي دي او بېرته نه شي راګرځېدلی.",
   "delete_account": "حساب حذف کړئ",
   "delete_account_dialog_title": "خپل AICA حساب حذف کړئ؟",
-  "delete_account_dialog_description": "ستاسو حساب او ټول اړوند لارښوونیز معلومات به په دایمي ډول حذف شي.",
+  "delete_account_dialog_description": "د حساب په ړنګولو سره خوندي شوو کارونو ته لاسرسی له لاسه ورکوئ. د براوزر یادښتونه پاتې کېږي.",
   "delete_account_you_will_lose": "تاسو به دې مواردو ته لاسرسی له لاسه ورکړئ:",
   "delete_account_item_1": "ستاسو د لارښوونې پروفایل او د ارزونې پایلې",
   "delete_account_item_2": "خوندي شوې تحصیلي او مسلکي لارې",
@@ -492,7 +492,7 @@
   "about_title": "د AICA په اړه",
   "about_description": "د پلېټفارم او قانوني معلوماتو په اړه نور معلومات ترلاسه کړئ.",
   "app_name": "AICA",
-  "about_app_description": "یوه د مصنوعي ځیرکتیا پر بنسټ تعلیمي او مسلکي لارښود پلېټفارم دی چې زده کوونکو، فارغانو او د مسلک بدلونکو سره مرسته کوي ترڅو تعلیمي لارې ومومي او غوره پرېکړې وکړي.",
+  "about_app_description": "ایکا مرسته کوي چې لنډ کارونه وازمویئ، دندې وپلټئ او خوندي شوې دندې پرتله کړئ.",
   "source_code": "د کوډ سرچینه",
   "license": "Apache 2.0 جواز",
   "terms_of_service": "د کارولو شرایط",

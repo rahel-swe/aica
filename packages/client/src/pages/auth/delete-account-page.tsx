@@ -56,7 +56,6 @@ const DeleteAccountPage = () => {
           setError('root', {
             message: error.message,
           });
-          console.log(error);
         },
       }
     );
@@ -64,8 +63,8 @@ const DeleteAccountPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center flex-col px-4 py-10 gap-7 max-w-md w-full mx-auto">
-      <div className="space-y-4 text-center px-10">
-        <h1 className="text-5xl font-semibold uppercase">
+      <div className="space-y-4 text-center">
+        <h1 className="text-4xl font-semibold">
           {m.auth_delete_account_title()}
         </h1>
 
@@ -87,6 +86,7 @@ const DeleteAccountPage = () => {
               name="password"
               render={({ field }) => (
                 <PasswordInput
+                  autoComplete="current-password"
                   {...field}
                   placeholder={m.auth_delete_password_placeholder()}
                   disabled={isSubmitting}
