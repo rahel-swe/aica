@@ -89,7 +89,7 @@ test('reads fragmented UTF-8 events with CRLF line endings', async () => {
     ),
     callbacks
   );
-  expect(callbacks.onStart).toHaveBeenCalledWith('conv', 'msg');
+  expect(callbacks.onStart).toHaveBeenCalledWith('conv', 'msg', undefined);
   expect(callbacks.onDelta).toHaveBeenCalledWith('سلام');
   expect(callbacks.onDone).toHaveBeenCalledTimes(1);
 });
@@ -135,4 +135,28 @@ test('preserves partial answer text when the connection fails', () => {
     'Partial answer'
   );
   expect(useAdvisorStore.getState().error).toBe('Connection lost');
+});
+
+test('a retry only replaces a saved answer after successful completion', () => {
+  const store = useAdvisorStore.getState();
+  store.appendUserMessage('What should I try?');
+  store.beginStream();
+  store.attachStreamMeta('chat', 'answer', 'question');
+  store.pushDelta('Volunteer.');
+  store.commitStream();
+  const original = useAdvisorStore.getState().messages;
+  expect(original[0]?.id).toBe('question');
+  store.beginStream('question');
+  store.attachStreamMeta('chat', 'retry', 'question');
+  store.pushDelta('Partial');
+  store.failStream('Connection lost');
+  expect(useAdvisorStore.getState().messages).toEqual(original);
+  store.beginStream('question');
+  store.attachStreamMeta('chat', 'retry', 'question');
+  store.pushDelta('Join a project.');
+  store.commitStream();
+  expect(useAdvisorStore.getState().messages.map((m) => m.content)).toEqual([
+    'What should I try?',
+    'Join a project.',
+  ]);
 });

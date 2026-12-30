@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import type {
   AdvisorChatMessage,
-  AdvisorRequestMode,
   AdvisorResponseMode,
   SearchResult,
 } from '@contracts/shared/types/advisor-types';
@@ -12,6 +11,7 @@ import { generateTempId } from '@/lib/temp-id-generator';
 
 export type StreamingState = {
   controller: AbortController;
+  retryId?: string;
   content: string;
   messageId: string | null;
   conversationId: string | null;
@@ -20,7 +20,7 @@ export type StreamingState = {
   metadata: AdvisorStreamMetadata | null;
 };
 
-type AdvisorStoreMessage = Omit<AdvisorChatMessage, 'id'> &
+export type AdvisorStoreMessage = Omit<AdvisorChatMessage, 'id'> &
   Partial<Pick<AdvisorChatMessage, 'id'>>;
 
 type AdvisorStoreState = {
@@ -29,8 +29,6 @@ type AdvisorStoreState = {
   messages: AdvisorStoreMessage[];
   streaming: StreamingState | null;
   error: string | null;
-  messageId: string | null;
-  requestMode: AdvisorRequestMode; // ← base on action selected (new, edit, retry)
   responseMode: AdvisorResponseMode; // ← user-selected, persisted across messages
 
   startNewConversation: () => void;
@@ -40,16 +38,15 @@ type AdvisorStoreState = {
     messages: AdvisorStoreMessage[]
   ) => void;
   appendUserMessage: (content: string) => void;
-  removeMessagesAfterCurrentMessage: (messageId: string) => void;
-  setRequestMode: (mode: AdvisorRequestMode) => void;
   setResponseMode: (mode: AdvisorResponseMode) => void;
 
-  setMessageId: (id: string | null) => void;
-  resetRequestState: () => void;
-
   // Stream state machine
-  beginStream: () => AbortController;
-  attachStreamMeta: (conversationId: string, messageId: string) => void;
+  beginStream: (retryId?: string) => AbortController;
+  attachStreamMeta: (
+    conversationId: string,
+    messageId: string,
+    questionId?: string
+  ) => void;
 
   setSearchingQuery: (query: string) => void;
   pushDelta: (delta: string) => void;
@@ -68,10 +65,7 @@ export const useAdvisorStore = create<AdvisorStoreState>((set, get) => ({
   messages: [],
   streaming: null,
   error: null,
-  requestMode: 'new',
   responseMode: 'focused',
-  messageId: null,
-
   startNewConversation: () => {
     get().cancelStream();
     set({
@@ -112,29 +106,16 @@ export const useAdvisorStore = create<AdvisorStoreState>((set, get) => ({
       ],
     })),
 
-  removeMessagesAfterCurrentMessage: (messageId) =>
-    set((s) => {
-      const messageIndex = s.messages.findIndex((m) => m.id === messageId);
-
-      if (messageIndex === -1) return s;
-
-      return {
-        messages: s.messages.slice(0, messageIndex + 1),
-      };
-    }),
-
-  setRequestMode: (mode) => set({ requestMode: mode }),
   setResponseMode: (mode) => set({ responseMode: mode }),
-  setMessageId: (id) => set({ messageId: id }),
-  resetRequestState: () => set({ requestMode: 'new', messageId: null }),
 
-  beginStream: () => {
+  beginStream: (retryId) => {
     get().streaming?.controller.abort();
     const controller = new AbortController();
     set({
       error: null,
       streaming: {
         controller,
+        retryId,
         content: '',
         searchingQuery: null,
         resources: [],
@@ -146,8 +127,14 @@ export const useAdvisorStore = create<AdvisorStoreState>((set, get) => ({
     return controller;
   },
 
-  attachStreamMeta: (conversationId, messageId) =>
+  attachStreamMeta: (conversationId, messageId, questionId) =>
     set((state) => ({
+      messages:
+        questionId && state.messages.at(-1)?.role === 'user'
+          ? state.messages.map((msg, i) =>
+              i === state.messages.length - 1 ? { ...msg, id: questionId } : msg
+            )
+          : state.messages,
       activeConversationId: state.activeConversationId ?? conversationId,
       streaming: state.streaming
         ? { ...state.streaming, conversationId, messageId }
@@ -185,7 +172,7 @@ export const useAdvisorStore = create<AdvisorStoreState>((set, get) => ({
     })),
 
   commitStream: () => {
-    const { streaming, messages, messageId } = get();
+    const { streaming, messages } = get();
 
     if (!streaming || !streaming.content) {
       set({ streaming: null });
@@ -200,7 +187,7 @@ export const useAdvisorStore = create<AdvisorStoreState>((set, get) => ({
     }
 
     const assistantMessage: AdvisorStoreMessage = {
-      id: streaming.messageId ?? messageId ?? generateTempId(),
+      id: streaming.messageId ?? generateTempId(),
       role: 'assistant',
       content: streaming.content,
       actions: streaming.metadata?.actions ?? [],
@@ -211,12 +198,18 @@ export const useAdvisorStore = create<AdvisorStoreState>((set, get) => ({
       createdAt: new Date(),
     };
 
-    set({ messages: [...messages, assistantMessage], streaming: null });
+    const retryIndex = streaming.retryId
+      ? messages.findIndex((m) => m.id === streaming.retryId)
+      : -1;
+    const beforeReply =
+      retryIndex < 0 ? messages : messages.slice(0, retryIndex + 1);
+    set({ messages: [...beforeReply, assistantMessage], streaming: null });
   },
 
   failStream: (error) => {
     const controller = get().streaming?.controller;
-    if (get().streaming?.content) get().commitStream();
+    const stream = get().streaming;
+    if (stream?.content && !stream.retryId) get().commitStream();
     controller?.abort();
     set({ streaming: null, error });
   },

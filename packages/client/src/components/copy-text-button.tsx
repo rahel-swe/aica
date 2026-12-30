@@ -1,3 +1,4 @@
+import { m } from '@/paraglide/messages';
 import { useCopyText } from '@/hooks/use-copy-text';
 import { Check, Copy } from 'lucide-react';
 import { Button } from './ui/button';
@@ -7,7 +8,8 @@ const CopyTextButton = ({ text }: { text: string }) => {
 
   return (
     <Button
-      size="icon-xs"
+      size="icon"
+      aria-label={m.chat_copy()}
       variant={'ghost'}
       className="py-0 rounded-sm text-muted-foreground"
       onClick={() => copyText(text)}

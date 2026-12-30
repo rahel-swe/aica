@@ -1,9 +1,11 @@
+import { m } from '@/paraglide/messages';
+import type { AdvisorStoreMessage } from '@/stores/advisor-store';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { AlertCircle, ArrowRight, Lightbulb } from 'lucide-react';
+import { AlertCircle, ArrowRight } from 'lucide-react';
 import { AdvisorResources, SearchingIndicator } from './advisor-resource-card';
 import type {
-  AdvisorChatMessage,
+  AdvisorContextSource,
   SearchResult,
 } from '@contracts/shared/types/advisor-types';
 import { Streamdown } from 'streamdown';
@@ -11,21 +13,26 @@ import SpinnerBars from '../shadcn-space/spinner/spinner-06';
 import MessageActions from './message-actions';
 
 type MessageBubbleProps = {
-  message: AdvisorChatMessage;
+  message: AdvisorStoreMessage;
+  onRetry?: () => void;
   onFollowUp?: (question: string) => void;
 };
 
 export function AdvisorMessageBubble({
   message,
   onFollowUp,
+  onRetry,
 }: MessageBubbleProps) {
   if (message.role === 'user') {
     return (
       <div className="flex items-end justify-end flex-col gap-2">
-        <p className="max-w-[78%] bg-card rounded-4xl px-4 py-3 text-sm">
+        <p
+          dir="auto"
+          className="max-w-[90%] bg-card rounded-4xl px-4 py-3 text-sm"
+        >
           {message.content}
         </p>
-        <MessageActions message={message} />
+        <MessageActions message={message} onRetry={onRetry} />
       </div>
     );
   }
@@ -53,14 +60,13 @@ export function AdvisorMessageBubble({
           </div>
         )}
 
-        {/* Web search resources ← NEW */}
         <AdvisorResources items={message.resources ?? []} />
 
         {/* Actions */}
         {message.actions.length > 0 && (
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider px-0.5">
-              Next steps
+              {m.chat_next()}
             </p>
             <div className="space-y-1">
               {message.actions.map((action, i) => (
@@ -77,14 +83,14 @@ export function AdvisorMessageBubble({
         )}
 
         {/* Follow-up chips */}
-        {message.followUps.length > 0 && (
+        {onFollowUp && message.followUps.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {message.followUps.map((q, i) => (
               <Button
                 key={i}
                 variant="outline"
                 size="sm"
-                className="h-auto text-xs font-normal rounded-full px-3 py-1.5 text-left whitespace-normal"
+                className="h-auto text-xs font-normal rounded-full px-3 py-1.5 text-start whitespace-normal"
                 onClick={() => onFollowUp?.(q)}
               >
                 {q}
@@ -110,7 +116,7 @@ export function AdvisorMessageBubble({
 
 type StreamingBubbleProps = {
   content: string;
-  searchingQuery: string | null; // ← NEW: shown before text arrives
+  searchingQuery: string | null;
   resources: SearchResult[];
 };
 
@@ -128,22 +134,8 @@ export function StreamingBubble({
         )}
 
         {content ? (
-          <>
-            <div className="flex gap-x-1">
-              <Lightbulb className="size-4" />
-              <p className="flex text-xs self-end mt-1 gap-1">
-                Thinking
-                <SpinnerBars
-                  className="gap-0.5 top-3 h-3"
-                  barClassName="w-0.5"
-                  heights={['1px', '10px', '1px']}
-                />
-              </p>
-            </div>
-            <MessageContent content={content} />
-          </>
+          <MessageContent content={content} />
         ) : !searchingQuery ? (
-          // Default loading dots when no search and no content yet
           <SpinnerBars
             className="gap-1 h-3 text-muted-foreground"
             barClassName="w-1"
@@ -159,25 +151,21 @@ export function StreamingBubble({
 }
 
 function MessageContent({ content }: { content: string }) {
-  return <Streamdown className="font-heading">{content}</Streamdown>;
+  return (
+    <div dir="auto">
+      <Streamdown>{content}</Streamdown>
+    </div>
+  );
 }
 
-const contextSourceLabels: Record<string, string> = {
-  onboarding: 'Profile',
-  recommendations: 'Recs',
-  pathway: 'Pathway',
-  pathwayKnowledge: 'Knowledge',
-  roadmapSetup: 'Setup',
-  roadmap: 'Roadmap',
-};
-
-function ContextBadge({ source }: { source: string }) {
-  return (
-    <Badge
-      variant="secondary"
-      className="text-[10px] px-1.5 py-0 rounded-full font-normal text-muted-foreground"
-    >
-      {contextSourceLabels[source] ?? source}
-    </Badge>
-  );
+function ContextBadge({ source }: { source: AdvisorContextSource }) {
+  const labels: Record<AdvisorContextSource, string> = {
+    onboarding: m.settings_section_profile(),
+    recommendations: m.nav_recommendations(),
+    pathway: m.nav_explore(),
+    pathwayKnowledge: m.chat_sources(),
+    roadmapSetup: m.plan_edit(),
+    roadmap: m.nav_roadmap(),
+  };
+  return <Badge variant="secondary">{labels[source]}</Badge>;
 }

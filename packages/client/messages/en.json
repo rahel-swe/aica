@@ -14,7 +14,6 @@
   "pending": "Loading...",
   "common_close": "Close",
   "common_delete": "Delete",
-
   "nav_dashboard": "Dashboard",
   "nav_home": "Home",
   "nav_explore": "Explore",
@@ -30,73 +29,32 @@
   "nav_features": "Features",
   "nav_how_it_works": "How It Works",
   "nav_for_you": "For You",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   "for_who_title": "Built for people at crossroads.",
-
   "for_who_students_label": "Students",
   "for_who_students_title": "Choosing the Right Faculty",
   "for_who_students_description": "You're entering higher education and the pressure to pick the right major is overwhelming. AICA helps you choose based on who you actually are.",
   "for_who_students_b1": "Faculty and degree matching",
   "for_who_students_b2": "Strength-based guidance",
   "for_who_students_b3": "Long-term career alignment",
-
   "for_who_graduates_label": "Graduates",
   "for_who_graduates_title": "Exploring Your Career Path",
   "for_who_graduates_description": "You've completed your studies. AICA maps your skills and interests to real career opportunities you can actually pursue.",
   "for_who_graduates_b1": "Career pathway exploration",
   "for_who_graduates_b2": "Skill gap identification",
   "for_who_graduates_b3": "Industry direction clarity",
-
   "for_who_career_label": "Career Changers",
   "for_who_career_title": "Pivoting with Confidence",
   "for_who_career_description": "Ready for a new direction but unsure where to start? AICA builds a transition plan from where you are to where you want to be.",
   "for_who_career_b1": "Transition roadmaps",
   "for_who_career_b2": "Transferable skill mapping",
   "for_who_career_b3": "Short course recommendations",
-
   "testimonials_heading": "Real people, real clarity.",
-
-
-
-
   "cta_title_line1": "Ready to find",
   "cta_title_line2": "your path?",
   "cta_description": "Take the 5-minute assessment and receive a personalized roadmap built around who you actually are.",
   "cta_primary_button": "Start Free Assessment",
   "cta_secondary_button": "Learn More",
   "cta_footer_note": "No credit card, No account, 5 minutes",
-
-
-
-
-
-
   "auth_sign_in_title": "Sign in",
   "auth_sign_in_email_label": "Email",
   "auth_sign_in_email_placeholder": "Enter your email",
@@ -107,7 +65,6 @@
   "auth_sign_in_no_account": "Don't have an account?",
   "auth_sign_in_go_to_sign_up": "Sign Up",
   "auth_sign_in_error_invalid_credentials": "Invalid email or password.",
-
   "auth_sign_up_title": "Create Account",
   "auth_sign_up_name_label": "Full Name",
   "auth_sign_up_name_placeholder": "Enter your name",
@@ -121,76 +78,55 @@
   "auth_sign_up_go_to_sign_in": "Sign In",
   "auth_sign_up_error_email_taken": "An account with this email already exists.",
   "auth_sign_up_error_password_mismatch": "Passwords do not match.",
-
   "auth_sign_up_heading": "Start Your Guidance Journey",
   "auth_sign_up_description": "Create an account to find careers that fit your interests and save your choices.",
-
   "auth_full_name_label": "Full Name",
   "auth_full_name_placeholder": "How should we address you?",
-
   "auth_password_signup_placeholder": "At least 8 characters",
-
   "auth_confirm_password_label": "Confirm Password",
   "auth_confirm_password_placeholder": "Repeat your password to confirm",
-
   "auth_sign_in_have_account": "Already started your journey?",
-
   "auth_sign_in_welcome_back": "Welcome Back",
   "auth_sign_in_description": "Sign in to see your matches and saved careers.",
-
   "auth_email_label": "Email",
   "auth_email_placeholder": "you@example.com",
-
   "auth_password_label": "Password",
   "auth_password_placeholder": "Enter your password",
   "auth_password_required": "Password is required",
-
   "auth_change_password_title": "Change Password",
   "auth_change_password_current_label": "Current Password",
   "auth_change_password_new_label": "New Password",
   "auth_change_password_confirm_label": "Confirm New Password",
   "auth_change_password_submit": "Update Password",
   "auth_change_password_error_incorrect_current": "Current password is incorrect.",
-
   "auth_current_password_label": "Current Password",
   "auth_current_password_placeholder": "Enter your current password",
-
   "auth_new_password_label": "New Password",
   "auth_new_password_placeholder": "Enter your new password",
-
   "auth_change_button": "Change",
-
   "auth_forgot_password_question": "Forgot your password?",
   "auth_reset_password": "Reset Password",
-
   "auth_current_password_required": "Enter your current password.",
   "auth_new_password_required": "Enter your new password.",
   "auth_new_password_min": "Your new password must be at least 8 characters.",
-
   "auth_password_changed_successfully": "Password Changed Successfully",
-
   "auth_password_changed_successfully_description": "Your password has been updated successfully. You can now sign in using your new password and continue your journey with AICA.",
   "auth_delete_account_title": "Delete Account",
   "auth_delete_account_description": "Deleting your account is permanent. You will lose access to your saved work.",
   "auth_delete_account_button": "Delete Account",
-
   "auth_delete_password_label": "Password",
   "auth_delete_password_placeholder": "Enter your password",
   "auth_delete_password_required": "Password is required",
   "auth_delete_account_success_title": "Account Deleted",
   "auth_delete_account_success_description": "Your account has been deleted.",
-
   "auth_delete_account_feedback_label": "Would you mind telling us why you left?",
   "auth_delete_account_feedback_placeholder": "Your feedback helps us improve the product.",
   "auth_delete_account_feedback_hint": "Optional • We appreciate your feedback.",
   "auth_delete_account_feedback_button": "Send Feedback",
-
   "auth_delete_account_cancel": "Cancel",
-
   "auth_change_password_succeed_title": "Password Updated",
   "auth_change_password_succeed_message": "Your password has been changed successfully.",
   "auth_change_password_succeed_cta": "Back to Sign In",
-
   "pathway_assessment_title": "Career questions",
   "pathway_assessment_progress_label": "Step {current} of {total}",
   "pathway_assessment_welcome_heading": "Let's find your path",
@@ -199,14 +135,12 @@
   "pathway_assessment_step_back": "Back",
   "pathway_assessment_step_skip": "Skip this question",
   "pathway_assessment_complete": "See My Results",
-
   "pathway_recommendations_title": "Recommended Pathways",
   "pathway_recommendations_subtitle": "Based on your assessment, here are the best matches for you.",
   "pathway_recommendations_empty": "No recommendations found. Try retaking the assessment.",
   "pathway_recommendations_select_cta": "Choose This Pathway",
   "pathway_recommendations_retake": "Retake Assessment",
   "pathway_recommendations_match_title": "match",
-
   "pathway_recommendations_step": "Step {current} of {total}",
   "pathway_recommendations_domain_stage_title": "Find your world.",
   "pathway_recommendations_domain_stage_description": "These domains matched your profile. Pick the one that pulls you.",
@@ -217,18 +151,14 @@
   "pathway_recommendations_domain_stage_pathways_available": "pathways available",
   "pathway_recommendations_domain_stage_top_pathways_title": "Top pathways in this domain",
   "pathway_recommendations_domain_stage_continue": "Explore fields",
-
   "pathway_recommendations_field_stage_title": "Narrow the focus.",
   "pathway_recommendations_field_stage_description": "Fields within {domain}, ranked by how well they match you.",
-
   "pathway_recommendations_field_stage_select_hint": "Select a field above to see the breakdown.",
-
   "pathway_recommendations_field_stage_loading_details": "Loading field details…",
   "pathway_recommendations_field_stage_starting": "Starting…",
   "pathway_recommendations_field_stage_start_in": "Start in: {field}",
   "pathway_recommendations_field_stage_pick_specialization": "Pick a specialization",
   "pathway_recommendations_field_stage_auto_pick_note": "\"Start in {field}\" picks your highest-matching specialization automatically. You can always refine later.",
-
   "pathway_recommendations_specialization_stage_title": "Your exact path.",
   "pathway_recommendations_specialization_stage_description": "Specializations within {field}, scored to your profile.",
   "pathway_recommendations_specialization_stage_select_hint": "Select a specialization above to see the full breakdown.",
@@ -237,28 +167,22 @@
   "pathway_recommendations_specialization_stage_choose": "Choose {pathway}",
   "pathway_recommendations_empty_no_recommendations_title": "Your answers are saved",
   "pathway_recommendations_empty_complete_assessment_title": "Find careers that fit you",
-
   "pathway_recommendations_empty_no_recommendations_description": "Use your answers to find careers that fit your interests.",
   "pathway_recommendations_empty_complete_assessment_description": "Answer nine short questions about your interests and goals.",
-
   "pathway_recommendations_empty_generate_button": "Find my matches",
   "pathway_recommendations_empty_generating_button": "Generating...",
   "pathway_recommendations_empty_start_assessment_button": "Start the questions",
-
   "pathway_congratulations_title": "Congratulations!",
   "pathway_congratulations_message": "You've selected your learning pathway. Let's get you set up.",
   "pathway_congratulations_badge": "Great choice",
   "pathway_congratulations_celebrate_again": "Celebrate again",
   "pathway_congratulations_continue": "Continue",
-
   "pathway_congratulations_cta": "Set Up My Roadmap",
-
   "roadmap_setup_title": "Set Up Your Roadmap",
   "roadmap_setup_progress_label": "Step {current} of {total}",
   "roadmap_setup_step_next": "Next",
   "roadmap_setup_step_back": "Back",
   "roadmap_setup_complete": "View My Roadmap",
-
   "dashboard_welcome_heading": "Welcome back, {name}!",
   "dashboard_progress_section_title": "Your Progress",
   "dashboard_pathway_section_title": "Current Pathway",
@@ -268,23 +192,18 @@
   "dashboard_next_action_complete_onboarding_title": "Which careers fit you?",
   "dashboard_next_action_complete_onboarding_description": "Answer nine questions about what you enjoy and how you like to work.",
   "dashboard_next_action_complete_onboarding_cta": "Start the questions",
-
   "dashboard_next_action_review_recommendations_title": "Explore your matches",
   "dashboard_next_action_review_recommendations_description": "See how your answers relate to different careers. Save the ones you want to compare.",
   "dashboard_next_action_review_recommendations_cta": "See my matches",
-
   "dashboard_next_action_complete_roadmap_setup_title": "Set up your roadmap preferences",
   "dashboard_next_action_complete_roadmap_setup_description": "Choose your starting level, weekly time, constraints, and roadmap style before generating a plan.",
   "dashboard_next_action_complete_roadmap_setup_cta": "Set up roadmap",
-
   "dashboard_next_action_generate_roadmap_title": "Make a plan",
   "dashboard_next_action_generate_roadmap_description": "Review your choices and create a step-by-step plan.",
   "dashboard_next_action_generate_roadmap_cta": "Review plan settings",
-
   "dashboard_next_action_continue_roadmap_title": "Review your plan",
   "dashboard_next_action_continue_roadmap_description": "Continue with the next incomplete roadmap step.",
   "dashboard_next_action_continue_roadmap_cta": "Open my plan",
-
   "dashboard_status_needs_onboarding": "Finish setup to unlock recommendations.",
   "dashboard_status_needs_recommendations": "Your profile is ready.",
   "dashboard_status_needs_roadmap_setup": "Pick a pathway.",
@@ -293,43 +212,35 @@
   "dashboard_stats_profile_assessment": "Profile assessment",
   "dashboard_stats_roadmap_generation": "Roadmap generation",
   "dashboard_stats_pathway_recommendations": "Pathway recommendations",
-
   "dashboard_stats_done": "Done",
   "dashboard_stats_pending": "Pending",
   "dashboard_insights_loading": "Dashboard insights pending...",
   "dashboard_insights_error_title": "Dashboard insights failed",
-
   "dashboard_insights_title": "Insights",
   "dashboard_insights_description": "Compact signals that explain your current progress.",
-
   "dashboard_insights_direction_status": "Direction status",
   "dashboard_insights_profile_ready": "Profile ready",
   "dashboard_insights_profile_needed": "Profile needed",
   "dashboard_insights_profile_ready_helper": "Recommendations can use your onboarding traits.",
   "dashboard_insights_profile_needed_helper": "Complete onboarding to unlock useful pathway matching.",
-
   "dashboard_insights_best_match": "Best match",
   "dashboard_insights_not_generated": "Not generated",
   "dashboard_insights_best_match_helper": "{score}% fit based on your current profile.",
   "dashboard_insights_generate_recommendations_helper": "Generate recommendations after onboarding.",
-
   "dashboard_insights_roadmap_progress": "Roadmap progress",
   "dashboard_insights_complete": "{progress}% complete",
   "dashboard_insights_no_roadmap": "No roadmap yet",
   "dashboard_insights_steps_completed": "{completed} of {total} steps completed.",
   "dashboard_insights_setup_ready": "Setup is ready. Generate a roadmap next.",
   "dashboard_insights_setup_needed": "Roadmap setup is needed before generation.",
-
   "explore_title": "Explore careers",
   "explore_search_placeholder": "Search by career name",
   "explore_filter_label": "Filter by",
   "explore_empty_results": "No results found for \"{query}\".",
   "explore_results_count": "{count, plural, one {# result} other {# results}}",
-
   "recommendations_title": "Recommendations",
   "recommendations_subtitle": "Curated for you based on your goals and progress.",
   "recommendations_empty": "Check back soon — we're working on personalized picks.",
-
   "pathway_detail_enroll_cta": "Enroll in Pathway",
   "pathway_detail_enrolled_label": "Enrolled",
   "pathway_detail_save_cta": "Save Pathway",
@@ -339,32 +250,25 @@
   "pathway_detail_modules_label": "{count, plural, one {# Module} other {# Modules}}",
   "pathway_detail_about_section": "About This Pathway",
   "pathway_detail_curriculum_section": "Curriculum",
-
   "advisor_title": "Advisor",
-  "advisor_chat_placeholder": "Ask your advisor anything...",
+  "advisor_chat_placeholder": "Ask about a career or your next step",
   "advisor_chat_send": "Send",
   "advisor_empty_state": "Your advisor is here to help. Ask a question to get started.",
-
   "advisor_new_chat": "New chat",
   "advisor_close_chat": "Close chat",
-  "advisor_conversations": "Conversations",
+  "advisor_conversations": "Open a conversation",
   "advisor_no_conversations_yet": "No conversations yet",
-
   "advisor_delete_conversation_title": "Delete conversation?",
   "advisor_delete_conversation_description": "This conversation and all its messages will be permanently removed.",
-
   "advisor_ask_anything_placeholder": "Ask your advisor anything…",
   "advisor_shift_enter_hint": "Shift + Enter for new line",
   "advisor_mobile_nav": "Chat",
-  "advisor_mode_focused_label": "Focused",
+  "advisor_mode_focused_label": "Short answer",
   "advisor_mode_focused_tooltip": "Direct answers only — no suggestions, web search when needed",
-
-  "advisor_mode_guided_label": "Guided",
+  "advisor_mode_guided_label": "Detailed advice",
   "advisor_mode_guided_tooltip": "Full guidance — actions, suggestions, and web search",
-
-  "advisor_mode_deep_label": "Deep",
+  "advisor_mode_deep_label": "Practical steps",
   "advisor_mode_deep_tooltip": "Action-oriented — concrete next steps, no follow-up questions",
-
   "roadmap_title": "My Roadmap",
   "roadmap_empty_state_heading": "Your roadmap is empty.",
   "roadmap_empty_state_cta": "Complete the assessment to build your roadmap.",
@@ -384,7 +288,6 @@
   "roadmap_preview_completed_foundation": "Completed foundation",
   "roadmap_preview_in_progress": "Currently in progress",
   "roadmap_preview_upcoming_milestone": "Upcoming milestone",
-
   "roadmap_preview_step": "Step {step}",
   "roadmap_progress_title": "Roadmap progress",
   "roadmap_steps_chart_description": "Roadmap Steps",
@@ -392,19 +295,15 @@
   "roadmap_no_roadmap_yet_title": "No roadmap yet",
   "roadmap_no_roadmap_yet_description": "Set up a roadmap to turn recommendations into a clear plan with measurable steps.",
   "roadmap_generate_roadmap": "Generate roadmap",
-
   "roadmap_progress_excellent": "Excellent",
   "roadmap_progress_good": "Good",
   "roadmap_progress_growing": "Growing",
   "roadmap_progress_getting_started": "Getting started",
-
   "roadmap_difficulty_easy": "Easy",
   "roadmap_difficulty_medium": "Medium",
   "roadmap_difficulty_hard": "Hard",
-
   "settings_title": "Settings",
   "settings_section_profile": "Profile",
-
   "settings_section_account": "Account",
   "settings_section_language": "Language",
   "settings_section_notifications": "Notifications",
@@ -421,7 +320,6 @@
   "settings_section_appearance": "Appearance",
   "settings_section_about": "About",
   "settings_section_sign_out": "Log Out",
-
   "profile_name_label": "Name",
   "profile_name_placeholder": "Enter your name",
   "profile_readiness_title": "Readiness",
@@ -431,7 +329,6 @@
   "account_username_placeholder": "Username",
   "account_email_label": "Email Address",
   "account_email_placeholder": "name@example.com",
-
   "account_danger_zone_title": "Danger Zone",
   "account_danger_zone_description": "Permanently remove your AICA account and all guidance data associated with it.",
   "account_delete_item_1": "Your assessment responses and guidance profile",
@@ -452,14 +349,12 @@
   "delete_account_alternative": "If your interests, goals, or career direction have changed, you can retake your assessment and generate updated recommendations instead of deleting your account.",
   "keep_account": "Keep Account",
   "continue_to_deletion": "Continue to Deletion",
-
   "security_panel_description": "Manage your account security and login preferences.",
   "security_login_alerts_title": "Login Alerts",
   "security_login_alerts_description": "Receive a notification when a new login is detected.",
   "security_two_factor_title": "Two-Factor Authentication",
   "security_two_factor_description": "Add another layer of protection to your account.",
   "change_password": "Change Password",
-
   "notifications_panel_description": "Choose which updates and reminders you want to receive.",
   "notifications_email_updates_title": "Email Updates",
   "notifications_email_updates_description": "Receive account and product emails.",
@@ -469,7 +364,6 @@
   "notifications_recommendation_updates_description": "Be notified when new recommendations are generated.",
   "notifications_product_news_title": "Product News",
   "notifications_product_news_description": "Receive news about new features and product launches.",
-
   "language_panel_description": "Choose your preferred language and region.",
   "app_language": "App Language",
   "region": "Region",
@@ -478,12 +372,10 @@
   "country_united_states": "United States",
   "country_united_kingdom": "United Kingdom",
   "country_other": "Other",
-
   "appearance_panel_description": "Choose how AICA looks on your device.",
   "theme_dark": "Dark",
   "theme_light": "Light",
   "theme_system": "System",
-
   "about_title": "About AICA",
   "about_description": "Learn more about the platform and legal information.",
   "app_name": "AICA",
@@ -493,7 +385,6 @@
   "terms_of_service": "Terms of Service",
   "privacy_policy": "Privacy Policy",
   "version": "Version",
-
   "pathway_card_taxonomy_label": "Taxonomy",
   "pathway_card_key_skills_label": "Key skills",
   "pathway_card_license_label": "License",
@@ -513,7 +404,6 @@
   "explore_no_results": "No pathways found.",
   "explore_load_more": "Load More",
   "explore_loading_more": "Loading...",
-
   "compare_intro": "Compare two paths before you commit to a plan.",
   "compare_more": "Save another pathway to compare it with this one.",
   "compare_title": "Compare pathways",
@@ -538,7 +428,6 @@
   "saved_pathways_explore_cta": "Explore careers",
   "saved_pathways_remove": "Remove",
   "saved_pathways_enroll_cta": "Enroll",
-
   "error_not_found_title": "Page Not Found",
   "error_not_found_message": "The page you're looking for doesn't exist.",
   "error_not_found_cta": "Go Home",
@@ -546,12 +435,10 @@
   "error_page_message": "An unexpected error occurred.",
   "error_page_retry": "Try Again",
   "error_page_go_home": "Go Home",
-
   "pathway_assessment_welcome_title": "Find a study or career path that fits you",
   "pathway_assessment_welcome_description": "Answer 9 short questions about your strengths, interests, and goals. AICA will turn your answers into clear pathway matches, honest explanations, and a personalized next-step roadmap.",
   "pathway_assessment_welcome_helper": "There are no right or wrong answers. Choose what feels genuinely true to you right now.",
   "pathway_assessment_welcome_cta": "Begin assessment",
-
   "pathway_assessment_strengths_title": "When you are working well, what is happening?",
   "pathway_assessment_strengths_helper": "Choose up to 3 — what actually feels natural, not what sounds impressive.",
   "pathway_assessment_strength_problem_solving_label": "Problem solving",
@@ -570,7 +457,6 @@
   "pathway_assessment_strength_fast_learning_description": "You get up to speed fast and hit your stride in unfamiliar territory.",
   "pathway_assessment_strength_organized_label": "Focus and structure",
   "pathway_assessment_strength_organized_description": "You plan before you act and stay consistent until the job is done.",
-
   "pathway_assessment_passions_title": "What genuinely pulls your attention?",
   "pathway_assessment_passions_helper": "Choose up to 3 — what you actually spend time on, not what you think you should care about.",
   "pathway_assessment_passion_tech_label": "Tech and digital",
@@ -591,7 +477,6 @@
   "pathway_assessment_passion_building_description": "There is something satisfying about creating or assembling something real and useful.",
   "pathway_assessment_passion_ideas_label": "Ideas and innovation",
   "pathway_assessment_passion_ideas_description": "New concepts, future possibilities, and unconventional thinking light you up.",
-
   "pathway_assessment_subjects_title": "Which subject could you explain most confidently to someone else?",
   "pathway_assessment_subjects_helper": "Not your favorite — the one where you actually understand it well enough to teach it.",
   "pathway_assessment_subject_math_label": "Math and numbers",
@@ -604,7 +489,6 @@
   "pathway_assessment_subject_arts_description": "You express and process ideas through visual, musical, or creative work.",
   "pathway_assessment_subject_social_label": "People and society",
   "pathway_assessment_subject_social_description": "You understand human behavior, culture, history, and how societies work.",
-
   "pathway_assessment_learning_preference_title": "How do you actually learn something new?",
   "pathway_assessment_learning_preference_helper": "Think about the last skill you picked up — not how you think you should learn. Up to 3.",
   "pathway_assessment_learning_pref_practice_label": "Hands-on practice",
@@ -617,7 +501,6 @@
   "pathway_assessment_learning_pref_watching_description": "Watching someone work through a problem or demonstrate a technique clicks fastest.",
   "pathway_assessment_learning_pref_teaching_label": "Teaching and explaining",
   "pathway_assessment_learning_pref_teaching_description": "You don't fully understand something until you've explained it to someone else.",
-
   "pathway_assessment_work_style_title": "On a productive day at work, what are you doing?",
   "pathway_assessment_work_style_helper": "Choose 1 or 2 — the work modes that feel most like you, not just what you are capable of.",
   "pathway_assessment_workstyle_analyze_label": "Analyzing information",
@@ -630,7 +513,6 @@
   "pathway_assessment_workstyle_create_description": "Open-ended problem-solving, invention, and bringing something new into existence.",
   "pathway_assessment_workstyle_routine_label": "Structured execution",
   "pathway_assessment_workstyle_routine_description": "You are most effective when the expectations are clear and the process is consistent.",
-
   "pathway_assessment_environment_title": "Where would you do your best work?",
   "pathway_assessment_environment_helper": "Think about the environment where you actually perform well, not where you wish you could work.",
   "pathway_assessment_env_office_label": "Office with a team",
@@ -643,7 +525,6 @@
   "pathway_assessment_env_lab_description": "A focused, specialized space for technical, scientific, or creative practice.",
   "pathway_assessment_env_mixed_label": "Varied environments",
   "pathway_assessment_env_mixed_description": "No single setting defines you — you do your best work when the context shifts.",
-
   "pathway_assessment_collaboration_title": "How do you prefer to work with other people?",
   "pathway_assessment_collaboration_helper": "This is about interaction density — not location. A remote worker can be in calls all day or alone all day.",
   "pathway_assessment_collab_solo_label": "Mostly independent",
@@ -656,7 +537,6 @@
   "pathway_assessment_collab_client_facing_description": "Regular interaction with the people you are directly serving or advising.",
   "pathway_assessment_collab_community_label": "Community or public-facing",
   "pathway_assessment_collab_community_description": "Your work connects with a broader audience, group, or public in a meaningful way.",
-
   "pathway_assessment_impact_title": "What would feel missing if your work did not include it?",
   "pathway_assessment_impact_helper": "Choose 1 or 2 — the things that would make the work feel hollow without them.",
   "pathway_assessment_impact_create_label": "Create useful things",
@@ -669,7 +549,6 @@
   "pathway_assessment_impact_systems_description": "You want to keep critical infrastructure, processes, or operations running well.",
   "pathway_assessment_impact_express_label": "Express and inspire",
   "pathway_assessment_impact_express_description": "Imagination, design, and creative expression belong at the center of your work.",
-
   "pathway_assessment_goals_title": "What would make your career feel like a success?",
   "pathway_assessment_goals_helper": "Only one — the outcome that, if it were missing, would make everything else feel incomplete.",
   "pathway_assessment_goal_impact_label": "Make a difference",
@@ -682,28 +561,22 @@
   "pathway_assessment_goal_growth_description": "You're not satisfied staying at the same level — growth is a requirement, not a bonus.",
   "pathway_assessment_goal_variety_label": "Challenge and variety",
   "pathway_assessment_goal_variety_description": "Repetition slows you down — you need work that evolves and keeps you sharp.",
-
   "pathway_assessment_finish_title": "Your profile is ready",
   "pathway_assessment_finish_description": "AICA can now match your profile to ranked pathways, explain each match clearly, and build a personalized roadmap for where you want to go.",
   "pathway_assessment_finish_helper": "Submit your profile to see your recommendations.",
   "pathway_assessment_finish_cta": "See my matches",
-
   "pathway_assessment_navigation_edit_answers": "Edit answers",
   "pathway_assessment_navigation_go_back": "Go back",
   "pathway_assessment_navigation_saving": "Saving...",
   "pathway_assessment_navigation_lets_begin": "Let’s begin",
   "pathway_assessment_navigation_see_my_matches": "See my matches",
   "pathway_assessment_navigation_keep_going": "Keep going",
-
   "pathway_profile_title": "Pathway Profile",
   "pathway_profile_description": "Strengths, interests, goals, and work preferences.",
-
   "restart_pathway_profile_title": "Restart Pathway Profile?",
   "restart_pathway_profile_description": "This will regenerate your recommendations!",
-
   "roadmap_setup_welcome_title": "Let's set up your first action plan",
   "roadmap_setup_welcome_helper": "This will shape your next realistic roadmap window, not your full career timeline.",
-
   "roadmap_setup_current_stage_title": "Where are you starting from?",
   "roadmap_setup_current_stage_high_school_label": "In school",
   "roadmap_setup_current_stage_high_school_description": "You are still in school and need a realistic starting direction.",
@@ -715,7 +588,6 @@
   "roadmap_setup_current_stage_self_learning_description": "You are learning on your own and need structure, focus, and proof of progress.",
   "roadmap_setup_current_stage_working_label": "Working now",
   "roadmap_setup_current_stage_working_description": "You are already working and want to grow, switch, or reposition carefully.",
-
   "roadmap_setup_weekly_time_title": "How much focused time can you realistically give each week?",
   "roadmap_setup_weekly_time_low_label": "2–4 hours / week",
   "roadmap_setup_weekly_time_low_description": "Light pace for small consistent progress each week.",
@@ -725,7 +597,6 @@
   "roadmap_setup_weekly_time_high_description": "Focused effort with faster visible progress.",
   "roadmap_setup_weekly_time_intense_label": "13+ hours / week",
   "roadmap_setup_weekly_time_intense_description": "An accelerated pace that needs strong weekly consistency.",
-
   "roadmap_setup_timeline_title": "How far should this roadmap plan ahead?",
   "roadmap_setup_timeline_helper": "For tech paths like frontend or backend development, 6–12 months can be your complete roadmap. For longer careers like civil engineering or medicine, the same window is your first major action phase — not your full timeline.",
   "roadmap_setup_timeline_sprint_label": "4–8 weeks",
@@ -736,7 +607,6 @@
   "roadmap_setup_timeline_medium_description": "Half-year plan — a complete roadmap for most tech and creative paths.",
   "roadmap_setup_timeline_long_label": "12 months",
   "roadmap_setup_timeline_long_description": "Full-year commitment — complete for self-contained paths, first major phase for complex careers.",
-
   "roadmap_setup_constraints_title": "What could make progress harder?",
   "roadmap_setup_constraints_low_budget_label": "Low budget",
   "roadmap_setup_constraints_low_budget_description": "Prefer free or low-cost learning resources.",
@@ -748,7 +618,6 @@
   "roadmap_setup_constraints_beginner_description": "Need beginner-friendly steps and explanations.",
   "roadmap_setup_constraints_inconsistent_schedule_label": "Schedule changes often",
   "roadmap_setup_constraints_inconsistent_schedule_description": "Need a roadmap that can survive busy or unpredictable weeks.",
-
   "roadmap_setup_roadmap_style_title": "What kind of plan fits you best?",
   "roadmap_setup_roadmap_style_fast_track_label": "Fast practical progress",
   "roadmap_setup_roadmap_style_fast_track_description": "Jump into projects early — learn by building, not by waiting to feel ready.",
@@ -756,17 +625,14 @@
   "roadmap_setup_roadmap_style_balanced_description": "Mix fundamentals and practical work in a steady, sustainable way.",
   "roadmap_setup_roadmap_style_deep_label": "Strong foundations",
   "roadmap_setup_roadmap_style_deep_description": "Go deeper on core understanding before pushing hard on speed.",
-
   "roadmap_setup_finish_title": "Your roadmap setup is ready",
   "roadmap_setup_finish_description": "Submit to save your setup and continue.",
-
   "roadmap_navigation_maybe_later": "Maybe later",
   "roadmap_navigation_review_answers": "Review answers",
   "roadmap_navigation_go_back": "Go back",
   "roadmap_navigation_lets_build_it": "Let’s build it",
   "roadmap_navigation_submit_answers": "Submit answers",
   "roadmap_navigation_keep_going": "Keep going",
-
   "roadmap_setup_description": "Starting point, weekly time, constraints, and plan style.",
   "update_roadmap_setup_title": "Update Roadmap Setup?",
   "update_roadmap_setup_description": "You may need to regenerate your roadmap to use your updated preferences.",
@@ -793,5 +659,14 @@
   "plan_reset": "Reset step",
   "plan_done": "Mark complete",
   "plan_before": "Before you start",
-  "plan_evidence": "What to finish"
+  "plan_evidence": "What to finish",
+  "chat_copy": "Copy message",
+  "chat_stop": "Stop reply",
+  "chat_next": "Next steps",
+  "chat_mode": "Reply style",
+  "chat_sources": "Sources",
+  "chat_search": "Searching for",
+  "chat_retry": "Retry last question",
+  "chat_empty": "Choose a conversation to read it here.",
+  "chat_error": "This reply could not be completed. Try again."
 }

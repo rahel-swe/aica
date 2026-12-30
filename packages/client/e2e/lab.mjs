@@ -39,6 +39,19 @@ const fit = async () =>
 let loggedIn = false;
 let aiEnabled = false;
 let existingPlan = null;
+let hasConversations = false;
+const chat = {
+  _id: 'past',
+  title: 'First steps',
+  updatedAt: '2026-01-02T12:00:00.000Z',
+};
+const chatMessage = {
+  actions: [],
+  followUps: [],
+  cautions: [],
+  contextUsed: [],
+  createdAt: chat.updatedAt,
+};
 let triedReplacement = false;
 const match = {
   id: 'm1',
@@ -92,6 +105,7 @@ await page.route('**/api/**', async (route) => {
     json.data = {
       aiEnabled,
       hasRoadmap: !!existingPlan,
+      hasConversations,
       assessments: { pathwayAssessmentCompleted: true },
     };
   if (path.endsWith('/pathway-assessment/submit')) {
@@ -120,6 +134,49 @@ await page.route('**/api/**', async (route) => {
       existingPlan = { ...existingPlan, title: 'Revised plan' };
       json.data = existingPlan;
     }
+  }
+  if (path.endsWith('/advisor/conversations'))
+    json.data = hasConversations ? [chat] : [];
+  if (path.endsWith('/advisor/conversations/past'))
+    json.data = {
+      ...chat,
+      messages: [
+        {
+          ...chatMessage,
+          id: 'question',
+          role: 'user',
+          content: 'What should I try?',
+        },
+        {
+          ...chatMessage,
+          id: 'reply',
+          role: 'assistant',
+          content: 'Interview two commuters.',
+          followUps: ['What next?'],
+        },
+      ],
+    };
+  if (path.endsWith('/advisor/chat')) {
+    const payload = request.postDataJSON();
+    assert.equal(payload.conversationId, 'past');
+    assert.equal(payload.responseMode, 'deep');
+    assert.equal(payload.message, 'What next?');
+    const events = [
+      {
+        type: 'start',
+        conversationId: 'past',
+        questionId: 'new-question',
+        messageId: 'new-reply',
+      },
+      { type: 'delta', content: 'Compare what they said.' },
+      { type: 'done' },
+    ];
+    return route.fulfill({
+      status,
+      headers,
+      contentType: 'text/event-stream',
+      body: events.map((e) => 'data: ' + JSON.stringify(e) + '\n\n').join(''),
+    });
   }
   await route.fulfill({ status, headers, json });
 });
@@ -279,6 +336,41 @@ try {
   assert(!writes.includes('/api/roadmaps/saved'));
   console.log(
     'PASS local matches, read-only generation controls, setup validation and safe plan replacement'
+  );
+  aiEnabled = false;
+  hasConversations = true;
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/app/advisor');
+  const picker = page.getByRole('combobox', { name: 'Open a conversation' });
+  await picker.selectOption('past');
+  await page.getByText('Interview two commuters.').waitFor();
+  await page.getByText(/New chats are turned off/).waitFor();
+  assert.equal(await page.locator('textarea').count(), 0);
+  for (const action of ['New chat', 'Retry last question', 'What next?'])
+    assert.equal(await button(action).count(), 0);
+  assert.equal(await button('Copy message').count(), 2);
+  await fit();
+  await screenshot('chat-history');
+  await button('Delete').click();
+  await button('Cancel').click();
+  assert(!writes.some((path) => path.includes('advisor')));
+  aiEnabled = true;
+  await page.reload();
+  await picker.selectOption('past');
+  await page
+    .getByRole('combobox', { name: 'Reply style' })
+    .selectOption('deep');
+  await button('What next?').click();
+  await page.getByText('Compare what they said.').waitFor();
+  assert.equal(await button('Retry last question').count(), 1);
+  assert.equal(writes.filter((path) => path.includes('advisor')).length, 1);
+  await fit();
+  await screenshot('chat-enabled');
+  await button('New chat').click();
+  await page.locator('textarea').fill('Hello');
+  assert.equal(await page.getByText('Compare what they said.').count(), 0);
+  console.log(
+    'PASS saved conversations, disabled chat actions, deletion cancellation, streamed answer and fresh chat'
   );
   assert.deepEqual(errors, []);
 } finally {

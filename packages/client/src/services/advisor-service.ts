@@ -1,3 +1,4 @@
+import { m } from '@/paraglide/messages';
 import apiClient, { API_BASE_URL } from '@/lib/api-client';
 import type {
   AdvisorChatRequest,
@@ -30,7 +31,9 @@ export function streamAdvisorChat(
     .then(async (res) => {
       requestSignal.throwIfAborted();
       if (!res.ok || !res.body) {
-        handlers.onError('Could not connect to the advisor. Please try again.');
+        handlers.onError(
+          res.status === 503 ? m.chat_unavailable() : m.chat_error()
+        );
 
         return;
       }
@@ -40,7 +43,7 @@ export function streamAdvisorChat(
     .catch(() => {
       if (signal.aborted) return;
 
-      handlers.onError('Connection lost. Your context is saved — try again.');
+      handlers.onError(m.chat_error());
     });
 }
 

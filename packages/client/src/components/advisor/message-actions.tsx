@@ -1,45 +1,34 @@
-import { formatAdvisorMessage } from '@/lib/format-advisor-message';
-import type { AdvisorChatMessage } from '@contracts/shared/types/advisor-types';
-import { PencilLine } from 'lucide-react';
+import { RefreshCcw } from 'lucide-react';
 import CopyTextButton from '../copy-text-button';
 import { Button } from '../ui/button';
-import { cn } from '@/lib/utils';
-import RetryMessageButton from './retry-message-button';
+import { m } from '@/paraglide/messages';
+import { getLocale } from '@/paraglide/runtime';
+import type { AdvisorStoreMessage } from '@/stores/advisor-store';
 
-const MessageActions = ({ message }: { message: AdvisorChatMessage }) => {
-  const isUserMessage = message.role === 'user';
-  const canRetry =
-    isUserMessage && message.id && !message.id.startsWith('temp-');
-
-  const creationDate = new Date(message.createdAt);
-
+export default function MessageActions({
+  message,
+  onRetry,
+}: {
+  message: AdvisorStoreMessage;
+  onRetry?: () => void;
+}) {
+  const text = message.actions.length
+    ? [
+        message.content,
+        m.chat_next(),
+        ...message.actions.map((a) => '- ' + a),
+      ].join('\n')
+    : message.content;
   return (
-    <div
-      className={cn(
-        'flex items-center gap-2',
-        isUserMessage && 'flex-row-reverse me-2'
+    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+      <time>{new Date(message.createdAt).toLocaleDateString(getLocale())}</time>
+      <CopyTextButton text={text} />
+      {onRetry && (
+        <Button variant="ghost" className="text-xs" onClick={onRetry}>
+          <RefreshCcw />
+          {m.chat_retry()}
+        </Button>
       )}
-    >
-      <div className="flex items-center">
-        {canRetry && <RetryMessageButton message={message} />}
-
-        {isUserMessage && (
-          <Button
-            size="icon-xs"
-            variant={'ghost'}
-            className="py-0 rounded-sm text-muted-foreground"
-          >
-            <PencilLine />
-          </Button>
-        )}
-
-        <CopyTextButton text={formatAdvisorMessage(message)} />
-      </div>
-      <span className="text-[0.65rem] text-muted-foreground">
-        {creationDate.toDateString()}
-      </span>
     </div>
   );
-};
-
-export default MessageActions;
+}
