@@ -2,7 +2,7 @@ import { m } from '@/paraglide/messages';
 import { ExternalLink, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { SearchResult } from '@contracts/shared/types/advisor-types';
-import SpinnerBars from '../shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 
 // ─── Single resource card ──────────────────────────────────────────────────────
 
@@ -75,11 +75,7 @@ export function SearchingIndicator({ query }: SearchingIndicatorProps) {
       <span className="relative">
         {m.chat_search()}{' '}
         <span className="font-sans text-foreground">"{query}"</span>
-        <SpinnerBars
-          className="absolute gap-0.5 top-3 -inset-e-4 h-0"
-          barClassName="w-0.5"
-          heights={['1px', '10px', '1px']}
-        />
+        <Loading />
       </span>
     </div>
   );

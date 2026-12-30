@@ -16,11 +16,11 @@ import {
 } from '@/queries/roadmap-query';
 import { usePathwayDetailQuery } from '@/queries/pathway-query';
 import ErrorState from '@/components/error-state';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 
 export default function PlanSetup() {
   const profile = useProfileStatusQuery();
-  if (profile.isPending) return <SpinnerBars />;
+  if (profile.isPending) return <Loading />;
   if (profile.isError) return <ErrorState onRetry={profile.refetch} />;
   if (!profile.data.data.aiEnabled)
     return <Navigate to="/app/roadmap" replace />;
@@ -37,7 +37,7 @@ function PlanChoices() {
     saved?.pickedPathwaySlug ||
     roadmap.data?.data?.pathwaySlug;
   const path = usePathwayDetailQuery(slug);
-  if (setup.isPending || roadmap.isPending) return <SpinnerBars />;
+  if (setup.isPending || roadmap.isPending) return <Loading />;
   if (setup.isError || roadmap.isError)
     return (
       <ErrorState
@@ -49,7 +49,7 @@ function PlanChoices() {
     );
   if (!slug || path.isError)
     return <Navigate to="/pathway-recommendations" replace />;
-  if (!path.data?.data) return <SpinnerBars />;
+  if (!path.data?.data) return <Loading />;
   return (
     <PlanForm
       key={slug}

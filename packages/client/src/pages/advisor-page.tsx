@@ -7,7 +7,7 @@ import { AdvisorInput } from '@/components/advisor/advisor-input';
 import ActionDialog from '@/components/action-dialog';
 import ErrorState from '@/components/error-state';
 import { Button } from '@/components/ui/button';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import { useAdvisorStream } from '@/hooks/use-advisor-stream';
 import { useProfileStatusQuery } from '@/queries/profile-query';
 import {
@@ -30,7 +30,7 @@ export default function AdvisorPage() {
     useAdvisorStore();
   useEffect(() => () => abort(), [abort]);
 
-  if (profile.isPending || history.isPending) return <SpinnerBars />;
+  if (profile.isPending || history.isPending) return <Loading />;
   if (profile.isError || history.isError)
     return (
       <ErrorState

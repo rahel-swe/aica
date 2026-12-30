@@ -8,7 +8,7 @@ import type {
 import ErrorState from '@/components/error-state';
 import ActionDialog from '@/components/action-dialog';
 import { Button } from '@/components/ui/button';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import {
   useRoadmapDeleteMutation,
   useRoadmapQuery,
@@ -20,7 +20,7 @@ import { m } from '@/paraglide/messages';
 export default function RoadmapPage() {
   const query = useRoadmapQuery();
   const profile = useProfileStatusQuery();
-  if (profile.isPending || query.isPending) return <SpinnerBars />;
+  if (profile.isPending || query.isPending) return <Loading />;
   if (profile.isError || query.isError)
     return (
       <ErrorState

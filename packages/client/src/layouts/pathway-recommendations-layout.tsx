@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import ErrorState from '@/components/error-state';
 import RecommendationExplanationPanel from '@/components/recommendations/recommendation-explanation-panel';
 import RecommendationsEmptyState from '@/components/recommendations/recommendations-empty-state';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import { useProfileStatusQuery } from '@/queries/profile-query';
 import { useRecommendationQuery } from '@/queries/recommendation-query';
 import { formatSlug } from '@/lib/slug-formatter';
@@ -16,7 +16,7 @@ export default function PathwayRecommendationsLayout() {
   const matches = useRecommendationQuery();
   const [params, setParams] = useSearchParams();
   const [limit, setLimit] = useState(5);
-  if (profile.isPending || matches.isPending) return <SpinnerBars />;
+  if (profile.isPending || matches.isPending) return <Loading />;
   if (!profile.data?.data || !matches.data?.data)
     return (
       <ErrorState

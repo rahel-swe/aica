@@ -14,7 +14,7 @@ import AuthLayout from '@/layouts/auth-layout';
 import RootLayout from '@/layouts/root-layout';
 import PathwayAssessmentStepsPage from './pages/pathway-assessment-steps-page';
 import PathwayRecommendedPathwaysLayout from './layouts/pathway-recommendations-layout.tsx';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import RoadmapSetupAssesmentStepsPage from './pages/roadmap-setup-assessment-steps-page.tsx';
 import RouterProtector from './router-protector.tsx';
 import ChangePasswordPage from './pages/auth/change-password-page.tsx';
@@ -130,7 +130,7 @@ const router = createBrowserRouter([
           {
             path: 'advisor',
             element: (
-              <Suspense fallback={<SpinnerBars />}>
+              <Suspense fallback={<Loading />}>
                 <AdvisorPage />
               </Suspense>
             ),

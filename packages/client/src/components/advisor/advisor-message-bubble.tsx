@@ -9,7 +9,7 @@ import type {
   SearchResult,
 } from '@contracts/shared/types/advisor-types';
 import { Streamdown } from 'streamdown';
-import SpinnerBars from '../shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import MessageActions from './message-actions';
 
 type MessageBubbleProps = {
@@ -136,11 +136,7 @@ export function StreamingBubble({
         {content ? (
           <MessageContent content={content} />
         ) : !searchingQuery ? (
-          <SpinnerBars
-            className="gap-1 h-3 text-muted-foreground"
-            barClassName="w-1"
-            heights={['2px', '13px', '2px']}
-          />
+          <Loading />
         ) : null}
       </div>
 

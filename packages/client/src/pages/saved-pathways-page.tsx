@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Bookmark, Plus } from 'lucide-react';
 import PathwayListCard from '@/components/cards/pathway-list-card';
 import PathwayComparison from '@/components/pathway-comparison';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import { Button } from '@/components/ui/button';
 import { m } from '@/paraglide/messages';
 import { useSavedPathwaysQuery } from '@/queries/saved-resource-query';
@@ -32,7 +32,7 @@ export default function SavedPathwaysPage() {
             {m.saved_pathways_explore_cta()}
           </Link>
         </div>
-        {query.isPending && <SpinnerBars />}
+        {query.isPending && <Loading />}
         {query.isSuccess && !choices.length && (
           <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed px-4 py-16 text-center">
             <Bookmark className="size-10" aria-hidden />

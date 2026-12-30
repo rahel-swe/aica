@@ -2,7 +2,7 @@ import SaveCareerButton from '@/components/save-career-button';
 import { useSavedIds } from '@/queries/saved-resource-query';
 import { Link, useParams, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import { usePathwayDetailQuery } from '@/queries/pathway-query';
 import PathwayDetailPanel from '@/components/recommendations/pathway-detail-panel';
 import ErrorState from '@/components/error-state';
@@ -32,7 +32,7 @@ export default function PathwayDetailPage() {
         )}
       </div>
       {isPending ? (
-        <SpinnerBars />
+        <Loading />
       ) : data?.data ? (
         <PathwayDetailPanel detail={data.data} />
       ) : (

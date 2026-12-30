@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import PathwayListCard from '@/components/cards/pathway-list-card';
-import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
+import Loading from '@/components/loading';
 import { Input } from '@/components/ui/input';
 
 import {
@@ -108,7 +108,7 @@ export default function ExplorePage() {
       )}
       {isPending ? (
         <div className="flex justify-center py-20">
-          <SpinnerBars />
+          <Loading />
         </div>
       ) : pathways.length === 0 ? (
         <div className="flex items-center justify-center py-20 text-muted-foreground">
