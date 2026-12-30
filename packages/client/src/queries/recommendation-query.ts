@@ -1,3 +1,4 @@
+import { dashboardQueryKey } from './dashboard-query';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   generateRecommendations,
@@ -30,6 +31,7 @@ export const useExplanationQuery = (
     queryKey: recommendationsKeys.explanation(recommendationId),
     queryFn: () => getExplanation(recommendationId),
     enabled: enabled && !!recommendationId,
+    retry: false,
     staleTime: Infinity,
     gcTime: 1000 * 60 * 30,
   });
@@ -41,6 +43,7 @@ export const useGenerateRecommendationsMutation = () => {
   return useMutation({
     mutationFn: generateRecommendations,
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: dashboardQueryKey });
       queryClient.invalidateQueries({ queryKey: recommendationsKeys.my() });
     },
   });

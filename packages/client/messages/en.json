@@ -235,15 +235,15 @@
   "pathway_recommendations_specialization_stage_loading_details": "Loading specialization details…",
   "pathway_recommendations_specialization_stage_locking": "Locking in your path…",
   "pathway_recommendations_specialization_stage_choose": "Choose {pathway}",
-  "pathway_recommendations_empty_no_recommendations_title": "No recommendations generated yet.",
-  "pathway_recommendations_empty_complete_assessment_title": "Complete your pathway assessment first.",
+  "pathway_recommendations_empty_no_recommendations_title": "Your answers are saved",
+  "pathway_recommendations_empty_complete_assessment_title": "Find careers that fit you",
 
-  "pathway_recommendations_empty_no_recommendations_description": "Generate personalized recommendations based on your assessment results.",
-  "pathway_recommendations_empty_complete_assessment_description": "Complete your assessment to unlock personalized recommendations.",
+  "pathway_recommendations_empty_no_recommendations_description": "Use your answers to find careers that fit your interests.",
+  "pathway_recommendations_empty_complete_assessment_description": "Answer nine short questions about your interests and goals.",
 
-  "pathway_recommendations_empty_generate_button": "Generate Recommendations",
+  "pathway_recommendations_empty_generate_button": "Find my matches",
   "pathway_recommendations_empty_generating_button": "Generating...",
-  "pathway_recommendations_empty_start_assessment_button": "Start Assessment",
+  "pathway_recommendations_empty_start_assessment_button": "Start the questions",
 
   "pathway_congratulations_title": "Congratulations!",
   "pathway_congratulations_message": "You've selected your learning pathway. Let's get you set up.",
@@ -277,7 +277,7 @@
   "dashboard_next_action_complete_roadmap_setup_description": "Choose your starting level, weekly time, constraints, and roadmap style before generating a plan.",
   "dashboard_next_action_complete_roadmap_setup_cta": "Set up roadmap",
 
-  "dashboard_next_action_generate_roadmap_title": "Your plan is ready to create",
+  "dashboard_next_action_generate_roadmap_title": "Make a plan",
   "dashboard_next_action_generate_roadmap_description": "Review your choices and create a step-by-step plan.",
   "dashboard_next_action_generate_roadmap_cta": "Review plan settings",
 
@@ -769,5 +769,25 @@
 
   "roadmap_setup_description": "Starting point, weekly time, constraints, and plan style.",
   "update_roadmap_setup_title": "Update Roadmap Setup?",
-  "update_roadmap_setup_description": "You may need to regenerate your roadmap to use your updated preferences."
+  "update_roadmap_setup_description": "You may need to regenerate your roadmap to use your updated preferences.",
+  "match_intro": "These careers are ordered by how closely they fit your answers. Open a career to learn more or save it for later.",
+  "match_all_areas": "All areas",
+  "match_all_fields": "All fields",
+  "match_learn": "View career",
+  "match_why": "Why this match?",
+  "match_explain": "Explain my match",
+  "match_explaining": "Writing an explanation…",
+  "match_influence": "Your strongest answers for this career",
+  "plan_unavailable": "Creating a new plan is turned off here. You can still explore careers and save your choices.",
+  "chat_unavailable": "New chats are turned off here. You can still read your saved conversations.",
+  "plan_choose": "Choose a career first",
+  "plan_choose_help": "Open your matches and choose the career you want to plan for.",
+  "plan_build": "Create my plan",
+  "plan_edit": "Edit plan",
+  "plan_replace": "Replace my plan",
+  "plan_confirm": "Replacing this plan will reset its progress. Your current plan stays until the new one is ready.",
+  "plan_optional": "Optional · Choose up to three",
+  "plan_failure": "Your plan could not be created. Review your choices and try again.",
+  "plan_delete": "Delete plan",
+  "plan_delete_prompt": "Delete this plan and its progress? This cannot be undone."
 }

@@ -28,10 +28,6 @@ import DeleteAccountPage from './pages/auth/delete-account-page.tsx';
 import DeleteAccountSuccessPage from './pages/auth/delete-account-success-page.tsx';
 
 const AdvisorPage = lazy(() => import('@/pages/advisor-page'));
-const PathwayCongratulations = lazy(
-  () => import('./layouts/pathway-congratulations')
-);
-
 const router = createBrowserRouter([
   {
     path: '/',
@@ -89,19 +85,16 @@ const router = createBrowserRouter([
         path: 'pathway-recommendations',
         element: (
           <RouterProtector>
-            <PathwayRecommendedPathwaysLayout />
+            <AppLayout />
           </RouterProtector>
         ),
+        children: [
+          { index: true, element: <PathwayRecommendedPathwaysLayout /> },
+        ],
       },
       {
         path: 'pathway-congratulations',
-        element: (
-          <RouterProtector>
-            <Suspense fallback={<SpinnerBars />}>
-              <PathwayCongratulations />
-            </Suspense>
-          </RouterProtector>
-        ),
+        element: <Navigate to="/roadmap-setup-assessment" replace />,
       },
       {
         path: 'roadmap-setup-assessment',

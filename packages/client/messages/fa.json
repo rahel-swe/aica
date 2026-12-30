@@ -240,15 +240,15 @@
   "pathway_recommendations_specialization_stage_locking": "مسیر شما در حال ثبت است…",
 
   "pathway_recommendations_specialization_stage_choose": "{pathway} را انتخاب کنید",
-  "pathway_recommendations_empty_no_recommendations_title": "هنوز هیچ پیشنهادی ایجاد نشده است.",
-  "pathway_recommendations_empty_complete_assessment_title": "ابتدا ارزیابی مسیر خود را تکمیل کنید.",
+  "pathway_recommendations_empty_no_recommendations_title": "پاسخ‌های شما ذخیره شد",
+  "pathway_recommendations_empty_complete_assessment_title": "شغل‌های مناسب خود را بیابید",
 
-  "pathway_recommendations_empty_no_recommendations_description": "بر اساس نتایج ارزیابی خود، پیشنهادهای شخصی‌سازی‌شده ایجاد کنید.",
-  "pathway_recommendations_empty_complete_assessment_description": "برای دریافت پیشنهادهای شخصی‌سازی‌شده، ارزیابی خود را تکمیل کنید.",
+  "pathway_recommendations_empty_no_recommendations_description": "با پاسخ‌های خود شغل‌های مناسب را پیدا کنید.",
+  "pathway_recommendations_empty_complete_assessment_description": "به نُه پرسش کوتاه دربارهٔ علاقه‌ها و هدف‌ها پاسخ دهید.",
 
-  "pathway_recommendations_empty_generate_button": "ایجاد پیشنهادها",
+  "pathway_recommendations_empty_generate_button": "یافتن شغل‌های مناسب",
   "pathway_recommendations_empty_generating_button": "در حال ایجاد پیشنهادها...",
-  "pathway_recommendations_empty_start_assessment_button": "شروع ارزیابی",
+  "pathway_recommendations_empty_start_assessment_button": "شروع پرسش‌ها",
 
   "pathway_congratulations_title": "تبریک!",
   "pathway_congratulations_badge": "انتخاب عالی",
@@ -281,7 +281,7 @@
   "dashboard_next_action_complete_roadmap_setup_description": "پیش از ساختن برنامه، سطح شروع، زمان هفتگی، محدودیت‌ها و سبک نقشه راه خود را انتخاب کنید.",
   "dashboard_next_action_complete_roadmap_setup_cta": "تنظیم نقشه راه",
 
-  "dashboard_next_action_generate_roadmap_title": "برنامهٔ خود را بسازید",
+  "dashboard_next_action_generate_roadmap_title": "برنامه بسازید",
   "dashboard_next_action_generate_roadmap_description": "انتخاب‌های خود را مرور و برنامهٔ گام‌به‌گام بسازید.",
   "dashboard_next_action_generate_roadmap_cta": "مرور تنظیمات برنامه",
 
@@ -772,5 +772,25 @@
 
   "roadmap_setup_description": "نقطه شروع، زمان هفتگی، محدودیت‌ها و سبک برنامه.",
   "update_roadmap_setup_title": "تنظیمات نقشه راه به‌روزرسانی شود؟",
-  "update_roadmap_setup_description": "ممکن است لازم باشد برای اعمال ترجیحات جدید، نقشه راه خود را دوباره ایجاد کنید."
+  "update_roadmap_setup_description": "ممکن است لازم باشد برای اعمال ترجیحات جدید، نقشه راه خود را دوباره ایجاد کنید.",
+  "match_intro": "این شغل‌ها بر اساس میزان سازگاری با پاسخ‌های شما مرتب شده‌اند. یک شغل را باز کنید تا بیشتر بدانید یا آن را ذخیره کنید.",
+  "match_all_areas": "همهٔ بخش‌ها",
+  "match_all_fields": "همهٔ رشته‌ها",
+  "match_learn": "دیدن شغل",
+  "match_why": "چرا این پیشنهاد؟",
+  "match_explain": "توضیح بیشتر",
+  "match_explaining": "در حال نوشتن توضیح…",
+  "match_influence": "پاسخ‌های مرتبط با این شغل",
+  "plan_unavailable": "ساخت برنامهٔ جدید اینجا فعال نیست. می‌توانید شغل‌ها را بررسی و انتخاب‌های خود را ذخیره کنید.",
+  "chat_unavailable": "گفتگوی تازه اینجا فعال نیست. هنوز می‌توانید گفتگوهای ذخیره‌شده را بخوانید.",
+  "plan_choose": "نخست یک شغل را انتخاب کنید",
+  "plan_choose_help": "پیشنهادها را باز و شغلی را که می‌خواهید برایش برنامه بسازید انتخاب کنید.",
+  "plan_build": "ساخت برنامه",
+  "plan_edit": "ویرایش برنامه",
+  "plan_replace": "جایگزینی برنامه",
+  "plan_confirm": "با جایگزین کردن برنامه، پیشرفت آن از نو شروع می‌شود. تا آماده شدن برنامهٔ جدید، برنامهٔ فعلی باقی می‌ماند.",
+  "plan_optional": "اختیاری · حداکثر سه مورد",
+  "plan_failure": "برنامه ساخته نشد. انتخاب‌های خود را مرور کنید و دوباره تلاش کنید.",
+  "plan_delete": "حذف برنامه",
+  "plan_delete_prompt": "برنامه و پیشرفت آن حذف شود؟ این کار برگشت‌پذیر نیست."
 }

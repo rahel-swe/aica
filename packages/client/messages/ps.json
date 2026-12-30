@@ -244,15 +244,15 @@
   "pathway_recommendations_specialization_stage_locking": "ستاسو مسیر ثبتېږي…",
 
   "pathway_recommendations_specialization_stage_choose": "{pathway} وټاکئ",
-  "pathway_recommendations_empty_no_recommendations_title": "تر اوسه هېڅ سپارښتنې نه دي جوړې شوې.",
-  "pathway_recommendations_empty_complete_assessment_title": "لومړی خپله د مسیر ارزونه بشپړه کړئ.",
+  "pathway_recommendations_empty_no_recommendations_title": "ستاسو ځوابونه خوندي شول",
+  "pathway_recommendations_empty_complete_assessment_title": "خپلې مناسبې دندې ومومئ",
 
-  "pathway_recommendations_empty_no_recommendations_description": "د خپلې ارزونې د پایلو پر بنسټ شخصي سپارښتنې جوړې کړئ.",
-  "pathway_recommendations_empty_complete_assessment_description": "د شخصي سپارښتنو د ترلاسه کولو لپاره خپله ارزونه بشپړه کړئ.",
+  "pathway_recommendations_empty_no_recommendations_description": "د خپلو ځوابونو په مرسته مناسبې دندې ومومئ.",
+  "pathway_recommendations_empty_complete_assessment_description": "د خپلو خوښو او موخو په اړه نهو لنډو پوښتنو ته ځواب ورکړئ.",
 
-  "pathway_recommendations_empty_generate_button": "سپارښتنې جوړې کړئ",
+  "pathway_recommendations_empty_generate_button": "مناسبې دندې ومومئ",
   "pathway_recommendations_empty_generating_button": "سپارښتنې جوړېږي...",
-  "pathway_recommendations_empty_start_assessment_button": "ارزونه پیل کړئ",
+  "pathway_recommendations_empty_start_assessment_button": "پوښتنې پیل کړئ",
 
   "pathway_congratulations_title": "مبارک مو شه!",
   "pathway_congratulations_message": "تاسې خپله د زده کړې لاره وټاکله. راځئ چې تنظیم یې کړو.",
@@ -285,7 +285,7 @@
   "dashboard_next_action_complete_roadmap_setup_description": "د پلان د جوړولو مخکې خپل د پیل کچه، اوونیز وخت، محدودیتونه، او د لارې نقشې طرز وټاکئ.",
   "dashboard_next_action_complete_roadmap_setup_cta": "د لارې نقشه تنظیم کړئ",
 
-  "dashboard_next_action_generate_roadmap_title": "خپل پلان جوړ کړئ",
+  "dashboard_next_action_generate_roadmap_title": "پلان جوړ کړئ",
   "dashboard_next_action_generate_roadmap_description": "خپل انتخابونه وګورئ او ګام په ګام پلان جوړ کړئ.",
   "dashboard_next_action_generate_roadmap_cta": "د پلان امستنې وګورئ",
 
@@ -776,5 +776,25 @@
 
   "roadmap_setup_description": "د پیل کچه، اوونیز وخت، محدودیتونه او د پلان ډول.",
   "update_roadmap_setup_title": "د نقشې تنظیمات تازه کړئ؟",
-  "update_roadmap_setup_description": "کېدای شي اړتیا وي چې د خپلو نوو غوره‌توبونو د پلي کولو لپاره خپله نقشه له سره تولید کړئ."
+  "update_roadmap_setup_description": "کېدای شي اړتیا وي چې د خپلو نوو غوره‌توبونو د پلي کولو لپاره خپله نقشه له سره تولید کړئ.",
+  "match_intro": "دا دندې ستاسو له ځوابونو سره د سمون له مخې ترتیب شوې دي. د نورو معلوماتو یا خوندي کولو لپاره یوه دنده پرانیزئ.",
+  "match_all_areas": "ټولې برخې",
+  "match_all_fields": "ټولې څانګې",
+  "match_learn": "دنده وګورئ",
+  "match_why": "ولې دا وړاندیز؟",
+  "match_explain": "نور وضاحت",
+  "match_explaining": "وضاحت لیکل کېږي…",
+  "match_influence": "د دې دندې اړوند ځوابونه",
+  "plan_unavailable": "دلته نوی پلان نشئ جوړولی. دندې لیدلی او خپل انتخابونه خوندي کولی شئ.",
+  "chat_unavailable": "نوې خبرې اترې دلته بندې دي. خپلې خوندي شوې خبرې لا هم لوستلی شئ.",
+  "plan_choose": "لومړی یوه دنده وټاکئ",
+  "plan_choose_help": "وړاندیزونه پرانیزئ او هغه دنده وټاکئ چې پلان ورته جوړوئ.",
+  "plan_build": "زما پلان جوړ کړئ",
+  "plan_edit": "پلان سم کړئ",
+  "plan_replace": "پلان بدل کړئ",
+  "plan_confirm": "د پلان په بدلولو سره پرمختګ له سره پیلېږي. تر نوي پلان پورې به اوسنی پلان پاتې وي.",
+  "plan_optional": "اختیاري · تر دریو پورې وټاکئ",
+  "plan_failure": "پلان جوړ نشو. خپل انتخابونه وګورئ او بیا هڅه وکړئ.",
+  "plan_delete": "پلان ړنګ کړئ",
+  "plan_delete_prompt": "پلان او پرمختګ یې ړنګ شي؟ دا بېرته نه راګرځي."
 }
