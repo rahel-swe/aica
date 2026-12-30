@@ -15,7 +15,6 @@ import RootLayout from '@/layouts/root-layout';
 import PathwayAssessmentStepsPage from './pages/pathway-assessment-steps-page';
 import PathwayRecommendedPathwaysLayout from './layouts/pathway-recommendations-layout.tsx';
 import SpinnerBars from '@/components/shadcn-space/spinner/spinner-06';
-import RoadmapSetupLayout from './layouts/roadmap-setup-assessment-layout';
 import RoadmapSetupAssesmentStepsPage from './pages/roadmap-setup-assessment-steps-page.tsx';
 import RouterProtector from './router-protector.tsx';
 import ChangePasswordPage from './pages/auth/change-password-page.tsx';
@@ -97,21 +96,14 @@ const router = createBrowserRouter([
         element: <Navigate to="/roadmap-setup-assessment" replace />,
       },
       {
-        path: 'roadmap-setup-assessment',
+        path: 'roadmap-setup-assessment/:stepId?',
         element: (
           <RouterProtector>
-            <RoadmapSetupLayout />
+            <AppLayout />
           </RouterProtector>
         ),
         children: [
-          {
-            index: true,
-            element: <Navigate to="current-stage" replace />,
-          },
-          {
-            path: ':stepId',
-            element: <RoadmapSetupAssesmentStepsPage />,
-          },
+          { index: true, element: <RoadmapSetupAssesmentStepsPage /> },
         ],
       },
       {

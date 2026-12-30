@@ -36,7 +36,7 @@ export const DASHBOARD_NEXT_ACTION_DATA: Record<
     title: m.dashboard_next_action_generate_roadmap_title(),
     description: m.dashboard_next_action_generate_roadmap_description(),
     ctaLabel: m.dashboard_next_action_generate_roadmap_cta(),
-    href: '/app/roadmap',
+    href: '/roadmap-setup-assessment',
   },
 
   continue_roadmap: {

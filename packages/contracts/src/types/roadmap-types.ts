@@ -84,5 +84,5 @@ export type RoadmapGenerateResponse = {
 export type RoadmapResponse = {
   success: boolean;
   message: string;
-  data: PathwayRoadmap;
+  data: PathwayRoadmap | null;
 };

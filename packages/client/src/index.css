@@ -114,14 +114,6 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
-  .twemoji {
-    display: inline-block;
-    height: 1em;
-    width: 1em;
-    margin: 0 0.05em 0 0.1em;
-    vertical-align: -0.1em;
-  }
-
   @keyframes show-top-mask {
     to {
       --top-mask-height: var(--mask-height);

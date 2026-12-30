@@ -1,3 +1,4 @@
+import { m } from '@/paraglide/messages';
 import React from 'react';
 import { Button } from './ui/button';
 import {
@@ -52,7 +53,7 @@ const ActionDialog = ({
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">{m.common_cancel()}</Button>
           </DialogClose>
 
           <Button

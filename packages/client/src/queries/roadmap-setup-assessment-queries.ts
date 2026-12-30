@@ -1,3 +1,4 @@
+import { dashboardQueryKey } from './dashboard-query';
 import {
   createRoadmapSetupAssessment,
   getRoadmapSetupAssessmentStatus,
@@ -24,6 +25,7 @@ export const useRoadmapSetupAssessmentSubmitMutation = () => {
   return useMutation({
     mutationFn: createRoadmapSetupAssessment,
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: dashboardQueryKey });
       queryClient.invalidateQueries({
         queryKey: roadmapKeys.status(),
       });
@@ -41,6 +43,7 @@ export const useRoadmapSetupAssessmentDeleteMutation = () => {
   return useMutation({
     mutationFn: deleteRoadmapSetupAssessment,
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: dashboardQueryKey });
       queryClient.invalidateQueries({
         queryKey: roadmapKeys.status(),
       });

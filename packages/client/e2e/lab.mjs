@@ -37,6 +37,17 @@ const fit = async () =>
     'page should fit viewport'
   );
 let loggedIn = false;
+let aiEnabled = false;
+let existingPlan = null;
+let triedReplacement = false;
+const match = {
+  id: 'm1',
+  pathwaySlug: 'data-analysis',
+  pathwayName: 'Data Analysis',
+  matchPercent: 60,
+  dimensionScores: { subjects: 0.6 },
+  reasons: ['Your interest in math fits this work.'],
+};
 const writes = [];
 let generationAttempts = 0;
 await page.route('**/api/**', async (route) => {
@@ -49,7 +60,7 @@ await page.route('**/api/**', async (route) => {
   };
   if (request.method() === 'OPTIONS')
     return route.fulfill({ status: 204, headers });
-  if (request.method() === 'POST') writes.push(path);
+  if (['POST', 'DELETE', 'PUT'].includes(request.method())) writes.push(path);
   let json = { success: true, data: {} };
   let status = 200;
   if (path.endsWith('/get-session'))
@@ -78,7 +89,11 @@ await page.route('**/api/**', async (route) => {
       },
     };
   if (path.endsWith('/users/me'))
-    json.data = { assessments: { pathwayAssessmentCompleted: true } };
+    json.data = {
+      aiEnabled,
+      hasRoadmap: !!existingPlan,
+      assessments: { pathwayAssessmentCompleted: true },
+    };
   if (path.endsWith('/pathway-assessment/submit')) {
     assert.equal(Object.keys(request.postDataJSON()).length, 9);
     json.data = { submissionId: 's', savedAt: new Date().toISOString() };
@@ -86,7 +101,26 @@ await page.route('**/api/**', async (route) => {
   if (path.endsWith('/recommendations/generate') && ++generationAttempts === 1)
     status = 503;
   if (path.endsWith('/recommendations/me'))
-    json.data = { domains: [], pathways: [] };
+    json.data = { domains: [], pathways: [match] };
+  if (path.endsWith('/pathways/data-analysis'))
+    json.data = { title: 'Data Analysis' };
+  if (path.endsWith('/roadmap-setup-assessment/status'))
+    json.data = { completed: false };
+  if (path.endsWith('/roadmaps/me')) json.data = existingPlan;
+  if (path.endsWith('/roadmap-setup-assessment/submit')) {
+    const answers = request.postDataJSON();
+    assert.equal(answers.pickedPathwaySlug, 'data-analysis');
+    assert.equal(Object.keys(answers).length, 6);
+  }
+  if (path.endsWith('/roadmaps/generate')) {
+    if (!triedReplacement) {
+      status = 503;
+      triedReplacement = true;
+    } else {
+      existingPlan = { ...existingPlan, title: 'Revised plan' };
+      json.data = existingPlan;
+    }
+  }
   await route.fulfill({ status, headers, json });
 });
 
@@ -200,6 +234,51 @@ try {
   ]);
   console.log(
     'PASS dashboard, chapter limits, backtracking and retry without duplicate submission'
+  );
+  await page.getByText('Data Analysis').waitFor();
+  await page.locator('summary').click();
+  await page.getByText('Your interest in math fits this work.').waitFor();
+  assert.equal(await page.locator('a[href*="roadmap-setup"]').count(), 0);
+  await page.goto('/roadmap-setup-assessment/current-stage');
+  await page.getByText(/Creating a new plan is turned off/).waitFor();
+  assert.equal(writes.length, 3);
+  existingPlan = {
+    _id: 'saved',
+    pathwaySlug: 'data-analysis',
+    title: 'Saved plan',
+    summary: 'Practice',
+    phases: [{ id: 'p', title: 'Begin', objective: 'Test your skills' }],
+    steps: [
+      {
+        id: 's1',
+        phaseId: 'p',
+        title: 'Interview a learner',
+        status: 'in_progress',
+        why: 'Understand their goals',
+      },
+    ],
+  };
+  await page.reload();
+  await page.getByText('Interview a learner').waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Edit plan' }).count(), 0);
+  aiEnabled = true;
+  await page.goto('/pathway-recommendations');
+  await page.getByRole('link', { name: 'Create my plan' }).click();
+  await page.locator('form fieldset').first().waitFor();
+  assert.equal(writes.length, 3, 'selection alone should never write a setup');
+  for (const group of await page.locator('form fieldset').all())
+    await group.locator('label').first().click();
+  await page.locator('form input[type=checkbox]:not([name])').check();
+  await screenshot('setup');
+  await button('Replace my plan').click();
+  await page.getByRole('alert').waitFor();
+  assert.equal(existingPlan.title, 'Saved plan');
+  assert(!writes.includes('/api/roadmaps/saved'));
+  await button('Replace my plan').click();
+  await page.getByRole('heading', { name: 'Revised plan' }).waitFor();
+  assert(!writes.includes('/api/roadmaps/saved'));
+  console.log(
+    'PASS local matches, read-only generation controls, setup validation and safe plan replacement'
   );
   assert.deepEqual(errors, []);
 } finally {

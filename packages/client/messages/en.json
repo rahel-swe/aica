@@ -789,5 +789,9 @@
   "plan_optional": "Optional · Choose up to three",
   "plan_failure": "Your plan could not be created. Review your choices and try again.",
   "plan_delete": "Delete plan",
-  "plan_delete_prompt": "Delete this plan and its progress? This cannot be undone."
+  "plan_delete_prompt": "Delete this plan and its progress? This cannot be undone.",
+  "plan_reset": "Reset step",
+  "plan_done": "Mark complete",
+  "plan_before": "Before you start",
+  "plan_evidence": "What to finish"
 }

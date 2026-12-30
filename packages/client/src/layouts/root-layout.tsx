@@ -2,7 +2,6 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { useDocumentDirection } from '@/hooks/use-document-direction';
 import { ThemeProvider } from '@/providers/theme-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { NuqsAdapter } from 'nuqs/adapters/react';
 import { Outlet } from 'react-router-dom';
 import { DirectionProvider } from '@/components/ui/direction';
 import { getDirection } from '@/lib/get-direction';
@@ -37,18 +36,16 @@ export default function RootLayout() {
   );
   useDocumentDirection();
   return (
-    <NuqsAdapter>
-      <DirectionProvider dir={getDirection().dir}>
-        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-          <QueryClientProvider client={queryClient}>
-            <TooltipProvider>
-              <main className="min-h-screen bg-background text-foreground">
-                <Outlet />
-              </main>
-            </TooltipProvider>
-          </QueryClientProvider>
-        </ThemeProvider>
-      </DirectionProvider>
-    </NuqsAdapter>
+    <DirectionProvider dir={getDirection().dir}>
+      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <main className="min-h-screen bg-background text-foreground">
+              <Outlet />
+            </main>
+          </TooltipProvider>
+        </QueryClientProvider>
+      </ThemeProvider>
+    </DirectionProvider>
   );
 }
