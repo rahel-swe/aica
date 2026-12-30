@@ -26,3 +26,27 @@ These are source reviews and code observations. Adoption and comprehension requi
 | 6. Local run and verification | Prior browser coverage intercepted API calls. | Run Bun tests, builds, browser regression, accessibility checks and a real local browser → API → MongoDB journey. Inspect English, Dari and Pashto on phone and desktop. Document what remains unverified. |
 
 **Stop rule.** No new scoring signals, cloud sync, extra questionnaires, analytics, hosted deployment or fabricated local AI. Before expanding scope, observe learners trying a job, finding a match, saving it and returning to it without coaching.
+
+## What shipped for review
+
+The first decision is whether to try a job or answer career questions. The returning learner sees one next step and can get back to saved careers. We kept the three trials, assessment and scoring weights. We removed the three-stage match selection, celebration, inactive settings, duplicate menus, placeholder admin writes and unnecessary dependencies. The same cocoa palette and copper drawings now carry through the public and account pages.
+
+| Journey | Review the screen |
+| --- | --- |
+| Choose a task without signing in | [English](screenshots/lab.png) · [Dari](screenshots/lab-fa.png) · [Pashto](screenshots/lab-ps.png) |
+| Review a ranked choice | [Home](screenshots/home.png) · [Matches](screenshots/real-matches.png) |
+| Compare training and credentials | [Desktop](screenshots/en-desktop.png) · [Phone](screenshots/real-saved-phone.png) · [Dari](screenshots/fa-mobile.png) · [Pashto](screenshots/ps-mobile.png) |
+| Reopen saved work | [Plan on Home](screenshots/dashboard.png) · [Conversation with generation off](screenshots/chat-history.png) |
+
+The plan and conversation pictures use fictional browser fixtures. The ranking and comparison examples come from the local app and MongoDB.
+
+## Verification and trade-offs
+
+- 27 server tests and 20 client tests passed. Both consecutive runs of the final local suite passed all seven cases and 180 assertions. The browser created two accounts, answered questions, saved and removed careers, compared choices, changed the name, theme and password, canceled deletion and returned after signing out. It made no generation requests for AI content.
+- The local API tests covered provider configuration, all 188 catalog entries, localized search, stable seed references, cached explanations, cross-account boundaries and failed replacements. The first catalog traversal returned 174 of 188 careers. The corrected cursor returns each of the 188 once.
+- All five production browser scenarios passed with HTTP fixtures. We exercised configured generation with test doubles. No live Cloudflare request or hosted deployment was needed.
+- Automated axe checks and visual review covered desktop and phone layouts, including right-to-left pages. Two Dari screens failed the accessible-name check for Save on the first pass. Both passed after using the visible wording in the button name. Native-language review and screen-reader testing remain open.
+- Builds, type checks and lint passed. The Vite entry estimate fell from 401.19 kB gzip in the [previous review](discovery-board.md) to 308.67 kB. Vite still flags two chunks above 500 kB uncompressed. Measure startup on a slower phone before investing in more splitting.
+- A standalone MongoDB supports local development. A failed batch can leave mixed recommendation ranks until a retry. Existing account deletion does not erase separate career records. Review the retention policy before any public launch.
+
+The next research session should ask learners to pick a task, explain why a career appears in the list, compare two careers and find their saved choice again. Record where they hesitate or need coaching. Treat repeat use as a hypothesis until that work is done.
