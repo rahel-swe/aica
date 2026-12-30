@@ -1,4 +1,3 @@
-import type { RoadmapStepStatus } from '@contracts/shared/types/roadmap-types';
 import { RoadmapModel } from '../models/roadmap-model';
 
 export class RoadmapRepository {
@@ -19,6 +18,7 @@ export class RoadmapRepository {
       },
       {
         $set: data,
+        $inc: { __v: 1 },
       },
       {
         upsert: true,
@@ -29,64 +29,18 @@ export class RoadmapRepository {
     );
   }
 
-  async findByUserId(userId: string) {
-    return RoadmapModel.find({ userId }).sort({ createdAt: -1 }).lean();
+  async findOneByUserId(userId: string) {
+    return RoadmapModel.findOne({ userId, status: 'active' })
+      .sort({ updatedAt: -1 })
+      .lean();
   }
 
-  async findOneByUserId(userId: string) {
-    return RoadmapModel.findOne({ userId }).sort({ createdAt: -1 }).lean();
+  async findForUpdate(roadmapId: string, userId: string) {
+    return RoadmapModel.findOne({ _id: roadmapId, userId, status: 'active' });
   }
 
   async delete(roadmapId: string, userId: string) {
     return RoadmapModel.findOneAndDelete({ _id: roadmapId, userId });
-  }
-
-  async changeStepStatus(
-    roadmapId: string,
-    userId: string,
-    stepId: string,
-    status: RoadmapStepStatus
-  ) {
-    return RoadmapModel.findOneAndUpdate(
-      {
-        _id: roadmapId,
-        userId,
-        'steps.id': stepId,
-      },
-      {
-        $set: {
-          'steps.$.status': status,
-        },
-      },
-      {
-        returnDocument: 'after',
-        runValidators: true,
-      }
-    );
-  }
-
-  async changeRoadmapPhaseStatus(
-    roadmapId: string,
-    userId: string,
-    phaseId: string,
-    status: RoadmapStepStatus
-  ) {
-    return RoadmapModel.findOneAndUpdate(
-      {
-        _id: roadmapId,
-        userId,
-        'phases.id': phaseId,
-      },
-      {
-        $set: {
-          'phases.$.status': status,
-        },
-      },
-      {
-        returnDocument: 'after',
-        runValidators: true,
-      }
-    );
   }
 }
 

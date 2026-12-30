@@ -56,7 +56,7 @@ export const roadmapSetupStyle = z.enum(roadmapSetupStyleEnum, {
 });
 
 export const roadmapSetupAssessmentFormSchema = z.object({
-  pickedPathwaySlug: z.string().optional(),
+  pickedPathwaySlug: z.string().trim().min(1),
 
   currentStage: roadmapSetupCurrentStage,
 

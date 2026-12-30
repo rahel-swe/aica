@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test';
 import { once } from 'node:events';
 import type { Server } from 'node:http';
 import mongoose from 'mongoose';
@@ -9,6 +9,8 @@ const database = 'aica_test_' + crypto.randomUUID().replaceAll('-', '');
 const origin = 'http://localhost:5173';
 Object.assign(process.env, {
   NODE_ENV: 'test',
+  BRAVE_SEARCH_API_KEY: '',
+  TAVILY_API_KEY: '',
   DB_NAME: database,
   MONGODB_URI: 'mongodb://127.0.0.1:27017/' + database,
   BETTER_AUTH_SECRET: crypto.randomUUID() + crypto.randomUUID(),
@@ -72,10 +74,16 @@ async function signup(name: string) {
   return { cookie, id: body.user.id };
 }
 
-async function api(cookie: string, path: string, body?: object, status = 200) {
+async function api(
+  cookie: string,
+  path: string,
+  body?: object,
+  status = 200,
+  method = body ? 'POST' : 'GET'
+) {
   const res = await fetch(base + '/api/' + path, {
     headers: { cookie, origin, 'content-type': 'application/json' },
-    method: body ? 'POST' : 'GET',
+    method,
     body: JSON.stringify(body),
   });
   const json = await res.json();
@@ -194,4 +202,101 @@ test('re-seeding keeps saved career references and stable profile IDs', async ()
   expect((await api(cookie, 'saved-resources/pathways')).data.items[0].id).toBe(
     path.id
   );
+});
+
+test('only explicit choices are saved and a failed plan replacement keeps progress', async () => {
+  const { cookie, id } = await signup('Noor');
+  const setup = 'roadmap-setup-assessment/submit';
+  const preferences = {
+    currentStage: 'graduate',
+    weeklyTime: 'medium',
+    timeline: 'medium',
+    roadmapStyle: 'balanced',
+    constraints: [],
+  };
+  await api(cookie, setup, { pickedPathwaySlug: 'software-development' }, 400);
+  await api(
+    cookie,
+    setup,
+    { ...preferences, pickedPathwaySlug: 'no-such-career' },
+    400
+  );
+  expect(
+    (await api(cookie, 'roadmap-setup-assessment/status')).data.completed
+  ).toBe(false);
+  await api(cookie, setup, {
+    ...preferences,
+    pickedPathwaySlug: 'software-development',
+  });
+  const { AdvisorConversationModel } =
+    await import('../src/models/advisor-conversation-model');
+  const history = await AdvisorConversationModel.create({
+    userId: id,
+    title: 'First steps',
+    messages: [],
+    contextSnapshot: { mode: 'career' },
+  });
+  expect(
+    (await api(cookie, 'advisor/conversations/' + history._id)).data.title
+  ).toBe('First steps');
+
+  const llm = await import('../src/llm/llm-client');
+  const generate = spyOn(llm, 'createTextCompletion');
+  const phases = ['start', 'practice', 'finish'].map((phase, i) => ({
+    id: phase,
+    phase,
+    title: phase,
+    objective: 'Learn',
+    order: i + 1,
+  }));
+  const steps = phases.map(({ id }, i) => ({
+    id: 'task' + i,
+    title: 'Work ' + i,
+    why: 'Practice',
+    phaseId: id,
+    order: 1,
+  }));
+  generate.mockResolvedValueOnce(
+    JSON.stringify({
+      title: 'First plan',
+      summary: 'A small project',
+      phases,
+      steps,
+    })
+  );
+  generate.mockRejectedValueOnce(new Error('Test failure'));
+  process.env.CLOUDFLARE_ACCOUNT_ID = 'test';
+  process.env.CLOUDFLARE_API_TOKEN = 'test';
+  try {
+    expect((await api(cookie, 'users/me')).data.aiEnabled).toBe(true);
+    const plan = (await api(cookie, 'roadmaps/generate', {})).data;
+    const prompt = generate.mock.calls[0]![0];
+    expect(prompt).toContain('Software Development');
+    expect(prompt).not.toContain(id);
+    expect(plan.steps[0].id).toBe('task0');
+    const update = 'roadmaps/' + plan._id + '/steps/task0';
+    const second = await signup('Zara');
+    await api(second.cookie, update, { status: 'completed' }, 404, 'PUT');
+    await api(cookie, update, { status: 'completed' }, 200, 'PUT');
+    await api(cookie, 'roadmaps/generate', {}, 400);
+  } finally {
+    generate.mockRestore();
+    process.env.CLOUDFLARE_ACCOUNT_ID = '';
+    process.env.CLOUDFLARE_API_TOKEN = '';
+  }
+  const saved = (await api(cookie, 'roadmaps/me')).data;
+  expect(saved.title).toBe('First plan');
+  expect(saved.steps.map((s: { status: string }) => s.status)).toEqual([
+    'completed',
+    'in_progress',
+    'pending',
+  ]);
+  expect(saved.phases.map((p: { status: string }) => p.status)).toEqual([
+    'completed',
+    'in_progress',
+    'pending',
+  ]);
+  const dashboard = (await api(cookie, 'dashboard')).data;
+  expect(dashboard.nextActionType).toBe('continue_roadmap');
+  expect(dashboard.roadmap.nextStep.id).toBe('task1');
 });

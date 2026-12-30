@@ -1,14 +1,14 @@
 import type { Response } from 'express';
 import type { AuthRequest } from '../middleware/auth-middleware';
 import { roadmapService } from '../services/roadmap-service';
-import type { RoadmapStepStatus } from '@contracts/shared/types/roadmap-types';
+import { roadmapStepStatusSchema } from '@contracts/shared/schemas/roadmap-schema';
 
 export class RoadmapController {
   private readonly service = roadmapService;
 
   generateRoadmap = async (req: AuthRequest, res: Response) => {
     try {
-      const userId = req.user?.id || 'dummyUserId';
+      const userId = req.user!.id;
       const result = await this.service.generateRoadmap(userId);
 
       res.json({
@@ -26,7 +26,7 @@ export class RoadmapController {
 
   getMyRoadmaps = async (req: AuthRequest, res: Response) => {
     try {
-      const userId = req.user?.id || 'dummyUserId';
+      const userId = req.user!.id;
       const result = await this.service.getRoadmaps(userId);
 
       res.json({
@@ -45,8 +45,8 @@ export class RoadmapController {
   changeStepStatus = async (req: AuthRequest, res: Response) => {
     try {
       const { id, stepId } = req.params as { id: string; stepId: string };
-      const { status } = req.body as { status: RoadmapStepStatus };
-      const userId = req.user?.id || 'dummyUserId';
+      const status = roadmapStepStatusSchema.parse(req.body.status);
+      const userId = req.user!.id;
 
       const result = await this.service.changeStepStatus(
         id,
@@ -54,6 +54,11 @@ export class RoadmapController {
         stepId,
         status
       );
+
+      if (!result) {
+        res.status(404).json({ success: false, message: 'Step not found.' });
+        return;
+      }
 
       res.json({
         success: true,
@@ -71,7 +76,7 @@ export class RoadmapController {
   deleteMyRoadmap = async (req: AuthRequest, res: Response) => {
     try {
       const { id } = req.params as { id: string };
-      const userId = req.user?.id || 'dummyUserId';
+      const userId = req.user!.id;
 
       const result = await this.service.deleteMyRoadmap(id, userId);
 

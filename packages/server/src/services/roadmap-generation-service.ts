@@ -38,7 +38,7 @@ type GeneratedRoadmap = {
 type RoadmapGenerationInput = {
   pathway: PathwayRoadmapContext;
   setup: RoadmapSetupAssessmentFormValues;
-  recommendation?: IRecommendation;
+  recommendation?: Pick<IRecommendation, 'matchPercent' | 'reasons'>;
 };
 
 type RoadmapTargetContext = {
@@ -209,7 +209,16 @@ export class RoadmapGenerationService {
         })
         .filter((step) => step !== null);
 
-      if (phases.length !== 3 || !steps.length) return null;
+      if (
+        phaseIds.size !== 3 ||
+        !steps.length ||
+        steps.length !== parsed.steps.length ||
+        new Set(steps.map((s) => s.id)).size !== steps.length ||
+        phases.some((p) => !steps.some((s) => s.phaseId === p.id))
+      )
+        return null;
+      phases.sort((a, b) => a.order - b.order);
+      const order = new Map(phases.map((p, i) => [p.id, i]));
 
       return {
         title: parsed.title,
@@ -217,7 +226,7 @@ export class RoadmapGenerationService {
         phases,
         steps: steps.sort((a, b) => {
           if (a.phaseId !== b.phaseId) {
-            return a.phaseId.localeCompare(b.phaseId);
+            return order.get(a.phaseId)! - order.get(b.phaseId)!;
           }
 
           return a.order - b.order;

@@ -32,7 +32,8 @@ import type { RoadmapSetupAssessmentFormValues } from '@contracts/shared/types/r
 import { m } from '../paraglide/messages';
 
 export const roadmapSetupDefaultValues: RoadmapSetupAssessmentFormValues = {
-  constraints: ['beginner'],
+  pickedPathwaySlug: '',
+  constraints: [],
   currentStage: 'self_learning',
   roadmapStyle: 'balanced',
   timeline: 'medium',

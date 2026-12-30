@@ -1,3 +1,4 @@
+import { PathwayModel } from '../models/pathway-model';
 import type { RoadmapSetupAssessmentFormValues } from '@contracts/shared/types/roadmap-setup-assessment-types';
 import { roadmapSetupAssessmentRepository } from '../repositories/roadmap-setup-assessment-repository';
 
@@ -8,13 +9,21 @@ export class RoadmapSetupAssessmentService {
     userId: string,
     data: RoadmapSetupAssessmentFormValues
   ) {
+    if (
+      !(await PathwayModel.exists({
+        slug: data.pickedPathwaySlug,
+        status: 'active',
+      }))
+    ) {
+      throw new Error('Choose an available career.');
+    }
     const existing = await this.roadmapSetupRepo.findByUserId(userId);
 
     if (existing) {
       return await this.roadmapSetupRepo.updateByUserId(userId, {
         ...data,
         completed: true,
-        stepsCompleted: 8,
+        stepsCompleted: 5,
       });
     }
 
@@ -22,7 +31,7 @@ export class RoadmapSetupAssessmentService {
       userId,
       ...data,
       completed: true,
-      stepsCompleted: 8,
+      stepsCompleted: 5,
     });
   }
 
