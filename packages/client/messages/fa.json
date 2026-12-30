@@ -394,7 +394,7 @@
   "pathway_detail_opportunities_label": "این مسیر به کجا می‌رسد",
   "pathway_type_career": "شغلی",
   "pathway_type_study": "تحصیلی",
-  "pathway_type_hybrid": "ترکیبی",
+  "pathway_type_hybrid": "تحصیل و کار",
   "explore_type_placeholder": "نوع",
   "explore_reset_cta": "بازنشانی",
   "explore_view_saved_pathways_cta": "مشاهده مسیرهای ذخیره‌شده",
@@ -670,5 +670,12 @@
   "chat_search": "جستجو برای",
   "chat_retry": "آخرین پرسش را تکرار کنید",
   "chat_empty": "یک گفتگو را برای خواندن انتخاب کنید.",
-  "chat_error": "پاسخ کامل نشد. دوباره تلاش کنید."
+  "chat_error": "پاسخ کامل نشد. دوباره تلاش کنید.",
+  "route_skill": "یادگیری با تمرین",
+  "route_portfolio": "ساختن مجموعهٔ نمونه‌کارها",
+  "route_trade": "آموزش حرفه‌ای",
+  "route_certificate": "گرفتن تصدیق‌نامه",
+  "route_degree": "تحصیل در دانشگاه",
+  "route_regulated": "مدرک تحصیلی معتبر",
+  "route_hybrid": "تحصیل و تمرین"
 }

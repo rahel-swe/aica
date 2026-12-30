@@ -399,7 +399,7 @@
   "pathway_detail_opportunities_label": "راتلونکې فرصتونه",
   "pathway_type_career": "مسلک",
   "pathway_type_study": "زده کړه",
-  "pathway_type_hybrid": "ګډ",
+  "pathway_type_hybrid": "زده کړه او کار",
   "explore_type_placeholder": "ډول",
   "explore_reset_cta": "بیا تنظیم",
   "explore_view_saved_pathways_cta": "خوندي شوې لارې وګورئ",
@@ -670,5 +670,12 @@
   "chat_search": "پلټنه",
   "chat_retry": "وروستۍ پوښتنه بیا وکړئ",
   "chat_empty": "د لوستلو لپاره یو بحث وټاکئ.",
-  "chat_error": "ځواب بشپړ نشو. بیا هڅه وکړئ."
+  "chat_error": "ځواب بشپړ نشو. بیا هڅه وکړئ.",
+  "route_skill": "په تمرین سره زده کړه",
+  "route_portfolio": "د کار بېلګې راټولول",
+  "route_trade": "مسلکي روزنه",
+  "route_certificate": "سند ترلاسه کول",
+  "route_degree": "پوهنتوني زده کړې",
+  "route_regulated": "منل شوې تحصیلي درجه",
+  "route_hybrid": "زده کړه او تمرین"
 }

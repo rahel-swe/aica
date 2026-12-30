@@ -1,3 +1,4 @@
+import ErrorState from '@/components/error-state';
 import { useEffect, useState } from 'react';
 
 import PathwayListCard from '@/components/cards/pathway-list-card';
@@ -38,18 +39,19 @@ export default function ExplorePage() {
     data,
     isPending,
     isError,
+    refetch,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
   } = usePathwaysQuery();
 
-  if (isError) {
+  if (isError)
     return (
-      <div className="flex items-center justify-center py-20">
-        {m.explore_failed_to_load()}
-      </div>
+      <ErrorState
+        message={m.explore_failed_to_load()}
+        onRetry={() => refetch()}
+      />
     );
-  }
 
   const pathways = data?.pages.flatMap((page) => page.data.items) ?? [];
 
