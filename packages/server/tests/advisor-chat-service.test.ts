@@ -15,12 +15,14 @@ const { advisorService } =
   await import('../src/services/advisor/advisor-chat-service');
 const generate = spyOn(completion, 'runAdvisorCompletion');
 const find = spyOn(repository, 'findByIdAndUserId');
-const append = spyOn(repository, 'appendMessage');
+const append = spyOn(repository, 'appendQuestion');
+const save = spyOn(repository, 'saveReply');
 const log = spyOn(console, 'error');
 afterAll(() => {
   generate.mockRestore();
   find.mockRestore();
   append.mockRestore();
+  save.mockRestore();
   log.mockRestore();
 });
 
@@ -49,13 +51,14 @@ beforeEach(() => {
   generate.mockReset();
   find.mockReset();
   append.mockReset();
+  save.mockReset();
   log.mockImplementation(() => {});
-  find.mockResolvedValue({
+  append.mockResolvedValue({
     _id: 'conv',
-    messages: [{ role: 'user', content: 'Hello' }],
+    messages: [{ id: 'question', role: 'user', content: 'Hello' }],
     contextSnapshot: {},
   });
-  append.mockResolvedValue({});
+  save.mockResolvedValue(true);
   generate.mockImplementation(async (_prompt, _history, _mode, callbacks) => {
     callbacks.onDelta('Hello! How can I help?');
     return {
@@ -68,18 +71,18 @@ beforeEach(() => {
 
 test('saves the streamed message ID before telling the client it is done', async () => {
   const response = new ChatResponse();
-  append.mockImplementation(async (_id, message) => {
+  save.mockImplementation(async (_user, _id, _messages, message) => {
     if (message.role === 'assistant')
       expect(response.events.some((event) => event.type === 'done')).toBe(
         false
       );
-    return {};
+    return true;
   });
   await advisorService.chat('user', request, response as unknown as Response);
   const start = response.events.find((event) => event.type === 'start');
-  const saved = append.mock.calls.find(
-    ([, message]) => message.role === 'assistant'
-  )?.[1];
+  const saved = save.mock.calls[0]?.[3];
+  expect(save.mock.calls[0]?.slice(0, 2)).toEqual(['user', 'conv']);
+  expect(start?.questionId).toBe('question');
   expect(start?.type).toBe('start');
   expect(saved?.id).toBe(start?.messageId);
   expect(saved?.content).toBe('Hello! How can I help?');
@@ -99,9 +102,7 @@ test('aborts the provider when the browser disconnects', async () => {
     }
   );
   await advisorService.chat('user', request, response as unknown as Response);
-  expect(
-    append.mock.calls.some(([, message]) => message.role === 'assistant')
-  ).toBe(false);
+  expect(save).not.toHaveBeenCalled();
   expect(response.events.some((event) => event.type === 'error')).toBe(false);
   expect(response.listenerCount('close')).toBe(0);
 });
@@ -118,17 +119,15 @@ test('reports interrupted output instead of saving a partial reply as complete',
     message:
       'The reply was interrupted. Please try again for a complete answer.',
   });
-  expect(
-    append.mock.calls.some(([, message]) => message.role === 'assistant')
-  ).toBe(false);
+  expect(save).not.toHaveBeenCalled();
   expect(response.writableEnded).toBe(true);
 });
 
 test('does not report successful metadata when persistence fails', async () => {
   const response = new ChatResponse();
-  append.mockImplementation(async (_id, message) => {
+  save.mockImplementation(async (_user, _id, _messages, message) => {
     if (message.role === 'assistant') throw new Error('Database unavailable');
-    return {};
+    return true;
   });
   await advisorService.chat('user', request, response as unknown as Response);
   expect(response.events.some((event) => event.type === 'error')).toBe(true);
@@ -136,4 +135,29 @@ test('does not report successful metadata when persistence fails', async () => {
     false
   );
   expect(response.writableEnded).toBe(true);
+});
+
+test('does not confirm a stale response if a newer message has arrived', async () => {
+  const response = new ChatResponse();
+  save.mockResolvedValue(false);
+  await advisorService.chat('user', request, response as unknown as Response);
+  expect(response.events.some((event) => event.type === 'error')).toBe(true);
+  expect(response.events.some((event) => event.type === 'metadata')).toBe(
+    false
+  );
+});
+
+test('an absent conversation stops a retry before the provider or any write', async () => {
+  const response = new ChatResponse();
+  find.mockResolvedValue(null);
+  await advisorService.chat(
+    'user',
+    { ...request, requestMode: 'retry', messageId: 'question' },
+    response as unknown as Response
+  );
+  expect(find).toHaveBeenCalledWith('user', 'conv');
+  expect(generate).not.toHaveBeenCalled();
+  expect(save).not.toHaveBeenCalled();
+  expect(append).not.toHaveBeenCalled();
+  expect(response.events[0]?.type).toBe('error');
 });

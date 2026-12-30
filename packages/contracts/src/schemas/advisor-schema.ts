@@ -97,6 +97,7 @@ export const advisorChatRequestSchema = z.object({
 export const advisorStreamEventSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('start'),
+    questionId: z.string().optional(),
     conversationId: z.string(),
     messageId: z.string(),
   }),

@@ -1,6 +1,7 @@
 import type { Response } from 'express';
 import type {
   AdvisorChatRequest,
+  AdvisorChatMessage,
   AdvisorStreamEvent,
   AdvisorToolCall,
   AdvisorContextSource,
@@ -14,9 +15,9 @@ import { runAdvisorCompletion } from '../../llm/advisor-chat-completion';
 import { randomUUID } from 'node:crypto';
 
 const LLM_HISTORY_WINDOW = 20;
-const TITLE_MAX_LENGTH = 60;
+const TITLE_MAX_LENGTH = 49; // Keep even double-unit characters within the 100-unit title field.
 
-export class AdvisoChatrService {
+export class AdvisorChatService {
   private readonly conversations = advisorConversationRepository;
 
   async chat(
@@ -30,44 +31,44 @@ export class AdvisoChatrService {
     };
     res.once('close', onClose);
     try {
-      const { conversationId, isNewConversation } = await this.resolveRequest(
-        userId,
-        request
-      );
-
-      if (!isNewConversation && request.requestMode !== 'retry')
-        await this.appendUserMessage(conversationId, request.message);
-
-      const conversation = await this.conversations.findByIdAndUserId(
-        userId,
-        conversationId
-      );
+      const conversation = await this.resolveRequest(userId, request);
       controller.signal.throwIfAborted();
-
-      if (!conversation) {
+      const messages = conversation?.messages ?? [];
+      const turn =
+        messages.at(-1)?.role === 'assistant'
+          ? messages.length - 2
+          : messages.length - 1;
+      const question = messages[turn];
+      if (
+        !conversation ||
+        question?.role !== 'user' ||
+        (request.requestMode !== 'new' &&
+          (!request.messageId || question.id !== request.messageId))
+      ) {
         this.sendEvent(res, {
           type: 'error',
-          message: 'Conversation not found.',
+          message: 'Open the latest conversation and try again.',
         });
-
-        this.sendEvent(res, { type: 'done' });
-
         res.end();
         return;
       }
-
+      const conversationId = String(conversation._id);
+      const editedQuestion =
+        request.requestMode === 'edit' ? request.message : undefined;
       const assistantMessageId = randomUUID();
       this.sendEvent(res, {
         type: 'start',
         conversationId,
         messageId: assistantMessageId,
+        questionId: question.id,
       });
 
-      const historyMessages = (conversation.messages ?? [])
-        .slice(-LLM_HISTORY_WINDOW)
+      const historyMessages = messages
+        .slice(Math.max(0, turn + 1 - LLM_HISTORY_WINDOW), turn + 1)
         .map((m) => ({
           role: m.role,
-          content: m.content,
+          content:
+            m === question && editedQuestion ? editedQuestion : m.content,
         }));
 
       const responseMode = request.responseMode ?? 'focused';
@@ -102,9 +103,9 @@ export class AdvisoChatrService {
 
         toolCalls = result.toolCalls;
         searchResults = result.searchResults;
-      } catch (llmErr) {
+      } catch {
         if (controller.signal.aborted) return;
-        console.error('[AdvisorService] LLM completion failed:', llmErr);
+        console.error('[AdvisorService] LLM completion failed');
         this.sendEvent(res, {
           type: 'error',
           message: fullContent
@@ -128,17 +129,25 @@ export class AdvisoChatrService {
 
       controller.signal.throwIfAborted();
       // Confirm persistence before reporting completion to the client.
-      await this.conversations.appendMessage(conversationId, {
-        id: assistantMessageId,
-        role: 'assistant',
-        content: fullContent,
-        actions,
-        followUps,
-        cautions,
-        contextUsed,
-        resources: searchResults,
-        createdAt: new Date(),
-      });
+      if (!fullContent.trim()) throw new Error('Empty advisor response');
+      const saved = await this.conversations.saveReply(
+        userId,
+        conversationId,
+        messages,
+        {
+          id: assistantMessageId,
+          role: 'assistant',
+          content: fullContent,
+          actions,
+          followUps,
+          cautions,
+          contextUsed,
+          resources: searchResults,
+          createdAt: new Date(),
+        },
+        editedQuestion
+      );
+      if (!saved) throw new Error('Conversation changed before saving');
       controller.signal.throwIfAborted();
 
       this.sendEvent(res, {
@@ -150,9 +159,9 @@ export class AdvisoChatrService {
       });
       this.sendEvent(res, { type: 'done' });
       res.end();
-    } catch (err) {
+    } catch {
       if (controller.signal.aborted) return;
-      console.error('[AdvisorService] Unhandled error in chat:', err);
+      console.error('[AdvisorService] Unable to finish this conversation');
       try {
         this.sendEvent(res, {
           type: 'error',
@@ -169,63 +178,15 @@ export class AdvisoChatrService {
   // ─── Internals
 
   private async resolveRequest(userId: string, request: AdvisorChatRequest) {
-    const { conversationId, messageId, requestMode, message } = request;
-
-    if (requestMode === 'edit' || requestMode === 'retry') {
-      if (!conversationId || !messageId) {
-        throw new Error('Conversation id or message id is not valid');
-      }
-
-      await this.conversations.removeMessagesAfterCurrentMessage(
-        conversationId,
-        messageId
-      );
+    const { conversationId, requestMode, message } = request;
+    if (requestMode !== 'new') {
+      return conversationId
+        ? this.conversations.findByIdAndUserId(userId, conversationId)
+        : null;
     }
 
-    // Check for exist conversation
-
-    if (conversationId) {
-      const existing = await this.conversations.findByIdAndUserId(
-        userId,
-        conversationId
-      );
-
-      if (existing)
-        return {
-          conversationId: String(existing._id),
-          isNewConversation: false,
-        };
-    }
-
-    // If conversation was not exist then create context for it
-    const context = await advisorContextBuilder.build(userId, request);
-
-    const snapshot = advisorContextBuilder.toSnapshot(context);
-
-    const newConv = await this.conversations.create({
-      userId,
-      title: this.generateTitle(message),
-      contextSnapshot: snapshot,
-      firstMessage: {
-        role: 'user',
-        content: message,
-        actions: [],
-        followUps: [],
-        cautions: [],
-        contextUsed: [],
-        resources: [],
-        createdAt: new Date(),
-      },
-    });
-
-    return {
-      conversationId: String(newConv._id),
-      isNewConversation: true,
-    };
-  }
-
-  private async appendUserMessage(conversationId: string, message: string) {
-    await this.conversations.appendMessage(conversationId, {
+    const question: AdvisorChatMessage = {
+      id: randomUUID(),
       role: 'user',
       content: message,
       actions: [],
@@ -234,7 +195,22 @@ export class AdvisoChatrService {
       contextUsed: [],
       resources: [],
       createdAt: new Date(),
+    };
+    if (conversationId)
+      return this.conversations.appendQuestion(
+        userId,
+        conversationId,
+        question
+      );
+
+    const context = await advisorContextBuilder.build(userId, request);
+    const created = await this.conversations.create({
+      userId,
+      title: this.generateTitle(message),
+      contextSnapshot: advisorContextBuilder.toSnapshot(context),
+      firstMessage: question,
     });
+    return created.toObject();
   }
 
   // ← Mode-aware system prompt: injects a behavioral hint based on responseMode
@@ -256,7 +232,9 @@ export class AdvisoChatrService {
       : '';
 
     return advisorSystemPromptTemplate
-      .replace('{{context}}', JSON.stringify(snapshot, null, 2))
+      .replace('{{context}}', () =>
+        JSON.stringify(advisorContextBuilder.forPrompt(snapshot))
+      )
       .replace('{{step_hint}}', stepHint)
       .replace('{{mode_hint}}', modeHints[mode] ?? modeHints.guided);
   }
@@ -307,11 +285,12 @@ export class AdvisoChatrService {
   }
 
   private generateTitle(message: string): string {
-    const clean = message.trim().replace(/[^\w\s''\-,.?]/g, '');
+    const clean = message.trim().replace(/\s+/gu, ' ');
 
-    return clean.length <= TITLE_MAX_LENGTH
+    const chars = Array.from(clean);
+    return chars.length <= TITLE_MAX_LENGTH
       ? clean
-      : clean.slice(0, TITLE_MAX_LENGTH).trim() + '…';
+      : chars.slice(0, TITLE_MAX_LENGTH).join('').trim() + '…';
   }
 
   private sendEvent(res: Response, event: AdvisorStreamEvent): void {
@@ -320,4 +299,4 @@ export class AdvisoChatrService {
   }
 }
 
-export const advisorService = new AdvisoChatrService();
+export const advisorService = new AdvisorChatService();

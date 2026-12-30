@@ -1,4 +1,5 @@
-import type { IRecommendation } from '@/src/models/recommendation-model';
+import { pathwayAssessmentFormSchema } from '@contracts/shared/schemas/pathway-assessment-schema';
+import { roadmapSetupAssessmentFormSchema } from '@contracts/shared/schemas/roadmap-setup-assessment-schema';
 import { PathwayAssessmentRepository } from '@/src/repositories/pathway-assessment-repository';
 import { pathwayRepository } from '@/src/repositories/pathway-repository';
 import { recommendationRepository } from '@/src/repositories/recommendation-repository';
@@ -33,11 +34,9 @@ export class AdvisorContextBuilder {
         roadmapRepository.findOneByUserId(userId),
       ]);
 
-    // Strip Mongoose document wrapper without casting every type
-    const onboarding = onboardingRaw
-      ? (onboardingRaw.toObject?.() ?? onboardingRaw)
-      : null;
-
+    const onboarding =
+      pathwayAssessmentFormSchema.safeParse(onboardingRaw?.toObject()).data ??
+      null;
     const recommendations = (recommendationsRaw ?? []).slice(0, 3).map((r) => ({
       slug: r.pathwaySlug,
       explaination: r.explanation,
@@ -47,7 +46,8 @@ export class AdvisorContextBuilder {
     }));
 
     const roadmapData = roadmap as PathwayRoadmap | null;
-    const roadmapSetupData = roadmapSetup as Record<string, unknown> | null;
+    const roadmapSetupData =
+      roadmapSetupAssessmentFormSchema.safeParse(roadmapSetup).data ?? null;
 
     const selectedPathwaySlug =
       roadmapData?.pathwaySlug ??
@@ -160,6 +160,22 @@ export class AdvisorContextBuilder {
     if (context.roadmap) sources.push('roadmap');
 
     return sources;
+  }
+
+  // Older snapshots may contain account and database fields. Only pass the
+  // assessment answers and career context through to the provider.
+  forPrompt(snapshot: Record<string, unknown>) {
+    return {
+      onboarding: pathwayAssessmentFormSchema.safeParse(snapshot.onboarding)
+        .data,
+      roadmapSetup: roadmapSetupAssessmentFormSchema.safeParse(
+        snapshot.roadmapSetup
+      ).data,
+      selectedPathway: snapshot.selectedPathway,
+      recommendations: snapshot.recommendations,
+      roadmap: snapshot.roadmap,
+      selectedRoadmapStep: snapshot.selectedRoadmapStep,
+    };
   }
 
   // Deep-clone via JSON serialization — strips Mongoose internals, Dates become strings.

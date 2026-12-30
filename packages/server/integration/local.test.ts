@@ -309,3 +309,104 @@ test('only explicit choices are saved and a failed plan replacement keeps progre
   expect(dashboard.nextActionType).toBe('continue_roadmap');
   expect(dashboard.roadmap.nextStep.id).toBe('task1');
 });
+
+test('advisor retains the last answer on errors and only rewrites the owner’s latest turn', async () => {
+  const first = await signup('Farah');
+  const second = await signup('Omar');
+  const completion = await import('../src/llm/advisor-chat-completion');
+  const generate = spyOn(completion, 'runAdvisorCompletion');
+  let answer = 'Start with a short course.';
+  generate.mockImplementation(async (_, _history, _mode, callbacks) => {
+    if (!answer) throw new Error('Simulated loss of connection');
+    callbacks.onDelta(answer);
+    return { content: answer, toolCalls: [], searchResults: [] };
+  });
+  const message = 'څنګه پیل وکړم؟';
+  async function send(cookie: string, input: object = {}) {
+    const response = await fetch(base + '/api/advisor/chat', {
+      method: 'POST',
+      headers: { cookie, origin, 'content-type': 'application/json' },
+      body: JSON.stringify({ message, messageId: null, ...input }),
+    });
+    expect(response.status).toBe(200);
+    const events = (await response.text())
+      .trim()
+      .split('\n\n')
+      .map((e) => JSON.parse(e.slice(6)));
+    return events;
+  }
+
+  process.env.CLOUDFLARE_ACCOUNT_ID = 'test';
+  process.env.CLOUDFLARE_API_TOKEN = 'test';
+  try {
+    const events = await send(first.cookie);
+    expect(events.map((e) => e.type)).toEqual([
+      'start',
+      'delta',
+      'metadata',
+      'done',
+    ]);
+    const { conversationId, questionId } = events[0];
+    const path = 'advisor/conversations/' + conversationId;
+    const read = async () => (await api(first.cookie, path)).data;
+    const initial = await read();
+    expect(initial.title).toBe(message);
+    expect(initial.messages[0].id).toBe(questionId);
+    expect(initial.messages[1].content).toBe(answer);
+    const retry = {
+      conversationId,
+      messageId: questionId,
+      requestMode: 'retry',
+    };
+    for (const attempt of [
+      { conversationId },
+      retry,
+      { ...retry, requestMode: 'edit' },
+    ]) {
+      expect((await send(second.cookie, attempt))[0].type).toBe('error');
+    }
+    expect(generate).toHaveBeenCalledTimes(1);
+    await api(second.cookie, path, undefined, 404);
+    await api(second.cookie, path, undefined, 404, 'DELETE');
+    expect((await api(second.cookie, 'advisor/conversations')).data).toEqual(
+      []
+    );
+    answer = '';
+    expect((await send(first.cookie, retry)).at(-2).type).toBe('error');
+    expect((await read()).messages).toEqual(initial.messages);
+
+    answer = 'Try a small project.';
+    await send(first.cookie, retry);
+    const updated = await read();
+    expect(updated.messages).toHaveLength(2);
+    expect(updated.messages[1].content).toBe(answer);
+    expect(generate.mock.calls.at(-1)?.[1]).toEqual([
+      { role: 'user', content: message },
+    ]);
+
+    const next = (
+      await send(first.cookie, { conversationId, message: 'What next?' })
+    )[0];
+    expect((await read()).messages).toHaveLength(4);
+    expect((await send(first.cookie, retry))[0].type).toBe('error');
+    expect((await read()).messages).toHaveLength(4);
+    const revised = 'Which skill comes next?';
+    await send(first.cookie, {
+      ...retry,
+      messageId: next.questionId,
+      requestMode: 'edit',
+      message: revised,
+    });
+    expect((await read()).messages[2].content).toBe(revised);
+    expect((await read()).messages).toHaveLength(4);
+    expect(generate.mock.calls.at(-1)?.[0]).not.toContain(first.id);
+    expect(generate.mock.calls.at(-1)?.[1].at(-1)?.content).toBe(revised);
+  } finally {
+    generate.mockRestore();
+    process.env.CLOUDFLARE_ACCOUNT_ID = '';
+    process.env.CLOUDFLARE_API_TOKEN = '';
+  }
+  expect((await api(first.cookie, 'advisor/conversations')).data[0].title).toBe(
+    message
+  );
+});
